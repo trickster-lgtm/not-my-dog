@@ -1,30 +1,36 @@
 import { petSvg } from './lib/pet.mjs';
-import { panel, mixedPanel, notes, headline, startTitle, askTitle, heard, esc, pet, josa } from './lib/page.mjs';
-import { pack, unpack, tidy, ASK } from './lib/state.mjs';
+import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, heard, esc, pet, josa } from './lib/page.mjs';
+import { pack, unpack, tidy, packAsk, readAsk, askView } from './lib/state.mjs';
 
 const $ = (s) => document.querySelector(s);
 const base = document.body.dataset.base;
 const D = await (await fetch(`${base}breeds.json`)).json();
-const b = D.breeds.find((x) => x.id === document.body.dataset.breed);
+const B = D.breeds.find((x) => x.id === document.body.dataset.breed);
+const ask = readAsk(B, location.hash); // 물음이나 답이 실린 주소로 들어왔는지
+let b = ask ? askView(B, ask.ids) : B;
 const KEY = `pet:${b.id}`;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const load = () => { try { return tidy(b, JSON.parse(localStorage.getItem(KEY))); } catch { return tidy(b, null); } };
 const HEARD = `heard:${b.id}`;
-const friends = () => { try { return JSON.parse(localStorage.getItem(HEARD) ?? '[]').map((h) => unpack(b, h)).filter(Boolean); } catch { return []; } };
+const friends = () => { try { return JSON.parse(localStorage.getItem(HEARD) ?? '[]').map((h) => unpack(B, h)).filter(Boolean); } catch { return []; } };
 // 받은 그림은 이 기기에 모은다. 같은 주소를 다시 열어도 한 번만 센다
 function keep(h) { try { const l = JSON.parse(localStorage.getItem(HEARD) ?? '[]'); if (!l.includes(h)) localStorage.setItem(HEARD, JSON.stringify([...l, h].slice(-12))); } catch { /* 저장이 막힌 브라우저 */ } }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 저장이 막힌 브라우저 */ } };
+const save = () => { if (b.asked) return; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 저장이 막힌 브라우저 */ } };
 
-const got = unpack(b, location.hash);
-if (got) keep(pack(b, got));
-const asked = location.hash === ASK;
-let s = got ?? load();
+const got = unpack(B, location.hash);
+if (got) keep(pack(b, got, ask));
+const asked = ask && !got;
+let s = got ?? (asked ? tidy(b, null) : load());
+// 데려오기 전인 사람이 고른 물음
+const PICK = `ask:${B.id}`;
+let pick = { ids: [], name: '' };
+try { pick = readAsk(B, localStorage.getItem(PICK)) ?? pick; } catch { /* 저장이 막힌 브라우저 */ }
 let mode = got ? 'got' : 'cut';
 let open = b.traits.find((t) => !s.marks[t.id])?.id ?? b.traits[0]?.id ?? null;
 let k = 0;
 
 const left = () => b.traits.filter((t) => !s.marks[t.id]).length;
-const link = () => `${location.origin}${base}${b.id}/${pack(b, s)}`;
+const link = () => `${location.origin}${base}${b.id}/${pack(b, s, asked ? ask : null)}`;
 
 function ownForm() {
   const full = s.own.length >= (b.traits.length ? 3 : 8);
@@ -34,24 +40,33 @@ function ownForm() {
 
 function askFriend() {
   const l = friends();
-  if (asked) return '';
-  return `<div class="ask-friend">${heard(b, l)}<p>${l.length ? '다른 친구에게도 물어보시겠습니까' : `${esc(josa(b.name, '을', '를'))} 데려올지 고민하고 있습니까`}</p><button type="button" data-askfriend>키우는 친구에게 물어보기</button><p class="n" id="asksay" role="status"></p></div>`;
+  return asked || !l.length ? '' : `<div class="ask-friend">${heard(B, l)}${mode === 'got' ? '<button type="button" data-tab="ask">다른 친구에게도 묻기</button>' : ''}</div>`;
 }
 
 function after() {
+  if (mode === 'ask') return `${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="예 민지"></div></div><button type="button" class="go" data-askfriend>${pick.ids.length}가지를 키우는 친구에게 묻기</button><p class="n" id="asksay" role="status">친구가 답해서 보내 준 주소를 열면 이 화면에 모입니다.</p>` : ''}${askFriend()}`;
   const done = b.traits.length - left();
   if (mode === 'cut') {
     if (!b.traits.length) return `${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}`;
-    return done ? `<p class="n">${b.traits.length}가지 가운데 ${done}가지를 골랐습니다. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>${askFriend()}` : askFriend();
+    return done ? `<p class="n">${b.traits.length}가지 가운데 ${done}가지를 골랐습니다. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${askFriend()}` : askFriend();
   }
-  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="예 콩이"></div></div>${b.traits.length ? ownForm() : ''}<button type="button" class="go" data-send>${asked ? '물어본 친구에게 보내기' : `${esc(josa(b.name, '을', '를'))} 궁금해하는 친구에게 보내기`}</button><div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
+  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="예 콩이"></div></div>${b.traits.length ? ownForm() : ''}<button type="button" class="go" data-send>${asked ? `${esc(ask.name || '물어본 친구')}에게 보내기` : `${esc(josa(b.name, '을', '를'))} 궁금해하는 친구에게 보내기`}</button><div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
+  if (b.asked) return askFriend();
   return `${askFriend()}<button type="button" class="go" data-mine>우리 ${pet(b)}도 해 보기</button>`;
 }
 
 function draw() {
-  const final = mode !== 'cut';
   document.body.dataset.mode = mode;
-  $('#title').innerHTML = mode === 'cut' ? (asked ? askTitle(b) : startTitle(D, b)) : headline(b, s, mode);
+  $('#tabs').innerHTML = b.asked || mode === 'done' || mode === 'got' ? '' : tabs(B, mode);
+  if (mode === 'ask') {
+    $('#title').innerHTML = pickTitle(D, B);
+    $('#pet').innerHTML = petSvg(B, { pick: pick.ids, open, title: `${B.name}에게 물어볼 말` });
+    $('#panel').innerHTML = askPanel(D, B, pick.ids, open);
+    $('#after').innerHTML = after();
+    return;
+  }
+  const final = mode !== 'cut';
+  $('#title').innerHTML = mode === 'cut' ? (asked ? askTitle(b, ask.name) : startTitle(D, b)) : headline(b, s, mode);
   $('#pet').innerHTML = petSvg(b, { marks: s.marks, own: s.own, open: final ? (mode === 'got' ? open : null) : open, final, title: `AI가 말한 ${b.name}` });
   $('#panel').innerHTML = final ? notes(b, s, mode) : b.traits.length ? panel(D, b, s, open, k) : mixedPanel(D, s);
   $('#after').innerHTML = after();
@@ -98,7 +113,12 @@ function addOwn(text) {
 }
 
 const send = () => share(link(), `${s.name ? `${s.name}네` : '우리 집'} ${b.name}입니다. AI가 말한 ${josa(b.name, '과', '와')} 다른 데를 고쳤습니다.`, '#say');
-const askNow = () => share(`${location.origin}${base}${b.id}/${ASK}`, `${josa(b.name, '을', '를')} 키워 보니 AI의 말이 맞습니까. 다른 데를 고쳐서 보내 주십시오.`, '#asksay');
+const askNow = () => share(`${location.origin}${base}${B.id}/${packAsk(pick)}`, `${josa(B.name, '을', '를')} 데려올지 고민하고 있습니다. ${pick.ids.length}가지만 답해 주십시오.`, '#asksay');
+function savePick() { try { localStorage.setItem(PICK, packAsk(pick)); } catch { /* 저장이 막힌 브라우저 */ } }
+function toggle(id) {
+  if (pick.ids.includes(id)) pick.ids = pick.ids.filter((x) => x !== id); else if (pick.ids.length < 5) pick.ids.push(id);
+  open = id; savePick(); draw();
+}
 
 async function share(url, text, out) {
   if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: document.title, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
@@ -128,19 +148,22 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-t],button');
   if (!t) return;
   const d = t.dataset;
+  if (mode === 'ask' && d.t) { toggle(d.t); return; }
+  if (d.tab) { if (location.hash) history.replaceState(null, '', location.pathname); if (got) { b = B; s = load(); } mode = d.tab; open = mode === 'ask' ? null : b.traits.find((x) => !s.marks[x.id])?.id ?? b.traits[0]?.id; draw(); scrollTo({ top: 0 }); return; }
   if (d.t && b.traits.some((x) => x.id === d.t)) { if (mode === 'cut') { open = d.t; k = 0; draw(); } return; }
   if (d.mark) mark(d.mark);
   else if ('more' in d) { k += 1; draw(); } else if ('finish' in d) { mode = 'done'; draw(); scrollTo({ top: 0 }); } else if ('back' in d) { mode = 'cut'; draw(); scrollTo({ top: 0 }); } else if ('reset' in d) { s = tidy(b, null); open = b.traits[0]?.id; save(); draw(); } else if ('own' in d) { addOwn($('#own').value); } else if (d.tip) addOwn(d.tip);
   else if (d.drop) { s.own.splice(Number(d.drop), 1); save(); draw(); } else if ('send' in d) send();
   else if ('askfriend' in d) askNow();
   else if ('png' in d) png();
-  else if ('mine' in d) { history.replaceState(null, '', location.pathname); s = load(); mode = 'cut'; open = b.traits.find((x) => !s.marks[x.id])?.id ?? b.traits[0]?.id; draw(); scrollTo({ top: 0 }); }
+  else if ('mine' in d) { history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = b.traits.find((x) => !s.marks[x.id])?.id ?? b.traits[0]?.id; draw(); scrollTo({ top: 0 }); }
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.t) { e.preventDefault(); const id = e.target.dataset.t; e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); $(`#pet [data-t="${id}"]`)?.focus(); }
   if (e.key === 'Enter' && e.target.id === 'own') { addOwn(e.target.value); $('#own')?.focus(); }
 });
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'who') { pick.name = e.target.value.trim().slice(0, 8); savePick(); return; }
   if (e.target.id !== 'name') return;
   s.name = e.target.value.trim().slice(0, 8);
   save();

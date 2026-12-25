@@ -4,7 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { merge } from '../lib/week.mjs';
 import { pairs, traitsOf, count } from '../lib/count.mjs';
 import { petSvg, layout } from '../lib/pet.mjs';
-import { pack, unpack, tidy } from '../lib/state.mjs';
+import { pack, unpack, tidy, packAsk, readAsk, askView } from '../lib/state.mjs';
 import { headline, notes, panel, heard, josa } from '../lib/page.mjs';
 
 const D = JSON.parse(await readFile('data/breeds.json', 'utf8'));
@@ -27,10 +27,17 @@ test('질문이 이미 물은 말은 세지 않는다', () => {
   assert.deepEqual(Object.keys(count([{ ...a, slug: 'dog-breeds-easiest-train-ko' }]).poodle.traits), ['lessshed']);
 });
 test('분모보다 큰 편수가 없다', () => { for (const b of D.breeds) for (const t of b.traits) assert.ok(t.n <= t.of && t.of <= b.answers, `${b.name} ${t.say} ${t.n}/${t.of}`); });
-test('들은 표는 고른 것만 센다', () => {
+test('들은 표는 친구마다 고른 답을 적는다', () => {
   const h = heard(poodle, [tidy(poodle, { marks: { smart: 'very' }, name: '콩이' }), tidy(poodle, { marks: { smart: 'no' }, own: ['<b>a'] })]);
   assert.ok(h.includes('2마리') && h.includes('콩이') && !h.includes('<b>a'));
-  assert.equal((h.match(/<tr>/g) ?? []).length, 2);
+  assert.equal((h.match(/<tr>/g) ?? []).length, 1);
+});
+test('물음을 주소에 싣고 답도 그 물음 안에서만 읽는다', () => {
+  const q = readAsk(poodle, packAsk({ ids: ['joints', 'tears', 'smart', 'x'], name: '민지' }));
+  assert.deepEqual(q, { ids: ['joints', 'tears'], name: '민지' });
+  const v = askView(poodle, q.ids);
+  const back = unpack(poodle, pack(v, tidy(v, { marks: { joints: 'yes', smart: 'no' }, name: '콩이' }), q));
+  assert.deepEqual(back, { marks: { joints: 'yes' }, own: [], name: '콩이', ids: ['joints', 'tears'] });
 });
 test('목록에 없는 품종의 줄이 앞 품종에 붙지 않는다', () => {
   const { out } = pairs('* 골든 리트리버: 온순합니다\n* 그레이트 데인: 심장 질환에 주의해야 합니다');
@@ -74,5 +81,5 @@ test('저장소의 주마다의 표를 더하면 화면 자료가 된다', async
   assert.deepEqual(merge(weeks), rest);
   for (const w of weeks) for (const b of Object.values(w.breeds)) for (const t of Object.values(b.traits)) assert.ok(t.quotes.length <= 3 && t.quotes.every((q) => q.sentence.length <= 74));
   const kept = weeks.flatMap((w) => Object.values(w.breeds).flatMap((b) => Object.values(b.traits).flatMap((t) => t.quotes))).length;
-  assert.equal(kept, D.breeds.flatMap((b) => b.traits.flatMap((t) => t.quotes)).length);
+  assert.equal(kept, D.breeds.reduce((n, b) => n + new Set([...b.traits, ...b.worry].flatMap((t) => t.quotes.map((q) => `${t.id}${q.week}${q.sentence}`))).size, 0));
 });

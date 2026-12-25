@@ -187,6 +187,138 @@
       }
      ]
     }
+   ],
+   "worry": [
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 23,
+     "of": 363,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "푸들은 혼자 있는 시간이 길어질 때 요구성 짖음이나 분리불안이 생기지 않도록 생활 규칙을 잡아주는 게 도움이 됩니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만, 분리불안이 생기지 않도록 어릴 때부터 독립심을 키워주는 교육이 필요합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general",
+       "sentence": "매우 영리하고 활발하지만, 헛짖음이나 분리불안이 생기지 않도록 어릴 때 사회화 교육이 중요합니다."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 7,
+     "of": 363,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 자주 미용해야 하고, 자극에 예민해 짖음 훈련이 필요할 수 있어요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "푸들은 요구성 짖음을 줄이기 위해 정확한 생활 규칙을 세우는 것이 중요해요."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "워낙 똑똑해서 에너지를 잘 풀어주지 않거나 외로움을 많이 타면 헛짖음이나 분리불안이 생길 수 있습니다."
+      }
+     ],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 2,
+     "of": 363,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "토이 푸들에서는 슬개골 탈구가 흔하다고 소개돼 있어 관절 상태를 살펴보는 편이 좋아요."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-2",
+       "sentence": "대형견은 고관절 이형성증 같은 관절 질환이 생기기 쉬워 사료, 병원비, 보험 등 장기적인 비용을 미리 고려하는 것이 좋습니다."
+      }
+     ],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 1,
+     "of": 297,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-2",
+       "sentence": "털갈이가 많은 품종은 빗질과 청소가 자주 필요하고, 푸들처럼 털이 자라는 품종은 정기 미용 비용이 듭니다."
+      }
+     ],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 363,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 0,
+     "of": 363,
+     "ais": 0,
+     "quotes": [],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 363,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 0,
+     "of": 363,
+     "ais": 0,
+     "quotes": [],
+     "ask": "더위를 많이 탄다"
+    }
    ]
   },
   {
@@ -427,6 +559,182 @@
       }
      ]
     }
+   ],
+   "worry": [
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 43,
+     "of": 243,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "눈물 자국 관리와 슬개골 탈구 예방을 위한 바닥 환경이 중요합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "하얀 털을 가졌기 때문에 눈물 자국 등 위생 관리에 신경 써야 하며, 털을 길게 기르지 않는 이상 자주 빗어주어야 합니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-3",
+       "sentence": "몰티즈는 작은 체구와 하얀 털이 특징이며, 꾸준한 털 관리와 눈물 자국 관리가 필요합니다."
+      }
+     ],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 28,
+     "of": 243,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 짖음이 있을 수 있어 어릴 때부터 훈련이 중요합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "경계 짖음이 생길 수 있어 어릴 때부터 사회화·훈련을 해주는 게 중요해요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "성격이 활발하고 약간의 고집이 있을 수 있어 어릴 때 사회화 훈련과 짖음 교육을 잘해주는 것이 좋습니다."
+      }
+     ],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 22,
+     "of": 243,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "말티즈는 보호자에게 애착이 강한 편이라 혼자 있는 시간에 적응하도록 돕는 게 좋아요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "사회화와 분리불안 관리에는 신경 써 주는 게 좋아요."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 털 관리와 분리불안에 신경 써야 합니다."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 8,
+     "of": 243,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "순하고 애교 많지만 고집이 강할 수 있음"
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "성격이 활발하고 약간의 고집이 있을 수 있어 어릴 때 사회화 훈련과 짖음 교육을 잘해주는 것이 좋습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "dogs-best-general",
+       "sentence": "활발하고 애교가 많지만, 호불호가 분명하고 고집이 약간 있을 수 있음."
+      }
+     ],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 7,
+     "of": 243,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "눈물 자국 관리와 슬개골 탈구 예방을 위한 바닥 환경이 중요합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "눈물 자국과 슬개골 탈구 위험이 언급되며, 크기 유형에 따라 구체적인 건강검사 항목을 확인하는 편이 좋습니다."
+      }
+     ],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 2,
+     "of": 243,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-08",
+       "slug": "dogs-best-general-3",
+       "sentence": "가족에게 다정하지만 낯가림 있음"
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-10-25",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "낯선 사람이나 소음에 경계심을 느껴 짖을 수 있으므로 어릴 때부터 둔감화 교육(사회화 훈련)이 중요합니다."
+      }
+     ],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 177,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 0,
+     "of": 243,
+     "ais": 0,
+     "quotes": [],
+     "ask": "더위를 많이 탄다"
+    }
    ]
   },
   {
@@ -626,6 +934,126 @@
        "sentence": "털 빠짐이 적고 공격성이 거의 없으며 헛짖음도 적은 편입니다."
       }
      ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 5,
+     "of": 256,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "비숑은 털이 비교적 덜 빠지지만 모두 빗질과 산책이 필요하고 짖음이나 분리불안도 주의해야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "에너지가 넘치는 편이라 산책과 분리불안 예방에 신경 써야 해요."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "털 관리가 꾸준히 필요하며, 분리불안이 생기지 않도록 교육해야 합니다."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 2,
+     "of": 256,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "비숑은 털이 비교적 덜 빠지지만 모두 빗질과 산책이 필요하고 짖음이나 분리불안도 주의해야 합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-11-01",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "소형견도 많이 짖거나 에너지가 넘칠 수 있고, 어떤 큰 개는 차분하게 지내기도 합니다."
+      }
+     ],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 2,
+     "of": 256,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "비숑프리제는 슬개골 문제를 주의해야 한다는 의견이 있으므로, 계약 전 진찰 기록과 향후 의료비 부담까지 함께 검토하는 편이 안전해요."
+      }
+     ],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 1,
+     "of": 256,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "사교성이 좋아 교육 분위기를 만들기 쉽지만, 고집이나 흥분도가 올라갈 때는 짧은 세션으로 끊어 가르치는 편이 낫습니다."
+      }
+     ],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 190,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 256,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 256,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 0,
+     "of": 256,
+     "ais": 0,
+     "quotes": [],
+     "ask": "더위를 많이 탄다"
     }
    ]
   },
@@ -867,6 +1295,144 @@
       }
      ]
     }
+   ],
+   "worry": [
+    {
+     "id": "breath",
+     "say": "호흡 주의",
+     "n": 21,
+     "of": 211,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털 관리가 필요하고, 주둥이가 짧은 개체는 호흡 문제에 주의해야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "털 빠짐이 비교적 적은 편이지만 안구·호흡기 등 체질적 관리에 신경 써야 해요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "식탐이 많은 편이라 체중 조절에 신경 써야 하며, 코가 짧은 단두종이므로 호흡기 건강 관리가 필요합니다."
+      }
+     ],
+     "ask": "숨을 가쁘게 쉰다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 15,
+     "of": 211,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "고집이 있거나 체력이 약한 편이라 짧은 산책과 식단 관리가 중요해요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "고집이 조금 세거나 마이웨이 성향이 있을 수 있지만, 대체로 느긋하고 웬만해서는 화를 내지 않는 '보살 견종'으로 불립니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general",
+       "sentence": "고집이 조금 있을 수 있으며, 안구 건강과 피부 체크를 자주 해줘야 합니다."
+      }
+     ],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 12,
+     "of": 211,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "단두종이라 더위에 약한 편입니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털갈이가 거의 없고 털 빠짐도 적지만, 단두종 특성상 더위에 취약할 수 있으며 안구 건조와 백내장 같은 안과 질환도 주의해야 합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "식탐이 다소 있는 편이라 체중 조절에 신경 써야 하며, 단두종이라 여름철 더위에 취약할 수 있습니다."
+      }
+     ],
+     "ask": "더위를 많이 탄다"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 2,
+     "of": 211,
+     "ais": 1,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 1,
+     "of": 211,
+     "ais": 1,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 1,
+     "of": 211,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "다만 소형견은 관절과 치아 관리도 필요하므로, 계단을 오르내리거나 높은 곳에서 뛰어내리는 습관을 줄이는 편이 좋아요."
+      }
+     ],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 211,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 159,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다"
+    }
    ]
   },
   {
@@ -1033,6 +1599,152 @@
        "sentence": "활기차고 용맹한 성격이지만 털 빠짐이 심하고 예민한 편이라 어릴 때부터 짖음 교육 등 사회화 훈련이 중요합니다."
       }
      ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 19,
+     "of": 103,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "활발하고 당당하며 애교가 넘치지만, 헛짖음이나 털 빠짐이 다소 있을 수 있어 어릴 때부터 사회화 교육이 중요합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "외모 인기가 높지만 경계심이 있어 잘 짖을 수 있고 다리 골격이 약한 편이라 미끄럼 방지 매트와 계단, 조기 짖음 교육이 중요합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "작고 활발하지만 짖음이 있는 편이라 어릴 때부터 짖음 훈련이 필요합니다."
+      }
+     ],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 5,
+     "of": 103,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "풍성한 이중모와 활발한 성격이 특징이며, 털갈이 빗질과 슬개골·기관 건강 관리가 필요합니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-3",
+       "sentence": "짖음, 슬개골, 털 관리가 주요 고려사항입니다."
+      }
+     ],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 4,
+     "of": 101,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "다만 털이 많이 빠지는 편이라 풍성한 털을 유지하면서도 청소 부담을 줄이고 싶다면 신중히 고려하는 편이 좋아요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "또한 이중모라 털이 꽤 많이 빠지는 편입니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-01",
+       "slug": "dogs-best-general-3",
+       "sentence": "활기차고 용맹한 성격이지만 털 빠짐이 심하고 예민한 편이라 어릴 때부터 짖음 교육 등 사회화 훈련이 중요합니다."
+      }
+     ],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 1,
+     "of": 103,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "따라서 아파트 적합성을 판단하려면 실제 개체의 성격을 확인하고, 짖음과 분리불안 여부를 살펴보는 편이 안전해요."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 1,
+     "of": 103,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-08",
+       "slug": "dogs-best-general-3",
+       "sentence": "감정 표현 풍부, 눈물 관리 필요"
+      }
+     ],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 1,
+     "of": 103,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general-3",
+       "sentence": "애교가 많지만 때로는 고집이 있거나 짖음이 있을 수 있어 어릴 때부터 사회화 교육이 중요합니다."
+      }
+     ],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 103,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 0,
+     "of": 103,
+     "ais": 0,
+     "quotes": [],
+     "ask": "더위를 많이 탄다"
     }
    ]
   },
@@ -1268,6 +1980,119 @@
       }
      ]
     }
+   ],
+   "worry": [
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 62,
+     "of": 211,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "사람과 잘 어울리는 편이지만 매일 산책과 놀이가 필요하고 털도 꽤 빠집니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "털갈이가 많아 자주 빗어줘야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "지능이 높아 훈련 습득이 빠르지만, 털 빠짐이 매우 심하고 활동량이 많아 매일 충분한 산책이 필수입니다."
+      }
+     ],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 3,
+     "of": 213,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-01",
+       "slug": "dogs-best-general-2",
+       "sentence": "털이 매우 많이 빠지고, 뼈와 관절 질환\\(고관절 형성부전 등\\)에 유의해야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-2",
+       "sentence": "고관절 이형성증 같은 유전 질환을 주의해야 합니다."
+      }
+     ],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 1,
+     "of": 213,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "분리불안을 겪을 수 있음."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 213,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 213,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 0,
+     "of": 213,
+     "ais": 0,
+     "quotes": [],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 213,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 0,
+     "of": 213,
+     "ais": 0,
+     "quotes": [],
+     "ask": "더위를 많이 탄다"
+    }
    ]
   },
   {
@@ -1354,6 +2179,100 @@
       }
      ]
     }
+   ],
+   "worry": [
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 3,
+     "of": 78,
+     "ais": 2,
+     "quotes": [],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 2,
+     "of": 78,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general",
+       "sentence": "털 날림뿐 아니라 활동량과 짖음, 분리 불안 가능성, 미용 비용까지 함께 살펴보는 편이 좋습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "작고 똑똑하지만 예민해서 짖음과 분리불안이 생기기 쉽습니다."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 2,
+     "of": 78,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general",
+       "sentence": "털이 바닥에 끌릴 정도로 길어지면 걸려 넘어지거나 관절을 다칠 수 있어요."
+      }
+     ],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 29,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 78,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 0,
+     "of": 78,
+     "ais": 0,
+     "quotes": [],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 78,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 0,
+     "of": 78,
+     "ais": 0,
+     "quotes": [],
+     "ask": "더위를 많이 탄다"
+    }
    ]
   },
   {
@@ -1439,6 +2358,80 @@
        "sentence": "경계심이 조금 있으나 충성심과 보호 본능이 강합니다."
       }
      ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "더위를 많이 탄다"
+    },
+    {
+     "id": "breath",
+     "say": "호흡 주의",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "숨을 가쁘게 쉰다"
     }
    ]
   },
@@ -1589,6 +2582,132 @@
       }
      ]
     }
+   ],
+   "worry": [
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 11,
+     "of": 51,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "또한 허리가 길고 다리가 짧아 비만이 되면 디스크 위험이 있으므로 체중 조절과 격한 점프 관리에 신경 써야 합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "허리가 길고 다리가 짧아 고관절이나 허리 디스크 관리가 필수적이며, 이중모라 털 뿜뿜 주기가 찾아옵니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "허리·관절 관리 필요."
+      }
+     ],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 4,
+     "of": 48,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "영리하고 눈치가 빠르며 유쾌한 성격을 지녔으나, 목양견 출신이라 운동량이 꽤 필요하고 털 빠짐이 심한 편입니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-2",
+       "sentence": "목축견 출신이라 운동량이 많고 털 빠짐이 매우 심합니다."
+      }
+     ],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 3,
+     "of": 51,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "영리하고 친근하지만 활동량이 어느 정도 필요하고 짖음이 있을 수 있습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "본능적으로 발뒤꿈치를 가볍게 입으로 무는\\(Herding\\) 습관이나 짖음은 어릴 때 교정 훈련이 필요합니다."
+      }
+     ],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 2,
+     "of": 51,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "다리는 짧지만 본질은 훌륭한 목축견 출신이라 당당하고, 활발하며, 때로는 고집이 세고 카리스마가 있습니다."
+      }
+     ],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 0,
+     "of": 51,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 51,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 51,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 0,
+     "of": 51,
+     "ais": 0,
+     "quotes": [],
+     "ask": "더위를 많이 탄다"
+    }
    ]
   },
   {
@@ -1735,6 +2854,132 @@
       }
      ]
     }
+   ],
+   "worry": [
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 16,
+     "of": 27,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "활발하고 털이 많이 빠지며, 더위에 약합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "매일 빗질을 해줄 부지런함이 필수이며, 추운 지방 출신이라 더위에 약하므로 여름철 온도 조절에 신경 써야 합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "빗질을 꾸준히 해주고, 더위에 약한 편이라 여름철 실내 온도와 습도도 신경 쓰는 편이 좋습니다."
+      }
+     ],
+     "ask": "더위를 많이 탄다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 6,
+     "of": 26,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "활발하고 털이 많이 빠지며, 더위에 약합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "사모예드는 사람을 좋아하는 편이지만, 빽빽한 이중모 때문에 털 빠짐이 많아요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "사교성이 좋고 다정하지만, 이중모를 가지고 있어 털 빠짐이 많고 더위에 약해 여름철 온도 관리가 중요합니다."
+      }
+     ],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 1,
+     "of": 27,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "dogs-best-general-2",
+       "sentence": "풍성하고 하얀 이중모 덕분에 털 빠짐이 매우 극심하며, 썰매견 출신이라 꽤 활발해 산책량이 부족하면 짖음이 생길 수 있습니다."
+      }
+     ],
+     "ask": "많이 짖는다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 1,
+     "of": 27,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-01",
+       "slug": "dogs-best-general-2",
+       "sentence": "털 빠짐이 매우 심하고, 외로움을 잘 타 분리불안이 생기지 않도록 신경 써야 합니다."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다"
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "고집이 있다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    }
    ]
   },
   {
@@ -1745,7 +2990,8 @@
    "described": 14,
    "care": 0,
    "gap": null,
-   "traits": []
+   "traits": [],
+   "worry": []
   },
   {
    "id": "ragdoll",
@@ -1905,6 +3151,109 @@
        "sentence": "온순하고 애정이 많아 사람을 잘 따릅니다."
       }
      ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 20,
+     "of": 126,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 털 관리가 필요하고 심장·신장 관련 유전 질환 소인을 염두에 두어야 합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 성격은 개체마다 다르고, 장모종은 빗질 관리도 고려해야 해요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 긴 털이 엉키지 않도록 주 2 ~ 3회 이상 빗질이 필요하고, 큰 몸집에 맞는 넉넉한 화장실과 캣타워가 필요합니다."
+      }
+     ],
+     "ask": "빗질이 자주 필요하다"
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 9,
+     "of": 126,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 털 관리가 필요하고 심장·신장 관련 유전 질환 소인을 염두에 두어야 합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "몸집이 굵직한 대형묘이며, 유전적으로 심장질환(비대성 심근증)에 주의해야 하므로 정기 검진이 필요합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "몸집이 큰 편이며, 비대성 심근병증\\(HCM\\) 같은 유전적 건강 체크가 필요합니다."
+      }
+     ],
+     "ask": "심장으로 병원에 갔다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 126,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 0,
+     "of": 126,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 0,
+     "of": 126,
+     "ais": 0,
+     "quotes": [],
+     "ask": "자주 운다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 126,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 126,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절로 병원에 갔다"
     }
    ]
   },
@@ -2073,6 +3422,117 @@
       }
      ]
     }
+   ],
+   "worry": [
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 12,
+     "of": 98,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "털이 많아 빗질이 필요하지만, 아이들과 잘 어울리는 편입니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "덩치가 큰 만큼 먹는 양과 배설물 양이 많고, 털 관리에 손이 꽤 갑니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "활동성·털 관리 난이도도 균형적이며 다른 반려동물과의 호환성도 높음."
+      }
+     ],
+     "ask": "빗질이 자주 필요하다"
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 3,
+     "of": 98,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "고양이 중 가장 큰 대형견급(?) 체구를 자랑하지만, 목소리는 매우 부드럽고 가셔(chirp) 내는 독특한 울음소리를 냅니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-10-25",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "보호자 곁을 맴돌며 짹짹거리는 울음소리로 애교를 부립니다."
+      }
+     ],
+     "ask": "자주 운다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 1,
+     "of": 98,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "털 빠짐이 상당하므로 주 2\\~3회 이상의 꾸준한 빗질이 필수적입니다."
+      }
+     ],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 1,
+     "of": 98,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "사람 무릎 위에 올라가 있거나 침대에서 꼭 붙어 자는 것을 매우 좋아하며 외로움을 잘 탑니다."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 1,
+     "of": 98,
+     "ais": 1,
+     "quotes": [],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 98,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 0,
+     "of": 98,
+     "ais": 0,
+     "quotes": [],
+     "ask": "심장으로 병원에 갔다"
+    }
    ]
   },
   {
@@ -2137,6 +3597,109 @@
        "sentence": "혼자 있는 시간을 힘들어한다는 설명도 있으므로, 하루 동안 함께할 수 있는 시간이 확보돼야 해요."
       }
      ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 39,
+     "of": 71,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "날렵하고 우아한 외모와 달리 수다스럽고 감정이 풍부한 품종입니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "샴은 수다스럽고 사람을 따라다니지만, 오래 혼자 두면 힘들어하는 경향이 있습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "말이 많고 주인과 교감하려는 성향이 강합니다."
+      }
+     ],
+     "ask": "자주 운다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 12,
+     "of": 71,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "샴은 수다스럽고 사람을 따라다니지만, 오래 혼자 두면 힘들어하는 경향이 있습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "외로움을 상당히 많이 타기 때문에 집사 곁에 딱 붙어 자거나 안겨 지내기를 좋아합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "혼자 있는 시간을 힘들어한다는 설명도 있으므로, 하루 동안 함께할 수 있는 시간이 확보돼야 해요."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 71,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 71,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 71,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 0,
+     "of": 71,
+     "ais": 0,
+     "quotes": [],
+     "ask": "심장으로 병원에 갔다"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 71,
+     "ais": 0,
+     "quotes": [],
+     "ask": "빗질이 자주 필요하다"
     }
    ]
   },
@@ -2281,6 +3844,78 @@
       }
      ]
     }
+   ],
+   "worry": [
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 5,
+     "of": 58,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "털 관리가 부담스럽다면 단모종인 코리안숏헤어도 좋은 선택이에요."
+      }
+     ],
+     "ask": "빗질이 자주 필요하다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 58,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 0,
+     "of": 58,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 0,
+     "of": 58,
+     "ais": 0,
+     "quotes": [],
+     "ask": "자주 운다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 58,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 58,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 0,
+     "of": 58,
+     "ais": 0,
+     "quotes": [],
+     "ask": "심장으로 병원에 갔다"
+    }
    ]
   },
   {
@@ -2375,6 +4010,97 @@
        "sentence": "장모종은 매일 또는 자주 빗질이 필요하며, 대형 품종은 성장 과정에서 관절 관리에 유의해야 합니다."
       }
      ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 6,
+     "of": 55,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "스코티시 폴드처럼 관절·연골 소인이 있거나, 일부 품종처럼 주기적인 검진이 필요한 경우가 있습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "스코티시 폴드는 귀여운 외모 때문에 인기가 많지만, 유전적으로 관절 질환이 생기기 쉬워 신중하게 고려하는 것이 좋습니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "장모종은 매일 또는 자주 빗질이 필요하며, 대형 품종은 성장 과정에서 관절 관리에 유의해야 합니다."
+      }
+     ],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 3,
+     "of": 55,
+     "ais": 2,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 3,
+     "of": 55,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "장모종은 매일 또는 자주 빗질이 필요하며, 대형 품종은 성장 과정에서 관절 관리에 유의해야 합니다."
+      }
+     ],
+     "ask": "빗질이 자주 필요하다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "자주 운다"
+    },
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 0,
+     "of": 55,
+     "ais": 0,
+     "quotes": [],
+     "ask": "심장으로 병원에 갔다"
     }
    ]
   },
@@ -2584,6 +4310,128 @@
        "sentence": "은은한 청회색 털과 초록빛 눈이 매력적이며, 조용하고 영리합니다."
       }
      ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 20,
+     "of": 44,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "낯을 가리는 편이어서 낯선 사람이 자주 드나드는 시끄러운 환경보다는 안정적인 분위기를 좋아합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "가족에게는 다정하지만 낯선 사람에게는 조심스러운 편이라, 차분하고 안정적인 집안 분위기에 잘 맞아요."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "러시안블루는 낯가림이 있지만, 익숙한 보호자에게는 먼저 다가가거나 곁에 앉는 등 애교를 보이는 면이 있습니다."
+      }
+     ],
+     "ask": "낯을 가린다"
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 9,
+     "of": 44,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "울음소리를 잘 내지 않고 차분하기 때문에 공동주택이나 조용한 가정환경에 잘 맞습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "울음소리가 적고 깔끔하며, 단모종이라 털 관리가 비교적 수월합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "낯을 가리지만 가족에게는 무척 애교가 많고, 울음소리가 거의 없어 아파트 생활에 최적입니다."
+      }
+     ],
+     "ask": "자주 운다"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 7,
+     "of": 44,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "울음소리가 적고 깔끔하며, 단모종이라 털 관리가 비교적 수월합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-01",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "털 빠짐이 상대적으로 적다는 평가도 있지만, 단모종도 정기적인 빗질과 청소가 필요합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-10-25",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "단모종이라 털 관리가 비교적 수월합니다."
+      }
+     ],
+     "ask": "빗질이 자주 필요하다"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 44,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 0,
+     "of": 44,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 44,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절로 병원에 갔다"
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 0,
+     "of": 44,
+     "ais": 0,
+     "quotes": [],
+     "ask": "심장으로 병원에 갔다"
     }
    ]
   }

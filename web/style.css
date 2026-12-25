@@ -41,19 +41,24 @@ blockquote{font-size:17px;line-height:1.5;margin-top:4px}
 .notes .no b{color:#55646c;text-decoration:line-through}
 .notes .very b{color:var(--red)}
 #panel h2+.notes{margin-top:10px}
-.key{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.k{width:16px;height:16px;border:2px solid #a7a8a3;background:#edebe5;margin-left:8px}
-.k:first-child{margin-left:0}
+.key{font-size:14px;color:var(--soft);display:flex;gap:2px 14px;flex-wrap:wrap;margin-bottom:10px}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.k{width:16px;height:16px;border:2px solid #a7a8a3;background:#edebe5}
 .k.no{border:2px dashed #55646c;background:none}
 .k.very{border-color:#7d1a0d;background:var(--red)}
 .ask-friend{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:8px}
 .ask-friend>p{font-weight:700}
-.ask-friend button{width:100%}
+.ask-friend button{width:100%;min-height:56px;background:var(--red);border-color:var(--red);color:#fff}
 .heard table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
 .heard th,.heard td{padding:7px 4px;border-bottom:1px solid #a9b7bd;text-align:center;font-size:15px}
 .heard th:first-child{text-align:left}
-.heard thead th{font-weight:400;font-size:14px;color:var(--soft)}
-.heard td.very{color:var(--red);font-weight:700}
+.heard small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.heard td:last-child{text-align:right}
+.heard b.very{color:var(--red)}
+.tabs{display:grid;grid-template-columns:1.12fr 1fr;margin:6px -20px 0;padding:0 20px;border-bottom:2px solid var(--ink)}
+.tabs button{border:0;min-height:48px;padding:0 2px;font-size:clamp(14.5px,4.2vw,17px);font-weight:400;color:var(--soft);border-bottom:5px solid transparent;margin-bottom:-2px}
+.tabs [aria-pressed=true]{font-weight:700;color:var(--ink);border-bottom-color:var(--red)}
+[data-mode=ask] .go{background:var(--red);border-color:var(--red)}
 .one{font-size:14px;color:var(--soft);margin-top:12px}
 #more{padding-top:44px;padding-bottom:56px;display:grid;gap:36px}
 .why h2{font-size:25px}

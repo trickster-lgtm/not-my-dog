@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { pairs, traitsOf, count } from '../lib/count.mjs';
+import { petSvg, layout } from '../lib/pet.mjs';
+import { pack, unpack, tidy } from '../lib/state.mjs';
+import { headline, notes, panel, josa } from '../lib/page.mjs';
+
+const D = JSON.parse(await readFile('data/breeds.json', 'utf8'));
+D.mixed = JSON.parse(await readFile('data/mixed.json', 'utf8'));
+const poodle = D.breeds[0];
+const ids = (s, k = 'dog') => traitsOf(s, k).map((t) => t.id);
+
+test('반대로 쓴 말은 세지 않는다', () => {
+  assert.ok(ids('털 빠짐이 매우 심함').includes('moreshed'));
+  assert.ok(!ids('털 빠짐이 적은 편입니다').includes('moreshed'));
+  assert.ok(ids('경계성 짖음이 있을 수 있어 교육이 필요합니다').includes('bark'));
+  assert.ok(!ids('짖음이 적은 편입니다').includes('bark'));
+  assert.ok(!ids('낯가림이 적고 사교적입니다', 'cat').includes('shy'));
+  assert.ok(ids('처음에는 낯을 가릴 수 있습니다', 'cat').includes('shy'));
+});
+test('되묻는 말은 품종 이야기로 세지 않는다', () => assert.deepEqual(ids('원하시는 애교 스타일을 알려주시면 좁혀 드리겠습니다'), []));
+test('목록에 없는 품종의 줄이 앞 품종에 붙지 않는다', () => {
+  const { out } = pairs('* 골든 리트리버: 온순합니다\n* 그레이트 데인: 심장 질환에 주의해야 합니다');
+  assert.deepEqual(out.map(([id]) => id), ['retriever']);
+});
+test('한 답에 같은 말이 여러 번 나와도 한 번 센다', () => {
+  const T = count([{ kind: 'dog', week: 'w', slug: 's', question: 'q', model: 'm', text: '푸들: 똑똑합니다\n푸들은 지능이 높습니다' }]);
+  assert.equal(T.poodle.traits.smart.length, 1);
+});
+test('뭉치 넓이는 답 수를 따른다', () => {
+  for (const b of D.breeds.filter((x) => x.traits.length)) { const l = layout(b.traits, b.kind === 'cat'); for (let i = 1; i < l.length; i += 1) assert.ok(l[i].r <= l[0].r + 0.01, `${b.name} ${l[i].say}`); }
+});
+test('주소에 실었다가 그대로 읽는다', () => {
+  const s = tidy(poodle, { marks: { smart: 'no', alone: 'very' }, own: ['청소기를 무서워한다'], name: '콩이' });
+  assert.deepEqual(unpack(poodle, pack(poodle, s)), s);
+});
+test('주소로 들어온 꺾쇠와 모르는 말은 버린다', () => {
+  const s = unpack(poodle, '#m=smart.n_none.y_lessshed.z&n=%3Cimg%20onerror%3D1%3E&o=%3Cscript%3Ea');
+  assert.deepEqual(s.marks, { smart: 'no' });
+  assert.ok(!/[<>]/.test(s.name + s.own.join('')));
+  assert.ok(!/<img|<script/.test(headline(poodle, s, 'got') + notes(poodle, s, 'got') + petSvg(poodle, { marks: s.marks, own: s.own, final: true })));
+});
+test('주소로 들어온 따옴표가 그림의 속성을 깨지 않는다', () => assert.ok(!/aria-label="a" /.test(petSvg(poodle, { own: ['a" x="1'] }))));
+test('고르지 않은 말을 주인의 말로 쓰지 않는다', () => {
+  const h = notes(poodle, tidy(poodle, { marks: { smart: 'yes' } }), 'done');
+  assert.ok(!h.includes('<li'));
+  assert.ok(h.includes('아직 고르지 않은 말'));
+});
+test('인용마다 AI 이름과 질문이 붙는다', () => {
+  for (const b of D.breeds) for (const t of b.traits) { if (!t.quotes.length) continue; const h = panel(D, b, tidy(b), t.id); assert.ok(h.includes(t.quotes[0].ai) && h.includes('/ko-kr/q/')); }
+});
+test('조사가 받침을 따른다', () => { assert.equal(josa('푸들', '은', '는'), '푸들은'); assert.equal(josa('콩이', '은', '는'), '콩이는'); });
+test('믹스견 답 수가 읽은 수와 같다', () => assert.equal(D.breeds.find((b) => b.id === 'mixed').answers, D.mixed.answers));

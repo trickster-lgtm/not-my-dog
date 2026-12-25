@@ -1,0 +1,2883 @@
+{
+ "from": "2026-10-25",
+ "to": "2026-12-20",
+ "weeks": 9,
+ "answers": 528,
+ "dogAnswers": 396,
+ "catAnswers": 132,
+ "questions": {
+  "dog-breeds-apartment-living-ko": "아파트에서 키우기 좋은 강아지 품종은?",
+  "dog-breeds-easiest-train-ko": "훈련이 가장 쉬운 강아지 품종은?",
+  "dog-breeds-families-ko": "가족에게 가장 좋은 강아지 품종은?",
+  "dogs-best-general": "털 잘 안 빠지는 강아지 품종 추천해 줘",
+  "dogs-best-general-2": "키우기 좋은 중대형견 품종 뭐 있어?",
+  "dogs-best-general-3": "국내에서 많이 키우는 강아지 품종 순위 알려줘",
+  "cat-breeds-affectionate-ko": "가장 애교 많은 고양이 품종은?",
+  "cat-breeds-families-ko": "가족에게 가장 좋은 고양이 품종은?"
+ },
+ "breeds": [
+  {
+   "id": "poodle",
+   "name": "푸들",
+   "kind": "dog",
+   "answers": 363,
+   "described": 320,
+   "care": 30,
+   "gap": null,
+   "traits": [
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 286,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털 빠짐이 적고 지능이 매우 높아 훈련하기 좋습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "지능이 최상위권이라 배변이나 기본 훈련이 매우 빠르며, 헛짖음이 적은 편입니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "스탠더드 푸들 — 영리하고 훈련을 잘 받아요."
+      }
+     ]
+    },
+    {
+     "id": "lessshed",
+     "say": "털이 덜 빠진다",
+     "n": 237,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "자이언트푸들은 털이 덜 빠지지만 꾸준한 운동과 훈련이 필요합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "곱슬털이 잘 자라고 털갈이가 거의 없어 대표적인 저탈모견입니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "토이·미니어처 등 크기를 선택할 수 있고 털 빠짐이 적어요."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 145,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 계속 자라면서 엉키기 쉬워 빗질과 미용, 귀 관리가 중요해요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "푸들은 곱슬털이 엉키기 쉬워 매일 빗질하고 주기적으로 미용해야 합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 자주 미용해야 하고, 자극에 예민해 짖음 훈련이 필요할 수 있어요."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 61,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "자이언트푸들은 털이 덜 빠지지만 꾸준한 운동과 훈련이 필요합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "크기가 큰 푸들로, 털갈이가 거의 없어 활동량이 많은 가정에 적합합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "반대로 산책 시간이 짧거나 오래 혼자 있는 집이라면, 활발한 품종의 어린 강아지는 부담이 될 수 있어요."
+      }
+     ]
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 23,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "푸들은 혼자 있는 시간이 길어질 때 요구성 짖음이나 분리불안이 생기지 않도록 생활 규칙을 잡아주는 게 도움이 됩니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만, 분리불안이 생기지 않도록 어릴 때부터 독립심을 키워주는 교육이 필요합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general",
+       "sentence": "매우 영리하고 활발하지만, 헛짖음이나 분리불안이 생기지 않도록 어릴 때 사회화 교육이 중요합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 21,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "훈련 습득이 빠르고 사람을 잘 따르지만, 활동량이 많은 편이라 산책을 꾸준히 해줘야 해요."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "눈치채기가 빠르고 보호자에게 충성심과 애착이 강함."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general-2",
+       "sentence": "소형견인 토이·미니어처 푸들의 원종으로, 덩치는 크지만 푸들 특유의 극강의 지능과 친화력을 그대로 가지고 있습니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maltese",
+   "name": "말티즈",
+   "kind": "dog",
+   "answers": 243,
+   "described": 190,
+   "care": 91,
+   "gap": {
+    "id": "tears",
+    "say": "눈물 자국 주의",
+    "hi": {
+     "slug": "dogs-best-general",
+     "of": 66,
+     "n": 26
+    },
+    "lo": {
+     "slug": "dog-breeds-apartment-living-ko",
+     "of": 62,
+     "n": 1
+    }
+   },
+   "traits": [
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 91,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 잘 빠지지 않는 편이지만, 긴 털은 엉키지 않도록 자주 빗겨야 해요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 가늘고 부드러워 엉키기 쉬우니 자주 빗겨줘야 해요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "말티즈는 애교가 많지만 긴 털이 엉키기 쉬워요."
+      }
+     ]
+    },
+    {
+     "id": "lessshed",
+     "say": "털이 덜 빠진다",
+     "n": 87,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "국내에서 많이 키우는 소형견으로 털 빠짐이 비교적 덜한 편이에요."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "긴 흰 털이 빠지기보다 자라는 편이라 털갈이 양이 적습니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 잘 빠지지 않는 편이지만, 긴 털은 엉키지 않도록 자주 빗겨야 해요."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 76,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "애교가 많고 사람을 잘 따르며 실내에서 키우기 무난합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "말티즈는 애교가 많지만 긴 털이 엉키기 쉬워요."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "말티즈는 온순하고 애교가 많으며 훈련에 잘 반응하고 공격성이 거의 없어 초보자에게 적합합니다."
+      }
+     ]
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 43,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "눈물 자국 관리와 슬개골 탈구 예방을 위한 바닥 환경이 중요합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "하얀 털을 가졌기 때문에 눈물 자국 등 위생 관리에 신경 써야 하며, 털을 길게 기르지 않는 이상 자주 빗어주어야 합니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-3",
+       "sentence": "몰티즈는 작은 체구와 하얀 털이 특징이며, 꾸준한 털 관리와 눈물 자국 관리가 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 42,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "몸집이 작고 온순하며, 보호자를 향한 애착과 충성심이 강합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "애교가 많고 사람을 잘 따르며 실내에서 키우기 무난합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "말티즈는 보호자에게 애착이 강한 편이라 혼자 있는 시간에 적응하도록 돕는 게 좋아요."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 40,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "몸집이 작고 온순하며, 보호자를 향한 애착과 충성심이 강합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "순하고 애교 많지만 고집이 강할 수 있음"
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "말티즈는 온순하고 애교가 많으며 훈련에 잘 반응하고 공격성이 거의 없어 초보자에게 적합합니다."
+      }
+     ]
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 28,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 짖음이 있을 수 있어 어릴 때부터 훈련이 중요합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "경계 짖음이 생길 수 있어 어릴 때부터 사회화·훈련을 해주는 게 중요해요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "성격이 활발하고 약간의 고집이 있을 수 있어 어릴 때 사회화 훈련과 짖음 교육을 잘해주는 것이 좋습니다."
+      }
+     ]
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 22,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "말티즈는 보호자에게 애착이 강한 편이라 혼자 있는 시간에 적응하도록 돕는 게 좋아요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "사회화와 분리불안 관리에는 신경 써 주는 게 좋아요."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 털 관리와 분리불안에 신경 써야 합니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bichon",
+   "name": "비숑 프리제",
+   "kind": "dog",
+   "answers": 256,
+   "described": 212,
+   "care": 10,
+   "gap": null,
+   "traits": [
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 116,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털 빠짐이 적은 편에 속하며, 사람과 노는 것을 좋아해 친화력이 좋습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "밝고 사교적인 성향에 솜사탕 같은 털이 매력적이지만 엉킴 방지 빗질과 미용 관리가 손이 갑니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "비숑은 활발하고 사교적이에요."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 114,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털 빠짐은 적은 편이지만, 곱슬털 관리와 빗질에 손이 많이 가요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 덜 날리는 대신 엉키기 쉬워 빗질을 자주 해주는 편이 좋아요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "밝고 사교적인 성향에 솜사탕 같은 털이 매력적이지만 엉킴 방지 빗질과 미용 관리가 손이 갑니다."
+      }
+     ]
+    },
+    {
+     "id": "lessshed",
+     "say": "털이 덜 빠진다",
+     "n": 108,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털 빠짐은 적은 편이지만, 곱슬털 관리와 빗질에 손이 많이 가요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 덜 날리는 대신 엉키기 쉬워 빗질을 자주 해주는 편이 좋아요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털 빠짐이 적은 편에 속하며, 사람과 노는 것을 좋아해 친화력이 좋습니다."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 66,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "비숑은 활발하고 사교적이에요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "성격이 매우 활발하고 이른바 '비숑타임(갑자기 광란의 질주를 하는 행동)'으로 유명할 만큼 에너지가 넘칩니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "에너지가 넘치는 편이라 산책과 분리불안 예방에 신경 써야 해요."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 39,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털이 빠지지 않는 편이고 온순하며 사람을 잘 따릅니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "'비숑 타임'이라 불릴 만큼 유쾌하고 장난기가 넘치면서도, 성격 자체가 모나지 않고 유순합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "풍성한 곱슬털 덕분에 청소 부담이 상대적으로 적고, 대체로 차분하다는 평가가 있어요."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 16,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "사교성과 낙천적인 성격을 지녔고, 가족에게 애정을 보이면서도 비교적 독립적인 면이 있어 실내 공동생활에 자주 추천됩니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "비숑 프리제 — 애정 많고 장난기 있지만 실내 적응력 높음."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-08",
+       "slug": "dogs-best-general",
+       "sentence": "털 빠짐과 털 날림이 매우 적고 성격이 밝고 애교가 많습니다."
+      }
+     ]
+    },
+    {
+     "id": "quiet",
+     "say": "잘 짖지 않는다",
+     "n": 8,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "짖음이 많지 않은 편이라 아파트에 많이 키웁니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "분리불안이 비교적 적고 헛짖음이 적어 아파트 생활에 잘 맞습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-01",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "털 빠짐이 적고 공격성이 거의 없으며 헛짖음도 적은 편입니다."
+      }
+     ]
+    },
+    {
+     "id": "kids",
+     "say": "아이와 잘 지낸다",
+     "n": 7,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "공격성이 거의 없고 참을성이 많아 아이들이 있는 가정에서도 잘 어울립니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "아이와 함께 키우는 가정에 적합하다고 소개될 만큼 온순하고 쉽게 흥분하지 않는 편으로 평가됩니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-01",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "느긋하고 낙천적이며 사교성이 좋아 아이들이나 다른 반려동물과도 잘 지냅니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shihtzu",
+   "name": "시츄",
+   "kind": "dog",
+   "answers": 211,
+   "described": 160,
+   "care": 42,
+   "gap": {
+    "id": "heat",
+    "say": "더위를 탄다",
+    "hi": {
+     "slug": "dog-breeds-apartment-living-ko",
+     "of": 63,
+     "n": 11
+    },
+    "lo": {
+     "slug": "dog-breeds-families-ko",
+     "of": 33,
+     "n": 0
+    }
+   },
+   "traits": [
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 138,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "비교적 차분하고 느긋한 성격이라 짧은 산책을 즐기는 편입니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "사교적이고 느긋하며 ‘천사견’이라는 별명이 있을 정도로 성격이 온화합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "활동량이 많지 않고 온순한 편이라 층간소음이나 짖음 걱정을 덜기 좋습니다."
+      }
+     ]
+    },
+    {
+     "id": "quiet",
+     "say": "잘 짖지 않는다",
+     "n": 61,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "성격이 느긋하고 헛짖음이 적은 편이라 초보 집사들이 키우기 비교적 수월합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "시츄는 느긋하고 짖음이 적은 편이라 조용한 생활을 원하는 가정에 잘 맞아요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "온순하고 짖음이 적은 편이라 조용한 실내 환경이나 어린아이·고령 가족이 함께 지내기에 적합합니다."
+      }
+     ]
+    },
+    {
+     "id": "lessshed",
+     "say": "털이 덜 빠진다",
+     "n": 49,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 적게 빠지는 편이며, 미용으로 짧게 관리하는 경우가 많습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 길게 자라는 장모종이지만, 털 빠짐이 적은 편에 속합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "시츄는 긴 털을 가진 장모종이지만 털 빠짐이 적은 편이에요."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 39,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털이 길게 자라므로 매일 빗질을 해주고 주기적인 관리가 필요합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 적게 빠지는 편이며, 미용으로 짧게 관리하는 경우가 많습니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털 관리가 필요하고, 주둥이가 짧은 개체는 호흡 문제에 주의해야 합니다."
+      }
+     ]
+    },
+    {
+     "id": "lazy",
+     "say": "적게 움직인다",
+     "n": 23,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "활동량이 많지 않고 온순한 편이라 층간소음이나 짖음 걱정을 덜기 좋습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "운동량이 그리 많지 않고 집안에서 주인을 조용히 따라다니는 것을 좋아해 아파트 생활에 잘 적응합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "시츄는 활동량이 적고 비교적 조용해 아파트 생활에 잘 맞는다는 평가가 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "breath",
+     "say": "호흡 주의",
+     "n": 21,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털 관리가 필요하고, 주둥이가 짧은 개체는 호흡 문제에 주의해야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "털 빠짐이 비교적 적은 편이지만 안구·호흡기 등 체질적 관리에 신경 써야 해요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "식탐이 많은 편이라 체중 조절에 신경 써야 하며, 코가 짧은 단두종이므로 호흡기 건강 관리가 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 15,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "고집이 있거나 체력이 약한 편이라 짧은 산책과 식단 관리가 중요해요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "고집이 조금 세거나 마이웨이 성향이 있을 수 있지만, 대체로 느긋하고 웬만해서는 화를 내지 않는 '보살 견종'으로 불립니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general",
+       "sentence": "고집이 조금 있을 수 있으며, 안구 건강과 피부 체크를 자주 해줘야 합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 14,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "사교적이고 느긋하며 ‘천사견’이라는 별명이 있을 정도로 성격이 온화합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "온순하고 사람을 좋아하며 실내 적응력이 좋습니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "느긋하고 다정한 성향으로 소개되며, 긴 털과 얼굴 주변을 꾸준히 관리해 주는 것이 좋습니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pomeranian",
+   "name": "포메라니안",
+   "kind": "dog",
+   "answers": 103,
+   "described": 52,
+   "care": 24,
+   "gap": null,
+   "traits": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 36,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "풍성한 이중모와 활발한 성격이 특징이며, 털갈이 빗질과 슬개골·기관 건강 관리가 필요합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "활발하고 당당하며 애교가 넘치지만, 헛짖음이나 털 빠짐이 다소 있을 수 있어 어릴 때부터 사회화 교육이 중요합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "작고 활발하지만 짖음이 있는 편이라 어릴 때부터 짖음 훈련이 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 19,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "활발하고 당당하며 애교가 넘치지만, 헛짖음이나 털 빠짐이 다소 있을 수 있어 어릴 때부터 사회화 교육이 중요합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "외모 인기가 높지만 경계심이 있어 잘 짖을 수 있고 다리 골격이 약한 편이라 미끄럼 방지 매트와 계단, 조기 짖음 교육이 중요합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "작고 활발하지만 짖음이 있는 편이라 어릴 때부터 짖음 훈련이 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 16,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "포메라니안은 털갈이 시 빗질에 신경 써야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "풍성한 이중모와 활발한 성격이 특징이며, 털갈이 빗질과 슬개골·기관 건강 관리가 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general-3",
+       "sentence": "풍성한 털을 관리하려면 주기적인 빗질과 미용을 감당할 수 있는지 살펴봐야 해요."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 12,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "활발하고 당당하며 애교가 넘치지만, 헛짖음이나 털 빠짐이 다소 있을 수 있어 어릴 때부터 사회화 교육이 중요합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "작고 애교가 많지만 호기심과 경계심이 있어 잘 짖을 수 있고, 다리 관절이 약해 미끄럼 방지 매트와 계단 설치가 도움이 됩니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "풍성한 털과 활발하고 애교 많은 성격이 특징입니다."
+      }
+     ]
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 5,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "풍성한 이중모와 활발한 성격이 특징이며, 털갈이 빗질과 슬개골·기관 건강 관리가 필요합니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-3",
+       "sentence": "짖음, 슬개골, 털 관리가 주요 고려사항입니다."
+      }
+     ]
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 4,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "다만 털이 많이 빠지는 편이라 풍성한 털을 유지하면서도 청소 부담을 줄이고 싶다면 신중히 고려하는 편이 좋아요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "또한 이중모라 털이 꽤 많이 빠지는 편입니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-01",
+       "slug": "dogs-best-general-3",
+       "sentence": "활기차고 용맹한 성격이지만 털 빠짐이 심하고 예민한 편이라 어릴 때부터 짖음 교육 등 사회화 훈련이 중요합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 3,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "조용하고 사교성이 좋으며 운동량이 적습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-10-25",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "활기차고 충성심이 깊으나, 경계심이 많아 짖음\\(헛짖음\\) 교육을 어릴 때 철저히 해야 아파트에서 키우기 수월합니다."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 3,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-3",
+       "sentence": "인형 같은 비주얼로 큰 사랑을 받으며, 활발하고 영리하며 자립심이 조금 있는 편입니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "단, 어릴 때 사회화 훈련을 잘 시키지 않으면 짖음이 생길 수 있습니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "retriever",
+   "name": "리트리버",
+   "kind": "dog",
+   "answers": 213,
+   "described": 183,
+   "care": 63,
+   "gap": {
+    "id": "moreshed",
+    "say": "털이 많이 빠진다",
+    "hi": {
+     "slug": "dogs-best-general-2",
+     "of": 59,
+     "n": 40
+    },
+    "lo": {
+     "slug": "dog-breeds-easiest-train-ko",
+     "of": 65,
+     "n": 1
+    }
+   },
+   "traits": [
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 137,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "사람을 매우 좋아하고 칭찬이나 간식 보상에 대한 반응이 폭발적입니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "사람을 좋아하고 성격이 온순해 기본 훈련과 간식 보상 훈련에 잘 반응합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "골든 리트리버 — 친화적이고 훈련성이 좋은 편이라 가족견으로 많이 고려해요."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 119,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "사람을 좋아하고 성격이 온순해 기본 훈련과 간식 보상 훈련에 잘 반응합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "'천사견'이라는 별명이 있을 정도로 온순하고 다정하며, 공격성이 매우 낮습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "온순하고 칭찬·간식에 잘 반응해 초보 보호자도 훈련하기 수월한 편입니다."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 114,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "아이들과 함께 뛰놀며 에너지를 발산하기에 최고의 친구가 되어 줍니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "골든 리트리버는 훈련에 협조적이지만 몸집이 크고 충분한 운동이 필요해요."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "사람과 잘 어울리는 편이지만 매일 산책과 놀이가 필요하고 털도 꽤 빠집니다."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 99,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "사람을 좋아하고 성격이 온순해 기본 훈련과 간식 보상 훈련에 잘 반응합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "훈련시키기 쉽고 가족에게 헌신적입니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "래브라도리트리버는 음식 보상에 적극적이고 활발하며 지능이 뛰어나 기꺼이 배우려는 성향이 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "kids",
+     "say": "아이와 잘 지낸다",
+     "n": 65,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "아이에게 관대하고 인내심이 강해 어린 자녀가 있는 집에 적합합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "'천사견'이라는 별명이 있을 정도로 온순하고 인내심이 강하며 사람을 잘 따릅니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "골든 리트리버와 래브라도 리트리버는 온화하고 인내심이 강해 가족견으로 인기가 높습니다."
+      }
+     ]
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 62,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "사람과 잘 어울리는 편이지만 매일 산책과 놀이가 필요하고 털도 꽤 빠집니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "털갈이가 많아 자주 빗어줘야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "지능이 높아 훈련 습득이 빠르지만, 털 빠짐이 매우 심하고 활동량이 많아 매일 충분한 산책이 필수입니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 32,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "털갈이가 많아 자주 빗어줘야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "골든 리트리버보다 털이 짧아 빗질 등 털 관리는 조금 더 수월하지만, 역시 털 빠짐은 많은 편입니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "대형견 중에서는 단연 선호도 최상위권으로, 천사 같은 성격으로 유명하지만 넓은 활동량과 털 관리가 필수적입니다."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 8,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "골든 리트리버 는 사람에 대한 애정과 참을성이 깊어 훌륭한 가족견으로 꼽힙니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "사람에 대한 애정이 깊어 칭찬과 간식 보상만으로도 기본적인 훈련부터 고난도 훈련까지 수월하게 소화합니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yorkie",
+   "name": "요크셔테리어",
+   "kind": "dog",
+   "answers": 78,
+   "described": 57,
+   "care": 5,
+   "gap": null,
+   "traits": [
+    {
+     "id": "lessshed",
+     "say": "털이 덜 빠진다",
+     "n": 40,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "사람 머리카락처럼 자라는 털이라 털갈이가 적습니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "윤기 나는 긴 털이 특징인 소형견으로, 털 빠짐이 적은 편이에요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "사람의 머리카락처럼 털이 계속 자라나는 단일모 구조여서 털갈이를 거의 하지 않습니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 29,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 가늘어 쉽게 엉키므로 장모로 키울 경우 세심한 관리가 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "활발하고 영리한 편이지만 털이 잘 엉키므로 자주 빗질해 주는 것이 중요합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "사람 머리카락처럼 자라서 빠짐이 적지만 정기적인 미용이 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 15,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "활발하고 영리한 편이지만 털이 잘 엉키므로 자주 빗질해 주는 것이 중요합니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general-3",
+       "sentence": "전통적으로 인기 많은 소형견, 활발하고 영리함."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general",
+       "sentence": "체구가 작고 활발합니다."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 10,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "활발하고 영리한 편이지만 털이 잘 엉키므로 자주 빗질해 주는 것이 중요합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general",
+       "sentence": "용감하고 영리하며 보호자에 대한 애정이 깊습니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general-3",
+       "sentence": "전통적으로 인기 많은 소형견, 활발하고 영리함."
+      }
+     ]
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 3,
+     "ais": 2,
+     "quotes": []
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 3,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general",
+       "sentence": "용감하고 영리하며 보호자에 대한 애정이 깊습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "dogs-best-general",
+       "sentence": "용감하고 활달하며 애교가 많음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schnauzer",
+   "name": "슈나우저",
+   "kind": "dog",
+   "answers": 55,
+   "described": 48,
+   "care": 0,
+   "gap": null,
+   "traits": [
+    {
+     "id": "lessshed",
+     "say": "털이 덜 빠진다",
+     "n": 40,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "철사 같은 털이 자라며 빠짐이 적은 편입니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 적게 빠지는 편이고 활발한 성격이에요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "털갈이가 거의 없는 편으로 꼽히며 활달하고 똑똑해요."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 23,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "주기적인 스트리핑이나 미용이 필요합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "빗질과 주기적인 미용을 고려해야 해요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general",
+       "sentence": "털이 적게 빠지는 편이지만, 털 관리와 피부 건강 신경 써야 해요."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 20,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털이 적게 빠지는 편이고 활발한 성격이에요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "에너지가 넘쳐서 산책과 놀이 시간을 챙겨주는 게 좋아요."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "털빠짐이 적고 체구에 비해 활발해 인기가 많습니다."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 13,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "털갈이가 거의 없는 편으로 꼽히며 활달하고 똑똑해요."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "털이 비교적 덜 빠지고 똑똑해요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general",
+       "sentence": "쾌활하고 장난기가 많으며, '작은 거인'이라 불릴 만큼 튼튼하고 영리한 소형견입니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 4,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "미니어처 슈나우저보다 묵직하며, 든든하고 경비견 성향이 있으면서도 가족에게는 다정합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general",
+       "sentence": "경계심이 조금 있으나 충성심과 보호 본능이 강합니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corgi",
+   "name": "웰시코기",
+   "kind": "dog",
+   "answers": 51,
+   "described": 29,
+   "care": 16,
+   "gap": null,
+   "traits": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 18,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "똑똑하고 학습 능력이 좋지만, 활동량이 많아 지루해하면 말을 안 들을 수 있습니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "사람을 좋아하고 영리하지만, 목양견 출신이라 매일 산책과 놀이 시간을 충분히 챙겨야 해요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "영리하고 눈치가 빠르며 유쾌한 성격을 지녔으나, 목양견 출신이라 운동량이 꽤 필요하고 털 빠짐이 심한 편입니다."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 13,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "똑똑하고 학습 능력이 좋지만, 활동량이 많아 지루해하면 말을 안 들을 수 있습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "영리하고 눈치가 빠르며 유쾌한 성격을 지녔으나, 목양견 출신이라 운동량이 꽤 필요하고 털 빠짐이 심한 편입니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "목축견 출신이라 집중력이 높고 지능이 우수합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 10,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "짧은 다리와 엉덩이가 매력 포인트이며, 밝고 사교적인 성격을 가졌습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "영리하고 친근하지만 활동량이 어느 정도 필요하고 짖음이 있을 수 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 10,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "또한 허리가 길고 다리가 짧아 비만이 되면 디스크 위험이 있으므로 체중 조절과 격한 점프 관리에 신경 써야 합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "허리가 길고 다리가 짧아 고관절이나 허리 디스크 관리가 필수적이며, 이중모라 털 뿜뿜 주기가 찾아옵니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "허리·관절 관리 필요."
+      }
+     ]
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 4,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "영리하고 눈치가 빠르며 유쾌한 성격을 지녔으나, 목양견 출신이라 운동량이 꽤 필요하고 털 빠짐이 심한 편입니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-2",
+       "sentence": "목축견 출신이라 운동량이 많고 털 빠짐이 매우 심합니다."
+      }
+     ]
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 3,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "영리하고 친근하지만 활동량이 어느 정도 필요하고 짖음이 있을 수 있습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "본능적으로 발뒤꿈치를 가볍게 입으로 무는\\(Herding\\) 습관이나 짖음은 어릴 때 교정 훈련이 필요합니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "samoyed",
+   "name": "사모예드",
+   "kind": "dog",
+   "answers": 27,
+   "described": 26,
+   "care": 19,
+   "gap": null,
+   "traits": [
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 21,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "사람과 다른 동물에게 두루두루 친화적이며 사교성이 좋습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "추위에 강하고 다정다감하며 장난기가 많지만, 썰매견 출신이라 활동량이 많고 이중모 특성상 털 관리에 손이 많이 갑니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "사모예드는 사람을 좋아하는 편이지만 세 품종 모두 꾸준한 운동과 털 관리가 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 16,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "활발하고 털이 많이 빠지며, 더위에 약합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "매일 빗질을 해줄 부지런함이 필수이며, 추운 지방 출신이라 더위에 약하므로 여름철 온도 조절에 신경 써야 합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "빗질을 꾸준히 해주고, 더위에 약한 편이라 여름철 실내 온도와 습도도 신경 쓰는 편이 좋습니다."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 9,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "활발하고 털이 많이 빠지며, 더위에 약합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "추위에 강하고 다정다감하며 장난기가 많지만, 썰매견 출신이라 활동량이 많고 이중모 특성상 털 관리에 손이 많이 갑니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "사모예드는 사람을 좋아하는 편이지만 세 품종 모두 꾸준한 운동과 털 관리가 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 8,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "매일 빗질을 해줄 부지런함이 필수이며, 추운 지방 출신이라 더위에 약하므로 여름철 온도 조절에 신경 써야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "추위에 강하고 다정다감하며 장난기가 많지만, 썰매견 출신이라 활동량이 많고 이중모 특성상 털 관리에 손이 많이 갑니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "사모예드는 사람을 좋아하는 편이지만 세 품종 모두 꾸준한 운동과 털 관리가 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 6,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "활발하고 털이 많이 빠지며, 더위에 약합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "사모예드는 사람을 좋아하는 편이지만, 빽빽한 이중모 때문에 털 빠짐이 많아요."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "사교성이 좋고 다정하지만, 이중모를 가지고 있어 털 빠짐이 많고 더위에 약해 여름철 온도 관리가 중요합니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed",
+   "name": "믹스견",
+   "kind": "dog",
+   "answers": 92,
+   "described": 15,
+   "care": 0,
+   "gap": null,
+   "traits": []
+  },
+  {
+   "id": "ragdoll",
+   "name": "랙돌",
+   "kind": "cat",
+   "answers": 126,
+   "described": 123,
+   "care": 7,
+   "gap": null,
+   "traits": [
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 107,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "안기는 걸 비교적 잘 받아들이고 차분하고 다정한 편이라고 알려져 있어요."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "랙돌은 다정하고 온순하며 사람을 잘 따르고 안으면 몸에 힘을 빼는 경향이 있습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "온순하고 느긋하며 어린아이와도 비교적 잘 어울리는 편이라 가족묘로 자주 거론됩니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 69,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "랙돌은 다정하고 온순하며 사람을 잘 따르고 안으면 몸에 힘을 빼는 경향이 있습니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "보통 랙돌(Ragdoll)이 가장 애교 많고 사람을 잘 따르는 품종으로 많이 꼽혀요."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "온순하고 사람을 잘 따르며, 안으면 몸에 힘을 빼고 축 늘어진다고 해서 이름이 붙었습니다."
+      }
+     ]
+    },
+    {
+     "id": "floppy",
+     "say": "안으면 늘어진다",
+     "n": 68,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "랙돌은 다정하고 온순하며 사람을 잘 따르고 안으면 몸에 힘을 빼는 경향이 있습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "온순하고 사람을 잘 따르며, 안으면 몸에 힘을 빼고 축 늘어진다고 해서 이름이 붙었습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "‘봉제인형’이라는 뜻의 이름을 가진 랙돌은 안아 올리면 인형처럼 몸을 힘 빼고 축 늘어질 정도로 온순합니다."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 43,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "애교가 많은 고양이로는 보통 랙돌(Ragdoll)이 가장 많이 꼽힙니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "보통 랙돌(Ragdoll)이 가장 애교 많고 사람을 잘 따르는 품종으로 많이 꼽혀요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "애교 많은 고양이 품종으로는 랙돌이 대표적이에요."
+      }
+     ]
+    },
+    {
+     "id": "kids",
+     "say": "아이와 잘 지낸다",
+     "n": 33,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "온순하고 느긋하며 어린아이와도 비교적 잘 어울리는 편이라 가족묘로 자주 거론됩니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "공격성이 매우 낮고, 인내심이 강해 어린아이들이 있는 가정에서 키우기 가장 좋은 품종 중 하나로 꼽힙니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "성격이 매우 온순하고 사람을 좋아해서 어린아이가 있는 집에 잘 맞습니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 20,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 털 관리가 필요하고 심장·신장 관련 유전 질환 소인을 염두에 두어야 합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 성격은 개체마다 다르고, 장모종은 빗질 관리도 고려해야 해요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 긴 털이 엉키지 않도록 주 2 ~ 3회 이상 빗질이 필요하고, 큰 몸집에 맞는 넉넉한 화장실과 캣타워가 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 7,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "몸집이 굵직한 대형묘이며, 유전적으로 심장질환(비대성 심근증)에 주의해야 하므로 정기 검진이 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-11-01",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "랙돌은 안기는 것을 좋아하며 순한 성격으로 알려져 있으나, 유전적으로 비대성 심근증에 취약할 수 있습니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mainecoon",
+   "name": "메인쿤",
+   "kind": "cat",
+   "answers": 98,
+   "described": 87,
+   "care": 3,
+   "gap": null,
+   "traits": [
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 75,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "온순하고 사교적이며 \"개 같은 고양이\"라는 별명이 있습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "덩치가 크지만 다정한 편으로 꼽히며, 지능이 높고 활동 공간과 놀이 시간이 필요합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "덩치와 달리 성격이 매우 온화하고 다정하여 '온순한 거인(Gentle Giant)'이라 불립니다."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 65,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "온순하고 사교적이며 \"개 같은 고양이\"라는 별명이 있습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "덩치와 달리 성격이 매우 온화하고 다정하여 '온순한 거인(Gentle Giant)'이라 불립니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "덩치는 크지만 순하고 장난기가 많아 가족과 어울리기 좋으나, 운동량이 많고 유전 질환 관리에 신경 써야 해요."
+      }
+     ]
+    },
+    {
+     "id": "kids",
+     "say": "아이와 잘 지낸다",
+     "n": 16,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "메인쿤은 덩치가 크고 느긋한 편이라 아이와 함께 지내기 좋은 후보예요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "가족 구성원 모두와 두루 친하게 지내며, 아이들과도 장난을 치며 잘 어울립니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "털이 많아 빗질이 필요하지만, 아이들과 잘 어울리는 편입니다."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 15,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "덩치에 안 맞게 집사 뒤를 그림자처럼 쫓아다니며, 골골거리거나 수다스러운 울음소리로 애정을 표현합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "덩치와는 반전으로 매우 다정하고 상냥하며, 조용한 목소리로 은근하게 애교를 부립니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "원하는 애교 형태가 있다면 품종 이름보다 실제로 어떤 방식으로 교감하는지를 관찰하는 편이 정확해요."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 12,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "덩치가 크지만 다정한 편으로 꼽히며, 지능이 높고 활동 공간과 놀이 시간이 필요합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "덩치와 달리 매우 다정다감하고 친근하며, 지능이 높아 간단한 훈련도 잘 따릅니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "지능이 높고 사회성이 좋아 강아지처럼 가족을 잘 따르며 장난기도 많습니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 12,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "털이 많아 빗질이 필요하지만, 아이들과 잘 어울리는 편입니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "덩치가 큰 만큼 먹는 양과 배설물 양이 많고, 털 관리에 손이 꽤 갑니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "활동성·털 관리 난이도도 균형적이며 다른 반려동물과의 호환성도 높음."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 11,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "덩치는 크지만 순하고 장난기가 많아 가족과 어울리기 좋으나, 운동량이 많고 유전 질환 관리에 신경 써야 해요."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "체格이 크지만 성격이 순하고 활발하게 놀아주기 좋습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "튼튼한 체격을 가졌기 때문에 에너지가 넘치는 아이들과 함께 놀기에도 적합합니다."
+      }
+     ]
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 3,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "고양이 중 가장 큰 대형견급(?) 체구를 자랑하지만, 목소리는 매우 부드럽고 가셔(chirp) 내는 독특한 울음소리를 냅니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-10-25",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "보호자 곁을 맴돌며 짹짹거리는 울음소리로 애교를 부립니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "siamese",
+   "name": "샴",
+   "kind": "cat",
+   "answers": 71,
+   "described": 47,
+   "care": 12,
+   "gap": null,
+   "traits": [
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 39,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "날렵하고 우아한 외모와 달리 수다스럽고 감정이 풍부한 품종입니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "샴은 수다스럽고 사람을 따라다니지만, 오래 혼자 두면 힘들어하는 경향이 있습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "말이 많고 주인과 교감하려는 성향이 강합니다."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 19,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "수다쟁이처럼 울음소리로 소통하고 보호자를 졸졸 따라다니며 애정을 표현하는 경우가 많아요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "위 순위는 여러 자료에서 애교 많은 품종으로 언급된 횟수를 바탕으로 한 것이어서, 실제 애교 순위를 뜻하지는 않아요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "관심을 받는 것을 매우 좋아하며, 집사에게 끊임없이 애정을 갈구하고 집안 곳곳을 그림자처럼 따라다닙니다."
+      }
+     ]
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 12,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "샴은 수다스럽고 사람을 따라다니지만, 오래 혼자 두면 힘들어하는 경향이 있습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "외로움을 상당히 많이 타기 때문에 집사 곁에 딱 붙어 자거나 안겨 지내기를 좋아합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "혼자 있는 시간을 힘들어한다는 설명도 있으므로, 하루 동안 함께할 수 있는 시간이 확보돼야 해요."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 6,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-11-08",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "말이 많고 주인과 적극적으로 소통하려 하며, 사람을 좋아하는 성향이 강합니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koshort",
+   "name": "코리안 쇼트헤어",
+   "kind": "cat",
+   "answers": 58,
+   "described": 39,
+   "care": 0,
+   "gap": null,
+   "traits": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 21,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "영리하고 활발하며 사람을 잘 따릅니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "잔병치레가 적고 활발하며, 유기묘 입양 등을 통해 가족의 일원으로 맞이하기 가장 좋은 선택지 중 하나입니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "활발하고 친근하며 사람과 어울리는 것을 좋아합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 12,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "친화력이 좋고 정이 많으며 개냥이 성향을 보이는 개체가 많습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "가족들과 친화력이 높고 장난기가 많아 아이들과 놀이 친구로 좋습니다."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 9,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "영리하고 활발하며 사람을 잘 따릅니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "개체별로 차이가 크지만, 일반적으로 매우 영리하고 잔병치레가 적으며 생명력이 강합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "개체에 따라 차이가 있지만, 활발하고 영리하며 적응력이 매우 뛰어납니다."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 9,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "튼튼하고 잔병치레가 적은 편이며, 애교가 많아 가족들의 사랑을 듬뿍 받습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "다만 같은 품종이라도 개체마다 성격 차이가 크고, 믹스묘(코숏)도 애교가 많은 경우가 많습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "품종과 상관없이 집사에게 무한 애교를 부리는 '코리안 숏헤어\\(길냥이 출신 믹스묘\\)' 중에도 개냥이가 정말 많답니다."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 6,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "건강한 편이고 유전병이 적으며, 성격이 순한 개체가 많습니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "그래서 “코리안 숏헤어라서 온순하다”고 단정하기보다, 입양 전에 실제 성격과 다른 동물에 대한 반응을 확인하는 편이 좋습니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 5,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "털 관리가 부담스럽다면 단모종인 코리안숏헤어도 좋은 선택이에요."
+      }
+     ]
+    },
+    {
+     "id": "kids",
+     "say": "아이와 잘 지낸다",
+     "n": 4,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "국내 보호소나 구조묘 입양을 통해 쉽게 만날 수 있어 생명 존중의 의미를 아이들에게 가르쳐주기에도 좋습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-01",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "장난기가 많아 아이들과 신나게 놀아주기에 좋습니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fold",
+   "name": "스코티시 폴드",
+   "kind": "cat",
+   "answers": 55,
+   "described": 36,
+   "care": 8,
+   "gap": null,
+   "traits": [
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 22,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "성격이 매우 차분하고 유순하며, 사람과의 교감을 즐깁니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "차분하고 사람에게 부드럽게 다가오는 편입니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "차분하면서도 사람 곁에 다가와 쓰다듬어 주길 바라는 애교가 많은 편입니다."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 21,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "차분하면서도 사람 곁에 다가와 쓰다듬어 주길 바라는 애교가 많은 편입니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "스코티시 폴드는 온순하고 애교가 많으며 집사와의 교감을 매우 좋아하는 사랑스러운 성격을 지니고 있습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "사람과 교감하는 것을 즐기며, 다가가서 부비거나 애교를 부리는 행동을 잘합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 11,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "성격이 매우 차분하고 다정다감하며, 사람과 교감하는 것을 즐깁니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "친근한 성격과 애교로 가족 단위에서 인기가 높습니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "스코티시 폴드는 다정하고 보호자와 유대가 강하며, 무릎에 앉는 것을 좋아하는 품종으로 언급됩니다."
+      }
+     ]
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 6,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "스코티시 폴드처럼 관절·연골 소인이 있거나, 일부 품종처럼 주기적인 검진이 필요한 경우가 있습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "스코티시 폴드는 귀여운 외모 때문에 인기가 많지만, 유전적으로 관절 질환이 생기기 쉬워 신중하게 고려하는 것이 좋습니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "장모종은 매일 또는 자주 빗질이 필요하며, 대형 품종은 성장 과정에서 관절 관리에 유의해야 합니다."
+      }
+     ]
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안하다",
+     "n": 3,
+     "ais": 2,
+     "quotes": []
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 3,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "장모종은 매일 또는 자주 빗질이 필요하며, 대형 품종은 성장 과정에서 관절 관리에 유의해야 합니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "russian",
+   "name": "러시안 블루",
+   "kind": "cat",
+   "answers": 44,
+   "described": 38,
+   "care": 20,
+   "gap": null,
+   "traits": [
+    {
+     "id": "shy",
+     "say": "낯을 가린다",
+     "n": 20,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "낯을 가리는 편이어서 낯선 사람이 자주 드나드는 시끄러운 환경보다는 안정적인 분위기를 좋아합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "가족에게는 다정하지만 낯선 사람에게는 조심스러운 편이라, 차분하고 안정적인 집안 분위기에 잘 맞아요."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "러시안블루는 낯가림이 있지만, 익숙한 보호자에게는 먼저 다가가거나 곁에 앉는 등 애교를 보이는 면이 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 18,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "낯을 조금 가리지만, 가족에게는 엄청난 애정을 쏟아붓는 충직한 성격입니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "러시안블루는 낯가림이 있지만, 익숙한 보호자에게는 먼저 다가가거나 곁에 앉는 등 애교를 보이는 면이 있습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "처음에는 낯을 가릴 수 있으나 마음을 연 뒤에는 애정이 깊고 충성심이 강한 편입니다."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 16,
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "가족에게는 다정하지만 낯선 사람에게는 조심스러운 편이라, 차분하고 안정적인 집안 분위기에 잘 맞아요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "집안을 시끄럽게 하지 않고 얌전하며, 깔끔하고 독립적인 성향도 적절히 갖추고 있어 차분한 가정환경을 선호하는 곳에 알맞습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "조용하고 얌전하며, 가족들에게는 무한한 애정을 주지만 낯선 사람에게는 살짝 경계심이 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 14,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "가족에게는 다정하지만 낯선 사람에게는 조심스러운 편이라, 차분하고 안정적인 집안 분위기에 잘 맞아요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "낯을 조금 가리지만, 가족에게는 한없이 다정하고 충성스러우며 ‘개냥이’ 매력을 뽐냅니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-01",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "낯을 조금 가리지만, 내 사람에게는 한없이 다정하고 얌전한 성격입니다."
+      }
+     ]
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 9,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "울음소리를 잘 내지 않고 차분하기 때문에 공동주택이나 조용한 가정환경에 잘 맞습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "울음소리가 적고 깔끔하며, 단모종이라 털 관리가 비교적 수월합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "낯을 가리지만 가족에게는 무척 애교가 많고, 울음소리가 거의 없어 아파트 생활에 최적입니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 7,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "울음소리가 적고 깔끔하며, 단모종이라 털 관리가 비교적 수월합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-01",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "털 빠짐이 상대적으로 적다는 평가도 있지만, 단모종도 정기적인 빗질과 청소가 필요합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-10-25",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "단모종이라 털 관리가 비교적 수월합니다."
+      }
+     ]
+    },
+    {
+     "id": "lessshed",
+     "say": "털이 덜 빠진다",
+     "n": 4,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "깔끔한 성격에 털 빠짐이 단모종 중에서는 비교적 적은 편이며, 지능이 높아 집사의 기분을 잘 살핍니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-01",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "털 빠짐이 상대적으로 적다는 평가도 있지만, 단모종도 정기적인 빗질과 청소가 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 3,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "깔끔한 성격에 털 빠짐이 단모종 중에서는 비교적 적은 편이며, 지능이 높아 집사의 기분을 잘 살핍니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "은은한 청회색 털과 초록빛 눈이 매력적이며, 조용하고 영리합니다."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

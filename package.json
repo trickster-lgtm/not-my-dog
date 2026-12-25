@@ -1,0 +1,14 @@
+{
+  "name": "not-my-dog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "count": "node scripts/count.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node scripts/build.mjs",
+    "play": "node scripts/play.mjs dist"
+  }
+}

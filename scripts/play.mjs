@@ -1,0 +1,95 @@
+// 만든 페이지를 창 없는 크롬에서 실제로 눌러 본다. 하나라도 다르면 1로 끝난다.
+//   CHROME=<크롬 위치> node scripts/play.mjs <페이지 폴더>
+import path from 'node:path';
+import { openChrome } from './chrome.mjs';
+import { serve } from './serve.mjs';
+
+const site = await serve(path.resolve(process.argv[2] ?? 'dist'));
+const c = await openChrome();
+let bad = 0;
+const check = (name, ok, got) => { if (!ok) bad += 1; console.log(ok ? '맞음' : '다름', name, ok ? '' : JSON.stringify(got)); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const go = async (p = '') => { await c.goto('about:blank'); await c.goto(site.url + p); for (let i = 0; i < 80 && !(await c.evaluate('document.documentElement.dataset.ready ?? ""')); i += 1) await sleep(50); };
+const text = (s) => c.evaluate(`document.querySelector(${JSON.stringify(s)})?.textContent ?? ''`);
+const count = (s) => c.evaluate(`document.querySelectorAll(${JSON.stringify(s)}).length`);
+const cut = '#pet path[stroke-dasharray="5 6"]';
+// 화면에 보이는 자리의 한가운데를 실제 마우스로 누른다
+async function tap(s) {
+  const p = await c.evaluate(`(() => { const e = document.querySelector(${JSON.stringify(s)}); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = (e.querySelector('text') ?? e).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  if (!p) throw new Error(`누를 것이 없습니다: ${s}`);
+  for (const type of ['mousePressed', 'mouseReleased']) await c.send('Input.dispatchMouseEvent', { type, x: p[0], y: p[1], button: 'left', clickCount: 1 });
+  await sleep(60);
+}
+const fill = async (s, v) => { await tap(s); await c.send('Input.insertText', { text: v }); await sleep(60); };
+
+try {
+  await go();
+  const ids = await c.evaluate(`fetch('breeds.json').then((r) => r.json()).then((d) => d.breeds.map((b) => b.id))`);
+  // 폭마다 모든 품종: 가로 넘침, 글자 크기, 단추 크기
+  for (const w of [320, 360, 390, 768, 1280]) {
+    const wrong = [];
+    await c.size(w, w < 700 ? 664 : 900, 1, w < 700);
+    for (const id of ids) {
+      await go(`${id}/`);
+      const r = await c.evaluate(`(() => { const o = []; if (document.documentElement.scrollWidth > innerWidth) o.push('넘침 ' + document.documentElement.scrollWidth); for (const e of document.querySelectorAll('main p,main h1,main h2,main a,main button,#more p,#more a')) { const f = parseFloat(getComputedStyle(e).fontSize); if (f < 14) o.push(e.textContent.slice(0, 12) + ' ' + f); } for (const e of document.querySelectorAll('button:not(.more)')) if (e.getBoundingClientRect().height < 48) o.push('단추 ' + e.textContent); for (const t of document.querySelectorAll('#pet text')) { const q = t.getBoundingClientRect(); if (q.left < 0 || q.right > innerWidth) o.push('잘림 ' + t.textContent); } return o; })()`);
+      if (r.length) wrong.push([id, ...r.slice(0, 3)]);
+    }
+    check(`폭 ${w}에서 ${ids.length}품종 모두 넘침, 잘림, 작은 글자, 작은 단추 없음`, !wrong.length, wrong);
+  }
+  await c.size(390, 664, 1, true);
+  await go();
+  const fold = await c.evaluate(`[document.querySelector('blockquote').getBoundingClientRect().top, document.querySelector('[data-mark=no]').getBoundingClientRect().top, document.querySelector('[data-mark=no]').getBoundingClientRect().bottom, innerHeight]`);
+  check('전화 첫 화면에 AI의 문장과 깎기 단추가 같이 보임', fold[2] <= fold[3] && fold[0] + 24 <= fold[1], fold);
+  await c.size(390, 844, 1, true);
+  await go();
+  for (const id of await c.evaluate(`[...document.querySelectorAll('#pet [data-t]')].map((e) => e.dataset.t)`)) {
+    await tap(`#pet [data-t="${id}"]`);
+    const [label, h] = [await c.evaluate(`document.querySelector('#pet [data-t="${id}"]').getAttribute('aria-label')`), await text('#panel h2')];
+    check(`뭉치 ${id}를 누르면 그 말이 열림`, label.startsWith(h), [label, h]);
+  }
+  await tap('#pet [data-t="smart"]');
+  const q1 = await text('blockquote');
+  await tap('[data-more]');
+  check('다른 AI의 문장으로 바뀜', (await text('blockquote')) !== q1, q1);
+  await tap('[data-mark=no]');
+  check('깎으면 점선이 됨', (await count(cut)) === 1);
+  check('다음 안 고른 말이 열림', (await text('#panel h2')) !== '똑똑하다');
+  await sleep(900);
+  await tap('#pet [data-t="smart"]');
+  await tap('[data-mark=no]');
+  check('한 번 더 누르면 털이 돌아옴', (await count(cut)) === 0);
+  await tap('[data-mark=no]'); await sleep(900);
+  await tap('#pet [data-t="alone"]'); await tap('[data-mark=very]'); await sleep(400);
+  await go();
+  check('다시 열어도 고른 말이 남음', (await count(cut)) === 1);
+  await tap('[data-finish]');
+  await fill('#name', '콩이');
+  const title = await text('#title');
+  check('이름과 다른 가짓수가 제목에 들어감', title.includes('푸들 콩이는') && title.includes('2가지'), title);
+  await fill('#own', '청소기를 무서워한다'); await tap('[data-own]');
+  check('붙인 말이 그림과 목록에 들어감', (await text('#pet')).includes('무서워한다') && (await text('#panel')).includes('주인이 붙였습니다'), await text('#panel'));
+  check('안 고른 말을 목록에 넣지 않음', (await count('.notes li')) === 3, await count('.notes li'));
+  await c.evaluate(`(() => { window.sent = ''; Object.defineProperty(navigator, 'share', { value: (x) => { window.sent = x.url; return Promise.resolve(); }, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: (x) => { window.sent = x; return Promise.resolve(); } }, configurable: true }); HTMLAnchorElement.prototype.click = function () { window.png = this.href.length; }; })()`);
+  await tap('[data-send]');
+  const sent = await c.evaluate('window.sent');
+  check('보내는 주소에 고른 것이 실림', sent.includes('/poodle/#m=') && sent.includes('n='), sent);
+  await tap('[data-png]'); await sleep(900);
+  check('그림이 만들어짐', (await c.evaluate('window.png ?? 0')) > 30000, await c.evaluate('window.png ?? 0'));
+  // 받는 사람
+  await c.evaluate('localStorage.clear()');
+  await go(sent.replace(site.url, ''));
+  check('받는 사람 화면에 보낸 이름과 물어볼 것이 보임', (await text('#title')).includes('콩이네') && (await text('#panel')).includes('데려오기 전에'), [await text('#title'), await text('#panel')]);
+  await tap('[data-mine]');
+  check('받은 사람이 자기 것을 새로 시작함', (await count(cut)) === 0 && (await count('[data-mark]')) === 3);
+  await go('mixed/');
+  check('믹스견은 AI의 털이 없음', (await count('#pet [data-t]')) === 0);
+  await tap('[data-tip]'); await fill('#own', '산책 & "간식"'); await tap('[data-own]');
+  check('믹스견에 주인의 말만 붙음', (await count('#pet [data-t]')) === 2, await count('#pet [data-t]'));
+  await go('ragdoll/');
+  await c.evaluate(`document.querySelector('#pet [data-t="heart"]').focus()`);
+  await c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await sleep(80);
+  check('키보드로 뭉치를 열 수 있음', (await text('#panel h2')) === '심장 건강 주의', await text('#panel h2'));
+} catch (e) { bad += 1; console.log('다름', e.message); } finally { await c.close(); site.close(); }
+console.log(bad ? `다른 것 ${bad}개` : '모두 맞음');
+process.exit(bad ? 1 : 0);

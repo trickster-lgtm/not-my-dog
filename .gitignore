@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cache/
+.private/
+.env
+.env.*
+!.env.example

@@ -18,7 +18,7 @@ try {
   for (const b of D.breeds) {
     const some = b.traits.length;
     const h = some ? `AI는<br><b>${esc(b.name)}</b>${josa(b.name, '이', '가').slice(b.name.length)}<br>이렇다고 합니다` : `AI가 말한<br><b>${esc(b.name)}</b>입니다`;
-    const p = some ? `우리 ${pet(b)}와 다르면 깎아 주십시오` : '어떤 개인지 붙여 주십시오';
+    const p = some ? `우리 ${pet(b)}와 다르면 ${b.kind === 'cat' ? '깎으십시오' : '깎아 주십시오'}` : '어떤 개인지 붙여 주십시오';
     await c.evaluate(`(async () => { document.documentElement.innerHTML = ${JSON.stringify(`<head><style>${css}</style></head><body><div class="pet">${petSvg(b)}</div><div class="t"><h1>${h}</h1><p>${p}</p><p class="g">GenRank.com의 AI 답 ${some ? b.answers : D.mixed.answers}개에서 셌습니다</p></div></body>`)}; await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
     await writeFile(path.join(dist, 'og', `${b.id}.png`), await c.shot());
   }

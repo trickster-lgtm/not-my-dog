@@ -39,7 +39,7 @@ let k = 0;
 // 이 품종을 지난번에 언제까지의 답으로 보았는지 남겨 두고, 새 주가 더해졌으면 그 차이를 보인다
 const SEEN = `seen:${B.id}`;
 let seen = null;
-try { seen = JSON.parse(localStorage.getItem(SEEN)); localStorage.setItem(SEEN, JSON.stringify({ to: D.to, answers: B.answers, n: Object.fromEntries(B.traits.map((t) => [t.id, t.n])) })); } catch { /* 저장이 막힌 브라우저 */ }
+try { seen = JSON.parse(localStorage.getItem(SEEN)); localStorage.setItem(SEEN, JSON.stringify({ to: D.to, answers: B.answers, n: Object.fromEntries([...B.worry, ...B.traits].map((t) => [t.id, t.n])) })); } catch { /* 저장이 막힌 브라우저 */ }
 
 const left = () => b.traits.filter((t) => !s.marks[t.id]).length;
 const page = (id) => new URL(`${base}${id}/`, location.href.split('#')[0]).href;
@@ -57,10 +57,10 @@ function askFriend() {
 }
 
 function after() {
-  if (mode === 'ask') return `${since(D, B, seen)}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="예 민지"></div></div><button type="button" class="go" data-askfriend>${pick.ids.length}가지를 키우는 친구에게 묻기</button><p class="n" id="asksay" role="status">친구가 답해서 보내 준 주소를 열면 이 화면에 모입니다.</p>` : ''}${askFriend()}`;
+  if (mode === 'ask') return `${since(D, B, seen, { ask: pick.ids })}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="예 민지"></div></div><button type="button" class="go" data-askfriend>${pick.ids.length}가지를 키우는 친구에게 묻기</button><p class="n" id="asksay" role="status">친구가 답해서 보내 준 주소를 열면 이 화면에 모입니다.</p>` : ''}${askFriend()}`;
   const done = b.traits.length - left();
   if (mode === 'cut') {
-    const news = asked ? '' : since(D, B, seen);
+    const news = asked ? '' : since(D, B, seen, { cut: Object.keys(s.marks).filter((id) => s.marks[id] === 'no'), name: s.name });
     if (!b.traits.length) return `${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}`;
     return done ? `${news}<p class="n">${b.traits.length}가지 가운데 ${done}가지를 골랐습니다. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${askFriend()}` : news + askFriend();
   }

@@ -25,15 +25,18 @@ try {
   await c.size(390, 844, 2, true);
   await go('poodle/');
   await save('first.png');
-  await click('[data-t=lessshed]'); await click('[data-mark=no]'); await sleep(900);
-  await click('[data-t=alone]'); await click('[data-mark=very]'); await sleep(500);
+  // 그날 자료에 없는 말이면 다른 말을 누른다
+  const have = await c.evaluate(`[...document.querySelectorAll('#pet [data-t]')].map((e) => e.dataset.t)`);
+  await click(`[data-t=${have.includes('lessshed') ? 'lessshed' : have[1]}]`); await click('[data-mark=no]'); await sleep(900);
+  await click(`[data-t=${have.includes('alone') ? 'alone' : have.at(-1)}]`); await click('[data-mark=very]'); await sleep(500);
   await click('[data-finish]');
   await c.evaluate(`{ const n = document.querySelector('#name'); n.value = '콩이'; n.dispatchEvent(new Event('input', { bubbles: true })); scrollTo(0, 0); }`);
   await save('card.png');
   await c.evaluate('localStorage.clear()');
   await go('poodle/');
   await click('[data-tab=ask]'); await sleep(300);
-  for (const t of ['alone', 'bark', 'joints']) { await click(`[data-t=${t}]`); await sleep(200); }
+  const list = await c.evaluate(`[...document.querySelectorAll('#pet [data-t]')].map((e) => e.dataset.t)`);
+  for (const t of [...['alone', 'bark', 'joints'].filter((x) => list.includes(x)), ...list].slice(0, 3)) { await click(`[data-t=${t}]`); await sleep(200); }
   await save('ask.png');
   await c.evaluate('localStorage.clear()');
   for (const k of CASES) {

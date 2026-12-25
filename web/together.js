@@ -42,7 +42,7 @@ function draw(word = '', fresh = []) {
   const send = g.dogs.length ? `<button type="button" class="go${here.length ? '' : ' alt'}" data-send>친구들에게 보내기</button><p class="n">링크에는 개 이름, 품종, 털색, 고른 말, 붙인 말이 담겨. 링크를 가진 사람은 누구나 볼 수 있어.</p>` : '';
   $('#do').innerHTML = `${g.dogs.length ? gangFact(D, g) : '<p>우리 개에게 안 맞는 AI의 말을 깎고, 그 그림을 친구네 개 옆에 세우는 곳이야. 품종부터 골라 줘.</p>'}${hasHealth(g) ? '<p class="n">관절이나 심장, 호흡은 수의사한테 물어봐.</p>' : ''}<p class="n" id="say" role="status">${word}</p>${here.length ? send + add : add + send}${g.dogs.length > 1 ? '<button type="button" data-png>그림 저장</button>' : ''}`;
   const rest = gangs().filter((x) => x !== g.id).map((x) => loadGang(D, x)).filter((x) => x?.dogs.length);
-  $('#rest').innerHTML = `${g.dogs.length ? '<h2>다른 친구도 개를 넣었으면</h2><p>그 친구가 보낸 링크도 열어 봐. 링크마다 있던 개들이 이 화면에 같이 서.</p>' : ''}${rest.length ? `<h2>전에 모인 친구들</h2><ul>${rest.map((x) => `<li><a href="${packGang(x)}">${esc(gangName(D, x))}</a></li>`).join('')}</ul>` : ''}`;
+  $('#rest').innerHTML = `${g.dogs.length ? '<h2>다른 친구도 개를 넣었으면</h2><p>단톡에 올라온 링크 둘 다 열어 봐. 여기 한 번에 다 모여.</p>' : ''}${rest.length ? `<h2>전에 모인 친구들</h2><ul>${rest.map((x) => `<li><a href="${packGang(x)}">${esc(gangName(D, x))}</a></li>`).join('')}</ul>` : ''}`;
 }
 
 // 단톡방에 바로 올릴 그림 한 장

@@ -5,7 +5,7 @@ import { merge } from '../lib/week.mjs';
 import { pairs, traitsOf, count } from '../lib/count.mjs';
 import { petSvg, layout } from '../lib/pet.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView } from '../lib/state.mjs';
-import { headline, notes, panel, heard, josa } from '../lib/page.mjs';
+import { headline, notes, panel, heard, josa, first } from '../lib/page.mjs';
 import { ABOUT } from '../lib/breeds.mjs';
 
 const D = JSON.parse(await readFile('data/breeds.json', 'utf8'));
@@ -136,4 +136,8 @@ test('화면에 있는 품종끼리도 문장 주인을 바꾸지 않는다', ()
   assert.ok(!says('프렌치 불독: 짖음이 적고 에너지가 폭발적이지 않아 실내 생활에 적합합니다.', 'frenchie').includes('active'));
   assert.ok(!says('브리티시 숏헤어: 털 관리가 쉬움', 'british', 'cat').includes('brush'));
   assert.ok(!says('진돗개는 실외 배변을 고집할 수 있습니다.', 'jindo').includes('stubborn'));
+});
+
+test('처음 열리는 말은 건강 말이 아니다', () => {
+  for (const b of D.breeds) if (b.traits.some((t) => !['joints', 'heart', 'breath'].includes(t.id))) assert.ok(!['joints', 'heart', 'breath'].includes(first(b)), b.name);
 });

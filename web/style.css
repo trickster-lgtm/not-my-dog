@@ -71,6 +71,15 @@ q{display:block;quotes:none;font-size:16px}
 #more{padding-top:44px;padding-bottom:56px;display:grid;gap:36px}
 .why h2{font-size:25px}
 .why p{margin-top:10px}
+.asks ul{list-style:none;padding:0;margin-top:6px}
+.asks li a{display:block;padding:12px 0;border-bottom:1px solid #a9b7bd}
+.pets{display:grid;gap:44px;margin:28px 0 48px}
+.pets svg{display:block;width:100%;overflow:visible}
+.pets a{display:block}
+.pets p:last-child a{display:inline-block;padding:12px 0;font-weight:700}
+.pets .tuft{cursor:pointer}
+.question main{padding-bottom:48px}
+.question h1+.n{margin-top:10px}
 .how{font-size:15px;color:var(--soft);border-top:2px solid var(--ink);padding-top:16px}
 .how h2{color:var(--ink);font-size:18px}
 .how p{margin-top:8px}
@@ -84,4 +93,7 @@ h1{font-size:33px}
 #side{padding-top:18px}
 #more{max-width:1120px;grid-template-columns:1.15fr 1fr;column-gap:48px}
 .how{border-top:0;padding-top:0}
+.question main{display:block}
+.question h1+.n{max-width:38em}
+.pets{grid-template-columns:1fr 1fr;gap:56px 48px}
 }

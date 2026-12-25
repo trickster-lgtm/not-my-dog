@@ -1,7 +1,7 @@
 // data/breeds.json과 data/mixed.json으로 정적 페이지를 만든다. node scripts/build.mjs --out=dist --site=https://주소
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { html, NAME } from '../lib/page.mjs';
+import { html, askPage, NAME } from '../lib/page.mjs';
 import { TRAITS } from '../lib/breeds.mjs';
 
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d;
@@ -19,8 +19,13 @@ await mkdir(`${out}/lib`, { recursive: true });
 for (const f of ['pet.mjs', 'page.mjs', 'state.mjs']) await cp(`lib/${f}`, `${out}/lib/${f}`);
 await cp('web/app.js', `${out}/app.js`);
 await cp('web/icon.svg', `${out}/icon.svg`);
-await writeFile(`${out}/breeds.json`, JSON.stringify(D));
+// 질문마다의 그림은 페이지에 이미 들어 있으므로 브라우저가 받는 자료에서는 뺀다
+await writeFile(`${out}/breeds.json`, JSON.stringify({ ...D, asks: undefined }));
 await writeFile(`${out}/index.html`, html(D, D.breeds[0], { site, base: './', css, version, home: true }));
 for (const b of D.breeds) { await mkdir(`${out}/${b.id}`, { recursive: true }); await writeFile(`${out}/${b.id}/index.html`, html(D, b, { site, base: '../', css, version })); }
+for (const a of D.asks) { await mkdir(`${out}/q/${a.slug}`, { recursive: true }); await writeFile(`${out}/q/${a.slug}/index.html`, askPage(D, a, { site, css, version })); }
+const pages = ['', ...D.breeds.slice(1).map((b) => `${b.id}/`), ...D.asks.map((a) => `q/${a.slug}/`)];
+await writeFile(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${site}/${p}</loc></url>`).join('')}</urlset>\n`);
+await writeFile(`${out}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 await writeFile(`${out}/404.html`, `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>없는 주소 | ${NAME}</title><meta name="description" content="없는 주소입니다."><style>${css}</style></head><body><main><div><h1>없는 주소입니다</h1><p>주소가 잘렸거나 품종 이름이 다릅니다.</p><p><a href="${site}/">처음 화면에서 품종 고르기</a></p></div></main></body></html>`);
-console.log(NAME, D.to, '쪽', D.breeds.length + 1, '답', D.answers, version);
+console.log(NAME, D.to, '쪽', D.breeds.length + D.asks.length + 1, '답', D.answers, version);

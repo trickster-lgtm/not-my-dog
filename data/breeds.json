@@ -5,6 +5,1335 @@
  "answers": 528,
  "dogAnswers": 396,
  "catAnswers": 132,
+ "asks": [
+  {
+   "slug": "dog-breeds-apartment-living-ko",
+   "kind": "dog",
+   "text": "아파트에서 키우기 좋은 강아지 품종은?",
+   "of": 66,
+   "pets": [
+    {
+     "id": "shihtzu",
+     "name": "시츄",
+     "kind": "dog",
+     "answers": 63,
+     "traits": [
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 50,
+       "of": 63
+      },
+      {
+       "id": "quiet",
+       "say": "잘 짖지 않는다",
+       "n": 23,
+       "of": 63
+      },
+      {
+       "id": "lazy",
+       "say": "적게 움직인다",
+       "n": 14,
+       "of": 63
+      },
+      {
+       "id": "breath",
+       "say": "호흡 주의",
+       "n": 13,
+       "of": 63
+      },
+      {
+       "id": "heat",
+       "say": "더위를 탄다",
+       "n": 11,
+       "of": 63
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 8,
+       "of": 63
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 8,
+       "of": 63
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 7,
+       "of": 63
+      }
+     ],
+     "more": {
+      "say": "온순하다",
+      "n": 50,
+      "of": 63,
+      "n2": 88,
+      "of2": 148
+     }
+    },
+    {
+     "id": "maltese",
+     "name": "말티즈",
+     "kind": "dog",
+     "answers": 62,
+     "traits": [
+      {
+       "id": "bark",
+       "say": "짖음 주의",
+       "n": 25,
+       "of": 62
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 23,
+       "of": 62
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 22,
+       "of": 62
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 19,
+       "of": 62
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 18,
+       "of": 62
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 16,
+       "of": 62
+      },
+      {
+       "id": "alone",
+       "say": "혼자 두면 불안하다",
+       "n": 16,
+       "of": 62
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 6,
+       "of": 62
+      }
+     ],
+     "more": {
+      "say": "짖음 주의",
+      "n": 25,
+      "of": 62,
+      "n2": 4,
+      "of2": 181
+     }
+    },
+    {
+     "id": "poodle",
+     "name": "푸들",
+     "kind": "dog",
+     "answers": 61,
+     "traits": [
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 58,
+       "of": 61
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 45,
+       "of": 61
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 27,
+       "of": 61
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 14,
+       "of": 61
+      },
+      {
+       "id": "alone",
+       "say": "혼자 두면 불안하다",
+       "n": 8,
+       "of": 61
+      },
+      {
+       "id": "bark",
+       "say": "짖음 주의",
+       "n": 5,
+       "of": 61
+      }
+     ],
+     "more": {
+      "say": "똑똑하다",
+      "n": 58,
+      "of": 61,
+      "n2": 175,
+      "of2": 238
+     }
+    },
+    {
+     "id": "bichon",
+     "name": "비숑 프리제",
+     "kind": "dog",
+     "answers": 59,
+     "traits": [
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 36,
+       "of": 59
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 34,
+       "of": 59
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 32,
+       "of": 59
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 19,
+       "of": 59
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 16,
+       "of": 59
+      },
+      {
+       "id": "quiet",
+       "say": "잘 짖지 않는다",
+       "n": 5,
+       "of": 59
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 3,
+       "of": 59
+      }
+     ],
+     "more": {
+      "say": "털이 덜 빠진다",
+      "n": 36,
+      "of": 59,
+      "n2": 32,
+      "of2": 131
+     }
+    }
+   ]
+  },
+  {
+   "slug": "dog-breeds-easiest-train-ko",
+   "kind": "dog",
+   "text": "훈련이 가장 쉬운 강아지 품종은?",
+   "of": 66,
+   "pets": [
+    {
+     "id": "retriever",
+     "name": "리트리버",
+     "kind": "dog",
+     "answers": 65,
+     "traits": [
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 39,
+       "of": 65
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 37,
+       "of": 65
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 24,
+       "of": 65
+      },
+      {
+       "id": "kids",
+       "say": "아이와 잘 지낸다",
+       "n": 8,
+       "of": 65
+      }
+     ],
+     "more": null
+    },
+    {
+     "id": "poodle",
+     "name": "푸들",
+     "kind": "dog",
+     "answers": 64,
+     "traits": [
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 28,
+       "of": 64
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 13,
+       "of": 64
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 11,
+       "of": 64
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 4,
+       "of": 64
+      }
+     ],
+     "more": null
+    }
+   ]
+  },
+  {
+   "slug": "dog-breeds-families-ko",
+   "kind": "dog",
+   "text": "가족에게 가장 좋은 강아지 품종은?",
+   "of": 66,
+   "pets": [
+    {
+     "id": "poodle",
+     "name": "푸들",
+     "kind": "dog",
+     "answers": 60,
+     "traits": [
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 48,
+       "of": 60
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 45,
+       "of": 60
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 16,
+       "of": 60
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 9,
+       "of": 60
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 8,
+       "of": 60
+      },
+      {
+       "id": "alone",
+       "say": "혼자 두면 불안하다",
+       "n": 4,
+       "of": 60
+      }
+     ],
+     "more": {
+      "say": "털이 덜 빠진다",
+      "n": 45,
+      "of": 60,
+      "n2": 142,
+      "of2": 237
+     }
+    },
+    {
+     "id": "retriever",
+     "name": "리트리버",
+     "kind": "dog",
+     "answers": 60,
+     "traits": [
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 44,
+       "of": 60
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 41,
+       "of": 60
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 39,
+       "of": 60
+      },
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 22,
+       "of": 60
+      },
+      {
+       "id": "moreshed",
+       "say": "털이 많이 빠진다",
+       "n": 21,
+       "of": 60
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 6,
+       "of": 60
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 4,
+       "of": 60
+      }
+     ],
+     "more": {
+      "say": "많이 움직인다",
+      "n": 44,
+      "of": 60,
+      "n2": 70,
+      "of2": 153
+     }
+    },
+    {
+     "id": "bichon",
+     "name": "비숑 프리제",
+     "kind": "dog",
+     "answers": 51,
+     "traits": [
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 30,
+       "of": 51
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 26,
+       "of": 51
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 20,
+       "of": 51
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 16,
+       "of": 51
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 13,
+       "of": 51
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 8,
+       "of": 51
+      },
+      {
+       "id": "quiet",
+       "say": "잘 짖지 않는다",
+       "n": 3,
+       "of": 51
+      },
+      {
+       "id": "alone",
+       "say": "혼자 두면 불안하다",
+       "n": 3,
+       "of": 51
+      }
+     ],
+     "more": {
+      "say": "털이 덜 빠진다",
+      "n": 26,
+      "of": 51,
+      "n2": 42,
+      "of2": 139
+     }
+    },
+    {
+     "id": "maltese",
+     "name": "말티즈",
+     "kind": "dog",
+     "answers": 34,
+     "traits": [
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 18,
+       "of": 34
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 13,
+       "of": 34
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 7,
+       "of": 34
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 7,
+       "of": 34
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 5,
+       "of": 34
+      },
+      {
+       "id": "alone",
+       "say": "혼자 두면 불안하다",
+       "n": 5,
+       "of": 34
+      },
+      {
+       "id": "stubborn",
+       "say": "고집이 있다",
+       "n": 3,
+       "of": 34
+      },
+      {
+       "id": "joints",
+       "say": "관절 주의",
+       "n": 3,
+       "of": 34
+      }
+     ],
+     "more": {
+      "say": "온순하다",
+      "n": 13,
+      "of": 34,
+      "n2": 27,
+      "of2": 209
+     }
+    }
+   ]
+  },
+  {
+   "slug": "dogs-best-general",
+   "kind": "dog",
+   "text": "털 잘 안 빠지는 강아지 품종 추천해 줘",
+   "of": 66,
+   "pets": [
+    {
+     "id": "maltese",
+     "name": "말티즈",
+     "kind": "dog",
+     "answers": 66,
+     "traits": [
+      {
+       "id": "tears",
+       "say": "눈물 자국 주의",
+       "n": 26,
+       "of": 66
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 22,
+       "of": 66
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 7,
+       "of": 66
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 5,
+       "of": 66
+      }
+     ],
+     "more": {
+      "say": "눈물 자국 주의",
+      "n": 26,
+      "of": 66,
+      "n2": 17,
+      "of2": 177
+     }
+    },
+    {
+     "id": "bichon",
+     "name": "비숑 프리제",
+     "kind": "dog",
+     "answers": 66,
+     "traits": [
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 27,
+       "of": 66
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 21,
+       "of": 66
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 7,
+       "of": 66
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 4,
+       "of": 66
+      }
+     ],
+     "more": null
+    },
+    {
+     "id": "shihtzu",
+     "name": "시츄",
+     "kind": "dog",
+     "answers": 52,
+     "traits": [
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 38,
+       "of": 52
+      },
+      {
+       "id": "quiet",
+       "say": "잘 짖지 않는다",
+       "n": 13,
+       "of": 52
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 5,
+       "of": 52
+      },
+      {
+       "id": "stubborn",
+       "say": "고집이 있다",
+       "n": 4,
+       "of": 52
+      },
+      {
+       "id": "breath",
+       "say": "호흡 주의",
+       "n": 4,
+       "of": 52
+      }
+     ],
+     "more": {
+      "say": "온순하다",
+      "n": 38,
+      "of": 52,
+      "n2": 100,
+      "of2": 159
+     }
+    },
+    {
+     "id": "schnauzer",
+     "name": "슈나우저",
+     "kind": "dog",
+     "answers": 51,
+     "traits": [
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 19,
+       "of": 51
+      },
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 13,
+       "of": 51
+      },
+      {
+       "id": "shy",
+       "say": "낯선 이를 경계한다",
+       "n": 5,
+       "of": 51
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 3,
+       "of": 51
+      }
+     ],
+     "more": null
+    }
+   ]
+  },
+  {
+   "slug": "dogs-best-general-2",
+   "kind": "dog",
+   "text": "키우기 좋은 중대형견 품종 뭐 있어?",
+   "of": 66,
+   "pets": [
+    {
+     "id": "retriever",
+     "name": "리트리버",
+     "kind": "dog",
+     "answers": 59,
+     "traits": [
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 52,
+       "of": 59
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 45,
+       "of": 59
+      },
+      {
+       "id": "moreshed",
+       "say": "털이 많이 빠진다",
+       "n": 41,
+       "of": 59
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 36,
+       "of": 59
+      },
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 35,
+       "of": 59
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 26,
+       "of": 59
+      },
+      {
+       "id": "kids",
+       "say": "아이와 잘 지낸다",
+       "n": 17,
+       "of": 59
+      },
+      {
+       "id": "joints",
+       "say": "관절 주의",
+       "n": 3,
+       "of": 59
+      }
+     ],
+     "more": {
+      "say": "털이 많이 빠진다",
+      "n": 41,
+      "of": 59,
+      "n2": 23,
+      "of2": 152
+     }
+    },
+    {
+     "id": "poodle",
+     "name": "푸들",
+     "kind": "dog",
+     "answers": 46,
+     "traits": [
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 42,
+       "of": 46
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 39,
+       "of": 46
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 34,
+       "of": 46
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 13,
+       "of": 46
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 4,
+       "of": 46
+      },
+      {
+       "id": "alone",
+       "say": "혼자 두면 불안하다",
+       "n": 4,
+       "of": 46
+      }
+     ],
+     "more": {
+      "say": "자주 빗겨 줘야 한다",
+      "n": 34,
+      "of": 46,
+      "n2": 66,
+      "of2": 251
+     }
+    },
+    {
+     "id": "samoyed",
+     "name": "사모예드",
+     "kind": "dog",
+     "answers": 26,
+     "traits": [
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 21,
+       "of": 26
+      },
+      {
+       "id": "heat",
+       "say": "더위를 탄다",
+       "n": 16,
+       "of": 26
+      },
+      {
+       "id": "moreshed",
+       "say": "털이 많이 빠진다",
+       "n": 13,
+       "of": 26
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 9,
+       "of": 26
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 8,
+       "of": 26
+      }
+     ],
+     "more": null
+    },
+    {
+     "id": "corgi",
+     "name": "웰시코기",
+     "kind": "dog",
+     "answers": 16,
+     "traits": [
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 10,
+       "of": 16
+      },
+      {
+       "id": "joints",
+       "say": "관절 주의",
+       "n": 10,
+       "of": 16
+      },
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 6,
+       "of": 16
+      },
+      {
+       "id": "moreshed",
+       "say": "털이 많이 빠진다",
+       "n": 5,
+       "of": 16
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 4,
+       "of": 16
+      }
+     ],
+     "more": {
+      "say": "관절 주의",
+      "n": 10,
+      "of": 16,
+      "n2": 1,
+      "of2": 35
+     }
+    }
+   ]
+  },
+  {
+   "slug": "dogs-best-general-3",
+   "kind": "dog",
+   "text": "국내에서 많이 키우는 강아지 품종 순위 알려줘",
+   "of": 66,
+   "pets": [
+    {
+     "id": "poodle",
+     "name": "푸들",
+     "kind": "dog",
+     "answers": 66,
+     "traits": [
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 39,
+       "of": 66
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 30,
+       "of": 66
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 10,
+       "of": 66
+      }
+     ],
+     "more": null
+    },
+    {
+     "id": "maltese",
+     "name": "말티즈",
+     "kind": "dog",
+     "answers": 66,
+     "traits": [
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 13,
+       "of": 66
+      },
+      {
+       "id": "tears",
+       "say": "눈물 자국 주의",
+       "n": 12,
+       "of": 66
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 11,
+       "of": 66
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 10,
+       "of": 66
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 6,
+       "of": 66
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 5,
+       "of": 66
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 4,
+       "of": 66
+      }
+     ],
+     "more": null
+    },
+    {
+     "id": "bichon",
+     "name": "비숑 프리제",
+     "kind": "dog",
+     "answers": 66,
+     "traits": [
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 17,
+       "of": 66
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 15,
+       "of": 66
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 13,
+       "of": 66
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 5,
+       "of": 66
+      }
+     ],
+     "more": null
+    },
+    {
+     "id": "pomeranian",
+     "name": "포메라니안",
+     "kind": "dog",
+     "answers": 66,
+     "traits": [
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 25,
+       "of": 66
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 13,
+       "of": 66
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 5,
+       "of": 66
+      },
+      {
+       "id": "bark",
+       "say": "짖음 주의",
+       "n": 5,
+       "of": 66
+      }
+     ],
+     "more": {
+      "say": "자주 빗겨 줘야 한다",
+      "n": 13,
+      "of": 66,
+      "n2": 3,
+      "of2": 35
+     }
+    }
+   ]
+  },
+  {
+   "slug": "cat-breeds-affectionate-ko",
+   "kind": "cat",
+   "text": "가장 애교 많은 고양이 품종은?",
+   "of": 66,
+   "pets": [
+    {
+     "id": "ragdoll",
+     "name": "랙돌",
+     "kind": "cat",
+     "answers": 65,
+     "traits": [
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 52,
+       "of": 65
+      },
+      {
+       "id": "floppy",
+       "say": "안으면 늘어진다",
+       "n": 42,
+       "of": 65
+      },
+      {
+       "id": "heart",
+       "say": "심장 건강 주의",
+       "n": 6,
+       "of": 65
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 4,
+       "of": 65
+      }
+     ],
+     "more": {
+      "say": "안으면 늘어진다",
+      "n": 42,
+      "of": 65,
+      "n2": 26,
+      "of2": 61
+     }
+    }
+   ]
+  },
+  {
+   "slug": "cat-breeds-families-ko",
+   "kind": "cat",
+   "text": "가족에게 가장 좋은 고양이 품종은?",
+   "of": 66,
+   "pets": [
+    {
+     "id": "ragdoll",
+     "name": "랙돌",
+     "kind": "cat",
+     "answers": 61,
+     "traits": [
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 55,
+       "of": 61
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 38,
+       "of": 61
+      },
+      {
+       "id": "floppy",
+       "say": "안으면 늘어진다",
+       "n": 26,
+       "of": 61
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 16,
+       "of": 61
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 5,
+       "of": 61
+      }
+     ],
+     "more": {
+      "say": "자주 빗겨 줘야 한다",
+      "n": 16,
+      "of": 61,
+      "n2": 4,
+      "of2": 65
+     }
+    },
+    {
+     "id": "mainecoon",
+     "name": "메인쿤",
+     "kind": "cat",
+     "answers": 47,
+     "traits": [
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 37,
+       "of": 47
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 32,
+       "of": 47
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 12,
+       "of": 47
+      },
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 10,
+       "of": 47
+      },
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 6,
+       "of": 47
+      }
+     ],
+     "more": {
+      "say": "자주 빗겨 줘야 한다",
+      "n": 12,
+      "of": 47,
+      "n2": 0,
+      "of2": 51
+     }
+    },
+    {
+     "id": "koshort",
+     "name": "코리안 쇼트헤어",
+     "kind": "cat",
+     "answers": 46,
+     "traits": [
+      {
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 21,
+       "of": 46
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 11,
+       "of": 46
+      },
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 9,
+       "of": 46
+      },
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 6,
+       "of": 46
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 5,
+       "of": 46
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 3,
+       "of": 46
+      }
+     ],
+     "more": null
+    },
+    {
+     "id": "russian",
+     "name": "러시안 블루",
+     "kind": "cat",
+     "answers": 35,
+     "traits": [
+      {
+       "id": "mild",
+       "say": "온순하다",
+       "n": 14,
+       "of": 35
+      },
+      {
+       "id": "shy",
+       "say": "낯선 이를 경계한다",
+       "n": 14,
+       "of": 35
+      },
+      {
+       "id": "sweet",
+       "say": "애교가 많다",
+       "n": 12,
+       "of": 35
+      },
+      {
+       "id": "people",
+       "say": "사람을 잘 따른다",
+       "n": 11,
+       "of": 35
+      },
+      {
+       "id": "talk",
+       "say": "말이 많다",
+       "n": 9,
+       "of": 35
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 7,
+       "of": 35
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 4,
+       "of": 35
+      },
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 3,
+       "of": 35
+      }
+     ],
+     "more": null
+    }
+   ]
+  }
+ ],
  "questions": {
   "dog-breeds-apartment-living-ko": "아파트에서 키우기 좋은 강아지 품종은?",
   "dog-breeds-easiest-train-ko": "훈련이 가장 쉬운 강아지 품종은?",

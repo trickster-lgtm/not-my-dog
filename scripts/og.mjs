@@ -22,5 +22,10 @@ try {
     await c.evaluate(`(async () => { document.documentElement.innerHTML = ${JSON.stringify(`<head><style>${css}</style></head><body><div class="pet">${petSvg(b)}</div><div class="t"><h1>${h}</h1><p>${p}</p><p class="g">GenRank.com의 AI 답 ${some ? b.answers : D.mixed.answers}개에서 셌습니다</p></div></body>`)}; await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
     await writeFile(path.join(dist, 'og', `${b.id}.png`), await c.shot());
   }
-  console.log(`공유 그림 ${D.breeds.length}장`);
+  const { asks } = JSON.parse(await readFile('data/breeds.json', 'utf8'));
+  for (const a of asks) {
+    await c.evaluate(`(async () => { document.documentElement.innerHTML = ${JSON.stringify(`<head><style>${css}h1{font-size:52px}</style></head><body><div class="pet">${petSvg(a.pets[0])}</div><div class="t"><h1>"${esc(a.text)}"라고 물으면</h1><p>AI는 이런 ${esc(josa(a.pets[0].name, '을', '를'))} 말합니다</p><p class="g">GenRank.com의 이 질문에 AI가 한 답 ${a.of}개에서 셌습니다</p></div></body>`)}; await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
+    await writeFile(path.join(dist, 'og', `q-${a.slug}.png`), await c.shot());
+  }
+  console.log(`공유 그림 ${D.breeds.length + asks.length}장`);
 } finally { await c.close(); }

@@ -42,6 +42,13 @@ try {
     }
     check(`폭 ${wide}에서 ${ids.length}품종 모두 넘침, 잘림, 작은 글자, 작은 단추 없음`, !wrong.length, wrong);
   }
+  const asks = await c.evaluate(`[...document.querySelectorAll('.asks a')].map((e) => new URL(e.href).pathname.slice(1))`);
+  const off = [];
+  for (const wide of [320, 390, 768, 1280]) {
+    await c.size(wide, 800, 1, wide < 700);
+    for (const p of asks) { await c.goto(site.url + p); const r = await c.evaluate(`(() => { const o = []; if (document.documentElement.scrollWidth > innerWidth) o.push('넘침'); if (!document.querySelectorAll('.pets svg').length) o.push('그림 없음'); if ([...document.querySelectorAll('.pets text')].some((t) => { const q = t.getBoundingClientRect(); return q.left < 0 || q.right > innerWidth; })) o.push('잘림'); return o; })()`); if (r.length) off.push([wide, p, ...r]); }
+  }
+  check(`질문 페이지 ${asks.length}장에 그림이 있고 넘침 없음`, asks.length > 0 && !off.length, off);
   await c.size(390, 664, 1, true);
   await go();
   const fold = await c.evaluate(`[document.querySelector('blockquote').getBoundingClientRect().top, document.querySelector('[data-mark=no]').getBoundingClientRect().top, document.querySelector('[data-mark=no]').getBoundingClientRect().bottom, innerHeight]`);

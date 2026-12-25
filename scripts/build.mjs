@@ -20,7 +20,7 @@ for (const f of ['pet.mjs', 'page.mjs', 'state.mjs']) await cp(`lib/${f}`, `${ou
 await cp('web/app.js', `${out}/app.js`);
 await cp('web/icon.svg', `${out}/icon.svg`);
 // 질문마다의 그림은 페이지에 이미 들어 있으므로 브라우저가 받는 자료에서는 뺀다
-await writeFile(`${out}/breeds.json`, JSON.stringify({ ...D, asks: undefined }));
+await writeFile(`${out}/breeds.json`, JSON.stringify({ ...D, asks: undefined, duo: undefined }));
 await writeFile(`${out}/index.html`, html(D, D.breeds[0], { site, base: './', css, version, home: true }));
 for (const b of D.breeds) { await mkdir(`${out}/${b.id}`, { recursive: true }); await writeFile(`${out}/${b.id}/index.html`, html(D, b, { site, base: '../', css, version })); }
 for (const a of D.asks) { await mkdir(`${out}/q/${a.slug}`, { recursive: true }); await writeFile(`${out}/q/${a.slug}/index.html`, askPage(D, a, { site, css, version })); }

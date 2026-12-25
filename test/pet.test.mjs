@@ -20,6 +20,16 @@ test('반대로 쓴 말은 세지 않는다', () => {
   assert.ok(!ids('낯가림이 적고 사교적입니다', 'cat').includes('shy'));
   assert.ok(ids('처음에는 낯을 가릴 수 있습니다', 'cat').includes('shy'));
 });
+test('많지 않다, 적다, 없다를 거꾸로 세지 않는다', () => {
+  for (const s of ['온순하고 활동량이 많지 않아 아파트에 적합하지만', '순한 성격과 낮은 운동량으로', '에너지가 넘치지 않아 실내 생활에 쉽게 적응합니다']) assert.ok(!ids(s).includes('active') && ids(s).includes('lazy'), s);
+  assert.ok(ids('활동량이 많아 산책을 자주 해야 합니다').includes('active'));
+  for (const s of ['울음소리가 거의 없고 깔끔합니다', '울음소리가 적고 깔끔한 편', '울음소리를 잘 내지 않아']) assert.ok(!ids(s, 'cat').includes('talk'), s);
+  assert.ok(!ids('털이 많이 날리지 않는 편이고').includes('moreshed'));
+  assert.ok(!ids('분리불안 비율이 낮음').includes('alone') && !ids('외로움도 비교적 잘 견디는 편').includes('alone'));
+  assert.ok(!ids('짖지 않도록 훈련해야').includes('quiet'));
+  assert.ok(!ids('단순한 산책만으로는 부족').includes('mild') && ids('순한 성격').includes('mild'));
+  assert.ok(!ids('단모, 주 1회 빗질', 'cat').includes('brush') && ids('매일 빗질이 필요', 'cat').includes('brush'));
+});
 test('되묻는 말은 품종 이야기로 세지 않는다', () => assert.deepEqual(ids('원하시는 애교 스타일을 알려주시면 좁혀 드리겠습니다'), []));
 test('질문이 이미 물은 말은 세지 않는다', () => {
   const a = { kind: 'dog', week: 'w', question: 'q', model: 'm', text: '푸들: 털이 잘 빠지지 않고 똑똑합니다' };

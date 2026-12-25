@@ -1,5 +1,5 @@
 import { petSvg } from './lib/pet.mjs';
-import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, since, heard, esc, pet, josa } from './lib/page.mjs';
+import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, since, heard, letter, esc, pet, josa } from './lib/page.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView } from './lib/state.mjs';
 
 const $ = (s) => document.querySelector(s);
@@ -48,7 +48,7 @@ const link = () => `${page(b.id)}${pack(b, s, asked ? ask : null)}`;
 function ownForm() {
   const full = s.own.length >= (b.traits.length ? 3 : 8);
   const tips = b.traits.length ? [] : D.tips.filter((x) => !s.own.includes(x));
-  return `<div class="own"><label for="own">AI가 안 한 말 붙이기</label><div class="line"><input id="own" maxlength="12" autocomplete="off" placeholder="${b.kind === 'cat' ? '예 상자만 보면 들어간다' : '예 청소기를 무서워한다'}"${full ? ' disabled' : ''}><button type="button" data-own${full ? ' disabled' : ''}>붙이기</button></div>${tips.length && !full ? `<div class="tips">${tips.map((x) => `<button type="button" data-tip="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}${s.own.length ? `<div class="tips">${s.own.map((x, i) => `<button type="button" data-drop="${i}">${esc(x)} 떼기</button>`).join('')}</div>` : ''}</div>`;
+  return `<div class="own"><label for="own">여기 없는 말 붙이기</label><div class="line"><input id="own" maxlength="12" autocomplete="off" placeholder="${b.kind === 'cat' ? '예 상자만 보면 들어간다' : '예 청소기를 무서워한다'}"${full ? ' disabled' : ''}><button type="button" data-own${full ? ' disabled' : ''}>붙이기</button></div>${tips.length && !full ? `<div class="tips">${tips.map((x) => `<button type="button" data-tip="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}${s.own.length ? `<div class="tips">${s.own.map((x, i) => `<button type="button" data-drop="${i}">${esc(x)} 떼기</button>`).join('')}</div>` : ''}</div>`;
 }
 
 function askFriend() {
@@ -57,7 +57,7 @@ function askFriend() {
 }
 
 function after() {
-  if (mode === 'ask') return `${since(D, B, seen, { ask: pick.ids })}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="예 민지"></div></div><button type="button" class="go" data-askfriend>${pick.ids.length}가지를 키우는 친구에게 묻기</button><p class="n" id="asksay" role="status">친구가 답해서 보내 준 주소를 열면 이 화면에 모입니다.</p>` : ''}${askFriend()}`;
+  if (mode === 'ask') return `${since(D, B, seen, { ask: pick.ids })}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="예 민지"></div></div><div class="own"><label for="letter">친구에게 보낼 글</label><textarea id="letter" rows="${pick.ids.length + 3}">${esc(letter(B, pick.ids))}</textarea></div><button type="button" class="go" data-askfriend>${pick.ids.length}가지를 키우는 친구에게 묻기</button><p class="n" id="asksay" role="status">글과 주소가 같이 갑니다. 친구가 주소를 열어 답하면 이 화면에 모이고, 바로 답장해도 됩니다.</p>` : ''}${askFriend()}`;
   const done = b.traits.length - left();
   if (mode === 'cut') {
     const news = asked ? '' : since(D, B, seen, { cut: Object.keys(s.marks).filter((id) => s.marks[id] === 'no'), name: s.name });
@@ -81,7 +81,7 @@ function draw() {
   }
   const final = mode !== 'cut';
   $('#title').innerHTML = mode === 'cut' ? (asked ? askTitle(b, ask.name) : startTitle(D, b)) : headline(b, s, mode);
-  $('#pet').innerHTML = petSvg(b, { marks: s.marks, own: s.own, open: final ? (mode === 'got' ? open : null) : open, final, title: `AI가 말한 ${b.name}` });
+  $('#pet').innerHTML = petSvg(b, { marks: s.marks, own: s.own, open: final ? null : open, final, title: `AI가 말한 ${b.name}` });
   $('#panel').innerHTML = final ? notes(b, s, mode) : b.traits.length ? panel(D, b, s, open, k) : mixedPanel(D, s);
   $('#after').innerHTML = after();
 }
@@ -127,7 +127,7 @@ function addOwn(text) {
 }
 
 const send = () => share(link(), `${s.name ? `${s.name}네` : '우리 집'} ${b.name}입니다. AI가 말한 ${josa(b.name, '과', '와')} 다른 데를 고쳤습니다.`, '#say');
-const askNow = () => share(`${page(B.id)}${packAsk(pick)}`, `${josa(B.name, '을', '를')} 데려올지 고민하고 있습니다. ${pick.ids.length}가지만 답해 주십시오.`, '#asksay');
+const askNow = () => share(`${page(B.id)}${packAsk(pick)}`, $('#letter').value.trim(), '#asksay');
 function savePick() { try { localStorage.setItem(PICK, packAsk(pick)); } catch { /* 저장이 막힌 브라우저 */ } }
 function toggle(id) {
   if (pick.ids.includes(id)) pick.ids = pick.ids.filter((x) => x !== id); else if (pick.ids.length < 5) pick.ids.push(id);
@@ -136,7 +136,7 @@ function toggle(id) {
 
 async function share(url, text, out) {
   if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: document.title, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  try { await navigator.clipboard.writeText(url); $(out).textContent = '주소를 복사했습니다. 친구에게 붙여 넣어 주십시오.'; } catch { $(out).innerHTML = `이 주소를 보내 주십시오. <a href="${esc(url)}">${esc(url)}</a>`; }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); $(out).textContent = '글과 주소를 복사했습니다. 친구에게 붙여 넣어 주십시오.'; } catch { $(out).innerHTML = `이 주소를 보내 주십시오. <a href="${esc(url)}">${esc(url)}</a>`; }
 }
 
 async function png() {

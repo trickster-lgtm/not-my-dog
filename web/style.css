@@ -44,6 +44,9 @@ blockquote{font-size:17px;line-height:1.5;margin-top:4px}
 .a.very{color:var(--red)}
 q{display:block;quotes:none;font-size:16px}
 .notes input{width:100%;height:48px;border:2px solid var(--ink);background:#fff;padding:0 10px;margin-top:4px}
+.notes label{display:block;font-size:15px;color:var(--soft);margin-top:4px}
+textarea{width:100%;font:inherit;color:inherit;letter-spacing:inherit;border:2px solid var(--ink);border-radius:0;background:#fff;padding:10px 12px;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .notes input::placeholder{color:#6a777d}
 .notes .no b{color:#55646c;text-decoration:line-through}
 .notes .very b{color:var(--red)}
@@ -69,7 +72,15 @@ q{display:block;quotes:none;font-size:16px}
 .notice{background:#fff;border-left:5px solid var(--red);padding:10px 14px}
 .one{font-size:14px;color:var(--soft);margin-top:12px}
 #more{padding-top:44px;padding-bottom:56px;display:grid;gap:36px}
-.why h2{font-size:25px}
+.why h2,.duo h2{font-size:25px}
+.duo p{margin-top:10px}
+.duo h3{font-size:18px;line-height:1.4;letter-spacing:-.03em}
+.duo svg{display:block;width:100%;overflow:visible;margin-top:4px}
+.duo .tuft{cursor:default}
+.duo h3 a{font-weight:700}
+.duo p.n{margin-top:2px;font-size:14px}
+.duo b,.big{font-size:18px}
+.pair{display:grid;gap:36px;margin-top:22px}
 .why p{margin-top:10px}
 .asks ul{list-style:none;padding:0;margin-top:6px}
 .asks li a{display:block;padding:12px 0;border-bottom:1px solid #a9b7bd}
@@ -93,6 +104,8 @@ h1{font-size:33px}
 #side{padding-top:18px}
 #more{max-width:1120px;grid-template-columns:1.15fr 1fr;column-gap:48px}
 .how{border-top:0;padding-top:0}
+.duo{grid-column:1/-1}
+.pair{grid-template-columns:1fr 1fr;gap:48px;max-width:960px}
 .question main{display:block}
 .question h1+.n{max-width:38em}
 .pets{grid-template-columns:1fr 1fr;gap:56px 48px}

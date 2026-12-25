@@ -25,7 +25,7 @@ const fill = async (s, v) => { await tap(s); await c.send('Input.insertText', { 
 try {
   await go();
   // 누를 말은 그날 자료에서 고른다. 새 주에 어떤 말이 빠져도 검사가 멈추지 않는다
-  const all = await c.evaluate(`fetch('breeds.json').then((r) => r.json()).then((d) => d.breeds.map((b) => ({ id: b.id, answers: b.answers, traits: b.traits.map((t) => ({ id: t.id, say: t.say, quotes: t.quotes.length })), worry: b.worry.map((t) => ({ id: t.id, ask: t.ask, yn: t.yn })) })))`);
+  const all = await c.evaluate(`fetch('breeds.json').then((r) => r.json()).then((d) => d.breeds.map((b) => ({ id: b.id, answers: b.answers, traits: b.traits.map((t) => ({ id: t.id, say: t.say, quotes: t.quotes.length })), worry: b.worry.map((t) => ({ id: t.id, ask: t.ask, how: t.how, yn: t.yn })) })))`);
   const ids = all.map((b) => b.id);
   const P = all.find((b) => b.id === 'poodle');
   const one = P.traits.find((t) => t.quotes > 1);
@@ -87,11 +87,11 @@ try {
   await tap('[data-finish]');
   await fill('#name', '콩이');
   const title = await text('#title');
-  check('이름과 다른 가짓수가 제목에 들어감', title.includes('푸들 콩이는') && title.includes('1가지는 아니고 1가지는 아주'), title);
+  check('이름과 다른 가짓수가 제목에 들어감', title.includes('푸들 콩이 그림') && title.includes('AI의 말 1가지를 깎았습니다'), title);
   await fill('#own', '청소기를 무서워한다'); await tap('[data-own]');
   check('붙인 말이 그림과 목록에 들어감', (await text('#pet')).includes('무서워한다') && (await text('#panel')).includes('주인이 붙였습니다'), await text('#panel'));
   check('안 고른 말을 목록에 넣지 않음', (await count('.notes li')) === 3, await count('.notes li'));
-  await c.evaluate(`(() => { window.sent = ''; Object.defineProperty(navigator, 'share', { value: (x) => { window.sent = x.url; return Promise.resolve(); }, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: (x) => { window.sent = x; return Promise.resolve(); } }, configurable: true }); HTMLAnchorElement.prototype.click = function () { window.png = this.href.length; }; })()`);
+  await c.evaluate(`(() => { window.sent = ''; Object.defineProperty(navigator, 'share', { value: (x) => { window.sent = x.url; window.said = x.text; return Promise.resolve(); }, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: (x) => { window.sent = x.match(/https?:\\S+/)[0]; window.said = x; return Promise.resolve(); } }, configurable: true }); HTMLAnchorElement.prototype.click = function () { window.png = this.href.length; }; })()`);
   await tap('[data-send]');
   const sent = await c.evaluate('window.sent');
   check('보내는 주소에 고른 것이 실림', sent.includes('/poodle/#m=') && sent.includes('n='), sent);
@@ -102,15 +102,16 @@ try {
   await go(sent.replace(site.url, ''));
   check('받는 사람 화면에 보낸 이름과 물어볼 것이 보임', (await text('#title')).includes('콩이네') && (await text('#panel')).includes('데려오기 전에'), [await text('#title'), await text('#panel')]);
   check('받은 그림이 모인 표에 들어감', (await text('.heard h2')).includes('1곳'), await text('.heard'));
-  const spy = `(() => { window.sent = ''; Object.defineProperty(navigator, 'share', { value: (x) => { window.sent = x.url; return Promise.resolve(); }, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: (x) => { window.sent = x; return Promise.resolve(); } }, configurable: true }); })()`;
+  const spy = `(() => { window.sent = ''; Object.defineProperty(navigator, 'share', { value: (x) => { window.sent = x.url; window.said = x.text; return Promise.resolve(); }, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: (x) => { window.sent = x.match(/https?:\\S+/)[0]; window.said = x; return Promise.resolve(); } }, configurable: true }); })()`;
   // 데려오기 전인 사람: 물음을 고르고, 친구가 답하고, 답이 돌아온다
   await go('poodle/');
   await tap('[data-tab=ask]');
   check('묻기 화면에 AI가 거의 말하지 않은 것이 점선으로 보임', (await count(cut)) >= 3, await count(cut));
   for (const t of [w[0], w[1], w[2], w[2]]) await tap(`#pet [data-t="${t.id}"]`);
   check('두 번 누르면 물음에서 빠짐', (await text('[data-askfriend]')).startsWith('2가지'), await text('[data-askfriend]'));
-  await fill('#who', '민지'); await c.evaluate(spy); await tap('[data-askfriend]');
+  await fill('#who', '민지'); await c.evaluate(spy); await tap('[data-askfriend]'); const said = await c.evaluate('window.said');
   const asking = await c.evaluate('window.sent');
+  check('친구에게 갈 글에 고른 물음이 들어감', w.slice(0, 2).every((t, i) => said.includes(t.how)), said);
   check('묻는 주소에 물음과 이름이 실림', w.slice(0, 2).every((t) => asking.split('q=')[1].split('&')[0].split('.').includes(t.id)) && asking.includes('w='), asking);
   await go(asking.replace(site.url, ''));
   check('물음을 받은 친구는 누가 왜 묻는지와 물어본 말만 봄', (await text('#title')).includes('민지가 푸들을 데려올지') && (await count('#pet [data-t]')) === 2 && !(await text('#pet')).includes('AI 답'), [await text('#title'), await text('#pet')]);
@@ -127,7 +128,7 @@ try {
   check('받은 사람이 자기 것을 새로 시작함', (await count(cut)) === 0 && (await count('[data-mark]')) === 3);
   await c.evaluate(`localStorage.setItem('seen:poodle', JSON.stringify({ to: '2026-10-25', answers: 40, n: { ${one.id}: 1 } }))`);
   await go('poodle/');
-  check('새 주가 더해지면 지난번과 다른 점이 나옴', (await text('.since')).includes('더해졌습니다') && new RegExp(`"${one.say}"라는 말을 새 답 ${P.answers - 40}개 가운데 \\d+개가`).test(await text('.since')), await text('.since'));
+  check('새 주가 더해지면 지난번과 다른 점이 나옴', (await text('.since')).includes('더해져') && new RegExp(`"${one.say}"라는 말을 새 답 ${P.answers - 40}개 가운데 \\d+개가`).test(await text('.since')), await text('.since'));
   await go('poodle/');
   check('한 번 본 소식은 다시 나오지 않음', (await count('.since')) === 0);
   await go('mixed/');

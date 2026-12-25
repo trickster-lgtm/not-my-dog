@@ -141,3 +141,14 @@ test('화면에 있는 품종끼리도 문장 주인을 바꾸지 않는다', ()
 test('처음 열리는 말은 건강 말이 아니다', () => {
   for (const b of D.breeds) if (b.traits.some((t) => !['joints', 'heart', 'breath'].includes(t.id))) assert.ok(!['joints', 'heart', 'breath'].includes(first(b)), b.name);
 });
+
+test('품종을 고르는 일반 조언은 바로 앞에 나온 품종의 말로 세지 않는다', () => {
+  const says = (text, id) => pairs(text).out.filter((x) => x[0] === id).flatMap((x) => traitsOf(x[1], 'dog').map((t) => t.id));
+  // 표가 끝난 뒤의 문단
+  assert.deepEqual(says('| 비숑 프리제 | 보통 활동량 | 높은 부담 |\n털 관리는 훈련만큼 꾸준히 해야 해요. 매일 빗질할 시간이 있는지 보세요.', 'bichon'), []);
+  // 고르는 방법을 말하다 품종 이름이 나온 줄의 다음 줄
+  assert.deepEqual(says('- 운동과 자극: 산책뿐 아니라 놀이와 정신적 자극도 필요합니다. 특히 푸들은 놀이를 좋아해요.\n- 털 관리: 털 빠짐이 적어도 빗질은 필요해요.', 'poodle'), []);
+  assert.deepEqual(says('### 시츄\n- 장점: 온순합니다\n털이 적게 빠지는 품종이라도 주기적인 빗질은 필수적입니다.', 'shihtzu'), ['mild']);
+  // 품종 설명은 그대로 이어진다
+  assert.deepEqual(says('- 특징: 봉제 인형처럼 생긴 비숑 프리제의 대표 모습입니다.\n- 관리: 매일 빗질을 해야 합니다.', 'bichon'), ['brush']);
+});

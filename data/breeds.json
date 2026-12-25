@@ -883,15 +883,15 @@
      "answers": 16,
      "traits": [
       {
-       "id": "active",
-       "say": "많이 움직인다",
+       "id": "joints",
+       "say": "관절 주의",
        "n": 10,
        "of": 16
       },
       {
-       "id": "joints",
-       "say": "관절 주의",
-       "n": 10,
+       "id": "active",
+       "say": "많이 움직인다",
+       "n": 9,
        "of": 16
       },
       {
@@ -3692,7 +3692,7 @@
    "kind": "dog",
    "answers": 213,
    "against": {},
-   "described": 179,
+   "described": 178,
    "care": 65,
    "gap": {
     "id": "moreshed",
@@ -3907,9 +3907,37 @@
      ]
     },
     {
+     "id": "kids",
+     "say": "아이와 잘 지낸다",
+     "n": 27,
+     "of": 213,
+     "free": "dog-breeds-families-ko",
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "인내심이 많고 공격성이 적어 기초 복종 훈련이나 예절 교육을 하기가 가장 수월한 대형견에 속합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "활동적이고 순해서 가족, 아이가 있는 집에 잘 맞습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "'천사견'이라 불릴 만큼 온순하고 인내심이 강합니다."
+      }
+     ]
+    },
+    {
      "id": "brush",
      "say": "자주 빗겨 줘야 한다",
-     "n": 27,
+     "n": 26,
      "of": 213,
      "free": "dogs-best-general",
      "split": {
@@ -3946,34 +3974,6 @@
        "week": "2026-12-13",
        "slug": "dogs-best-general-2",
        "sentence": "골든리트리버는 친화적이지만 운동과 털 관리, 훈련이 필요합니다."
-      }
-     ]
-    },
-    {
-     "id": "kids",
-     "say": "아이와 잘 지낸다",
-     "n": 27,
-     "of": 213,
-     "free": "dog-breeds-families-ko",
-     "ais": 5,
-     "quotes": [
-      {
-       "ai": "Gemini",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-easiest-train-ko",
-       "sentence": "인내심이 많고 공격성이 적어 기초 복종 훈련이나 예절 교육을 하기가 가장 수월한 대형견에 속합니다."
-      },
-      {
-       "ai": "Claude",
-       "week": "2026-12-13",
-       "slug": "dogs-best-general-2",
-       "sentence": "활동적이고 순해서 가족, 아이가 있는 집에 잘 맞습니다."
-      },
-      {
-       "ai": "Google AI Overviews",
-       "week": "2026-12-13",
-       "slug": "dogs-best-general-2",
-       "sentence": "'천사견'이라 불릴 만큼 온순하고 인내심이 강합니다."
       }
      ]
     },
@@ -4094,7 +4094,7 @@
     {
      "id": "brush",
      "say": "자주 빗겨 줘야 한다",
-     "n": 27,
+     "n": 26,
      "of": 213,
      "free": "dogs-best-general",
      "split": {
@@ -4716,7 +4716,7 @@
     {
      "id": "active",
      "say": "많이 움직인다",
-     "n": 18,
+     "n": 17,
      "of": 51,
      "ais": 6,
      "quotes": [
@@ -4858,7 +4858,7 @@
     {
      "id": "active",
      "say": "많이 움직인다",
-     "n": 18,
+     "n": 17,
      "of": 51,
      "ais": 6,
      "quotes": [
@@ -5706,7 +5706,7 @@
    "kind": "dog",
    "answers": 52,
    "against": {},
-   "described": 29,
+   "described": 28,
    "care": 9,
    "gap": null,
    "traits": [
@@ -7159,7 +7159,7 @@
    "kind": "dog",
    "answers": 92,
    "against": {},
-   "described": 12,
+   "described": 11,
    "care": 0,
    "gap": null,
    "traits": [],

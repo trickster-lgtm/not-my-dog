@@ -39,6 +39,7 @@ jobs:
       - name: 페이지와 공유 그림을 만들고 눌러 보기
         if: github.event_name != 'schedule' || steps.update.outputs.changed == 'true'
         run: |
+          sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk
           npm run build -- "--site=${{ vars.SITE_URL || steps.pages.outputs.base_url }}"
           export CHROME=$(which google-chrome)

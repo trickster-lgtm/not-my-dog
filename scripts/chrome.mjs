@@ -34,9 +34,25 @@ export async function launch(chrome, prefix = 'tire-chrome-') {
   return { proc, clean };
 }
 
+// 크롬이 뜨고도 대답하지 않을 때가 있다. 그때는 끄고 새로 띄우고, 세 번 안 되면 실패로 끝낸다.
 export async function openChrome(chrome = process.env.CHROME) {
   if (!chrome) throw new Error('CHROME에 크롬 위치를 넣어야 합니다.');
+  for (let n = 1; ; n++) {
+    try { return await open(chrome); } catch (e) { if (n === 3) throw e; console.error(`${e.message} 새로 띄웁니다.`); }
+  }
+}
+
+// 대답을 기다리는 가장 긴 시간(밀리초). 띄울 때와 한 번 시킨 일
+const START = 30000;
+const ANSWER = 60000;
+const within = (job, ms, what) => { let t; return Promise.race([job, new Promise((_, no) => { t = setTimeout(() => no(new Error(`${what} ${ms / 1000}초 동안 대답이 없습니다.`)), ms); })]).finally(() => clearTimeout(t)); };
+
+async function open(chrome) {
   const { proc, clean } = await launch(chrome);
+  try { return await within(connect(proc, clean), START, '크롬이'); } catch (e) { proc.kill(); await clean(); throw e; }
+}
+
+async function connect(proc, clean) {
   const wsUrl = await new Promise((ok, no) => {
     let t = '';
     proc.stderr.on('data', (d) => { t += d; const m = t.match(/ws:\/\/\S+/); if (m) ok(m[0]); });
@@ -57,10 +73,11 @@ export async function openChrome(chrome = process.env.CHROME) {
     }
     const w = wait.get(d.id);
     wait.delete(d.id);
+    if (!w) return;
     if (d.error) w.no(new Error(d.error.message)); else w.ok(d.result);
   });
-  const send = (method, params = {}) => new Promise((ok, no) => { wait.set(++id, { ok, no }); ws.send(JSON.stringify({ id, method, params, sessionId })); });
-  const once = (name) => new Promise((ok) => events.push({ name, ok }));
+  const send = (method, params = {}) => within(new Promise((ok, no) => { wait.set(++id, { ok, no }); ws.send(JSON.stringify({ id, method, params, sessionId })); }), ANSWER, `크롬이 ${method}에`);
+  const once = (name) => within(new Promise((ok) => events.push({ name, ok })), ANSWER, `크롬이 ${name}을`);
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   sessionId = (await send('Target.attachToTarget', { targetId, flatten: true })).sessionId;
   await send('Page.enable');

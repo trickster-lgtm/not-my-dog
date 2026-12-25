@@ -59,7 +59,8 @@ q{display:block;quotes:none;font-size:16px}
 .ask-friend button{width:100%;min-height:56px;background:var(--red);border-color:var(--red);color:#fff}
 .heard ul{list-style:none;padding:0;margin-top:8px}
 .heard li{padding:10px 0;border-bottom:1px solid #a9b7bd}
-.heard li p{margin-top:2px}
+.heard li p{margin-top:8px;color:var(--soft);font-size:15px}
+.heard q{color:var(--ink);font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.03em}
 .tabs{display:grid;grid-template-columns:1fr 1.15fr;margin:2px -20px 0;padding:0 20px;border-bottom:2px solid var(--ink)}
 .tabs button{border:0;min-height:48px;padding:0 2px;font-size:clamp(15px,4.2vw,17px);font-weight:700;color:var(--soft);border-bottom:5px solid transparent;margin-bottom:-2px}
 .tabs [aria-pressed=true]{font-weight:700;color:var(--ink);border-bottom-color:var(--red)}

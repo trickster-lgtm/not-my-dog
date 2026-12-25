@@ -162,7 +162,9 @@ function addOwn(text) {
   draw();
 }
 
-const send = () => share(asked ? link() : `${link()}&g=${newKey()}`, `${s.name ? `${s.name}네` : '우리 집'} ${josa(b.name, '이야', '야')}. AI가 말한 ${josa(b.name, '과', '와')} 다른 데를 깎았어.`, '#say');
+// 보낸 그림을 그 링크의 첫 마리로 이 기기에 남긴다. 첫 친구가 돌려보낸 링크부터 새로 온 개를 알 수 있다
+const room = () => { const id = newKey(); store.set(`gang:${id}`, packGang({ id, dogs: [{ key: myKey(B.id), breed: B.id, ...s }] })); return id; };
+const send = () => share(asked ? link() : `${link()}&g=${room()}`, `${s.name ? `${s.name}네` : '우리 집'} ${josa(b.name, '이야', '야')}. AI가 말한 ${josa(b.name, '과', '와')} 다른 데를 깎았어.`, '#say');
 const askNow = () => share(`${page(B.id)}${packAsk(pick)}`, $('#letter').value.trim(), '#asksay');
 function savePick() { try { localStorage.setItem(PICK, packAsk(pick)); } catch { /* 저장이 막힌 브라우저 */ } }
 function toggle(id) {

@@ -91,7 +91,7 @@ test('인용마다 AI 이름과 질문이 붙는다', () => {
   for (const b of D.breeds) for (const t of b.traits) { if (!t.quotes.length) continue; const h = panel(D, b, tidy(b), t.id); assert.ok(h.includes(t.quotes[0].ai) && h.includes('/ko-kr/q/')); }
 });
 test('조사가 받침을 따른다', () => { assert.equal(josa('푸들', '은', '는'), '푸들은'); assert.equal(josa('콩이', '은', '는'), '콩이는'); });
-test('사람이 읽은 믹스견 답 수는 그 주까지 센 수와 같다', async () => {
+test('하나씩 읽고 나눈 믹스견 답 수는 그 주까지 센 수와 같다', async () => {
   const weeks = await Promise.all((await readdir('data/weeks')).filter((f) => f.slice(0, 10) <= D.mixed.to).map(async (f) => JSON.parse(await readFile(`data/weeks/${f}`, 'utf8'))));
   assert.equal(merge(weeks).breeds.find((b) => b.id === 'mixed').answers, D.mixed.answers);
 });
@@ -162,8 +162,9 @@ test('데려온 뒤의 답과 친구가 해 준 답을 주소에 싣고 그대�
   assert.deepEqual(r.s.marks, s.marks);
   assert.equal(r.s.tell.alone, s.tell.alone);
   assert.deepEqual([r.s.name, r.s.fur, r.who], ['두유', 'cream', '민지']);
-  // 친구의 답은 맞아와 아니야만 남기고, 받는 화면에서 "네 답"이라 부르므로 이름은 싣지 않는다
-  assert.deepEqual(r.from.marks, { joints: 'yes', alone: 'yes' });
+  // 친구의 답은 고른 그대로 두고, 받는 화면에서 "네 답"이라 부르므로 이름은 싣지 않는다
+  assert.deepEqual(r.from.marks, { joints: 'very', alone: 'yes' });
+  assert.ok(readList(D, r.b, r.s, r.from).includes('네 답: <b>완전 맞아</b>'));
   assert.equal(r.from.name, '');
   const html = readList(D, r.b, r.s, r.from);
   assert.ok(html.indexOf('네 답') < html.indexOf('두유'));

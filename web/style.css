@@ -172,6 +172,7 @@ h1{font-size:33px}
 .came #do,.came #send{display:grid;gap:16px;margin-top:16px}
 .came .go{background:var(--red);border-color:var(--red)}
 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pick.two{grid-template-columns:repeat(2,1fr)}
 .pick button{padding:0 2px;font-size:16px}
 .pick [aria-pressed=true]{background:var(--ink);color:#fff}
 @media (min-width:900px){.together main{display:block;max-width:960px}.gang{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}#do{max-width:560px}}

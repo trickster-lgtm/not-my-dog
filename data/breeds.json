@@ -120,7 +120,7 @@
       },
       {
        "id": "alone",
-       "say": "혼자 두면 불안하다",
+       "say": "혼자 두면 불안해한다",
        "n": 16,
        "of": 62
       }
@@ -165,7 +165,7 @@
       },
       {
        "id": "alone",
-       "say": "혼자 두면 불안하다",
+       "say": "혼자 두면 불안해한다",
        "n": 8,
        "of": 61
       },
@@ -367,7 +367,7 @@
       },
       {
        "id": "alone",
-       "say": "혼자 두면 불안하다",
+       "say": "혼자 두면 불안해한다",
        "n": 4,
        "of": 60
       }
@@ -487,7 +487,7 @@
       },
       {
        "id": "alone",
-       "say": "혼자 두면 불안하다",
+       "say": "혼자 두면 불안해한다",
        "n": 3,
        "of": 51
       }
@@ -538,7 +538,7 @@
       },
       {
        "id": "alone",
-       "say": "혼자 두면 불안하다",
+       "say": "혼자 두면 불안해한다",
        "n": 5,
        "of": 34
       },
@@ -824,7 +824,7 @@
       },
       {
        "id": "alone",
-       "say": "혼자 두면 불안하다",
+       "say": "혼자 두면 불안해한다",
        "n": 4,
        "of": 46
       }
@@ -931,33 +931,6 @@
    "skip": [],
    "pets": [
     {
-     "id": "poodle",
-     "name": "푸들",
-     "kind": "dog",
-     "answers": 66,
-     "traits": [
-      {
-       "id": "smart",
-       "say": "똑똑하다",
-       "n": 39,
-       "of": 66
-      },
-      {
-       "id": "lessshed",
-       "say": "털이 덜 빠진다",
-       "n": 30,
-       "of": 66
-      },
-      {
-       "id": "brush",
-       "say": "자주 빗겨 줘야 한다",
-       "n": 10,
-       "of": 66
-      }
-     ],
-     "more": null
-    },
-    {
      "id": "maltese",
      "name": "말티즈",
      "kind": "dog",
@@ -1003,6 +976,33 @@
        "id": "active",
        "say": "많이 움직인다",
        "n": 4,
+       "of": 66
+      }
+     ],
+     "more": null
+    },
+    {
+     "id": "poodle",
+     "name": "푸들",
+     "kind": "dog",
+     "answers": 66,
+     "traits": [
+      {
+       "id": "smart",
+       "say": "똑똑하다",
+       "n": 39,
+       "of": 66
+      },
+      {
+       "id": "lessshed",
+       "say": "털이 덜 빠진다",
+       "n": 30,
+       "of": 66
+      },
+      {
+       "id": "brush",
+       "say": "자주 빗겨 줘야 한다",
+       "n": 10,
        "of": 66
       }
      ],
@@ -1363,372 +1363,6 @@
  },
  "breeds": [
   {
-   "id": "poodle",
-   "name": "푸들",
-   "kind": "dog",
-   "answers": 363,
-   "against": {},
-   "described": 287,
-   "care": 30,
-   "gap": null,
-   "traits": [
-    {
-     "id": "smart",
-     "say": "똑똑하다",
-     "n": 233,
-     "of": 363,
-     "free": "dog-breeds-easiest-train-ko",
-     "ais": 8,
-     "quotes": [
-      {
-       "ai": "Gemini",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general",
-       "sentence": "털 빠짐이 적고 지능이 매우 높아 훈련하기 좋습니다."
-      },
-      {
-       "ai": "Google AI Overviews",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "지능이 최상위권이라 배변이나 기본 훈련이 매우 빠르며, 헛짖음이 적은 편입니다."
-      },
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "스탠더드 푸들 — 영리하고 훈련을 잘 받아요."
-      }
-     ]
-    },
-    {
-     "id": "lessshed",
-     "say": "털이 덜 빠진다",
-     "n": 187,
-     "of": 363,
-     "free": "dogs-best-general",
-     "ais": 8,
-     "quotes": [
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "자이언트푸들은 털이 덜 빠지지만 꾸준한 운동과 훈련이 필요합니다."
-      },
-      {
-       "ai": "Google AI Overviews",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "똑똑해 훈련이 수월하고 곱슬거리는 털 덕분에 털 빠짐 부담이 비교적 적은 편입니다."
-      },
-      {
-       "ai": "Gemini",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-3",
-       "sentence": "특히 털이 상대적으로 잘 빠지지 않는 편이라 털 날림에 예민한 보호자들에게 인기가 높습니다."
-      }
-     ]
-    },
-    {
-     "id": "brush",
-     "say": "자주 빗겨 줘야 한다",
-     "n": 100,
-     "of": 363,
-     "free": "dogs-best-general",
-     "ais": 8,
-     "quotes": [
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "푸들은 곱슬털이 엉키기 쉬워 매일 빗질하고 주기적으로 미용해야 합니다."
-      },
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "다만 자주 미용해야 하고, 자극에 예민해 짖음 훈련이 필요할 수 있어요."
-      },
-      {
-       "ai": "Google AI Overviews",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "다만 정기적인 미용 관리가 필요합니다."
-      }
-     ]
-    },
-    {
-     "id": "active",
-     "say": "많이 움직인다",
-     "n": 57,
-     "of": 363,
-     "ais": 8,
-     "quotes": [
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "자이언트푸들은 털이 덜 빠지지만 꾸준한 운동과 훈련이 필요합니다."
-      },
-      {
-       "ai": "Claude",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general",
-       "sentence": "크기가 큰 푸들로, 털갈이가 거의 없어 활동량이 많은 가정에 적합합니다."
-      },
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "반대로 산책 시간이 짧거나 오래 혼자 있는 집이라면, 활발한 품종의 어린 강아지는 부담이 될 수 있어요."
-      }
-     ]
-    },
-    {
-     "id": "alone",
-     "say": "혼자 두면 불안하다",
-     "n": 23,
-     "of": 363,
-     "ais": 5,
-     "quotes": [
-      {
-       "ai": "Gemini",
-       "week": "2026-11-22",
-       "slug": "dog-breeds-families-ko",
-       "sentence": "머리가 좋은 만큼 지루함을 쉽게 느끼고, 어릴 때 분리불안 교육을 잘해주어야 합니다."
-      },
-      {
-       "ai": "Google AI Mode",
-       "week": "2026-11-22",
-       "slug": "dogs-best-general-2",
-       "sentence": "머리가 너무 좋아서 심심하면 사고를 치거나 분리불안이 생길 수 있으므로 머리를 쓰는 노즈워크나 산책이 꼭 필요합니다."
-      },
-      {
-       "ai": "네이버 AI 브리핑",
-       "week": "2026-10-25",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "푸들처럼 지능이 높은 품종은 혼자 두면 분리불안이 생길 수 있으므로 꾸준한 지적 자극이 필요합니다."
-      }
-     ]
-    },
-    {
-     "id": "people",
-     "say": "사람을 잘 따른다",
-     "n": 21,
-     "of": 363,
-     "ais": 7,
-     "quotes": [
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-families-ko",
-       "sentence": "훈련 습득이 빠르고 사람을 잘 따르지만, 활동량이 많은 편이라 산책을 꾸준히 해줘야 해요."
-      },
-      {
-       "ai": "Google AI Mode",
-       "week": "2026-11-29",
-       "slug": "dog-breeds-families-ko",
-       "sentence": "눈치채기가 빠르고 보호자에게 충성심과 애착이 강함."
-      },
-      {
-       "ai": "Gemini",
-       "week": "2026-11-29",
-       "slug": "dogs-best-general-2",
-       "sentence": "소형견인 토이·미니어처 푸들의 원종으로, 덩치는 크지만 푸들 특유의 극강의 지능과 친화력을 그대로 가지고 있습니다."
-      }
-     ]
-    }
-   ],
-   "worry": [
-    {
-     "id": "brush",
-     "say": "자주 빗겨 줘야 한다",
-     "n": 100,
-     "of": 363,
-     "free": "dogs-best-general",
-     "ais": 8,
-     "quotes": [
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "푸들은 곱슬털이 엉키기 쉬워 매일 빗질하고 주기적으로 미용해야 합니다."
-      },
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "다만 자주 미용해야 하고, 자극에 예민해 짖음 훈련이 필요할 수 있어요."
-      },
-      {
-       "ai": "Google AI Overviews",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "다만 정기적인 미용 관리가 필요합니다."
-      }
-     ],
-     "ask": "미용과 빗질이 번거롭다",
-     "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
-    },
-    {
-     "id": "active",
-     "say": "많이 움직인다",
-     "n": 57,
-     "of": 363,
-     "ais": 8,
-     "quotes": [
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "자이언트푸들은 털이 덜 빠지지만 꾸준한 운동과 훈련이 필요합니다."
-      },
-      {
-       "ai": "Claude",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general",
-       "sentence": "크기가 큰 푸들로, 털갈이가 거의 없어 활동량이 많은 가정에 적합합니다."
-      },
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "반대로 산책 시간이 짧거나 오래 혼자 있는 집이라면, 활발한 품종의 어린 강아지는 부담이 될 수 있어요."
-      }
-     ],
-     "ask": "날마다 산책해야 한다",
-     "eg": "하루 두 번, 삼십 분씩 걷는다",
-     "how": "하루에 산책을 얼마나 하는지"
-    },
-    {
-     "id": "alone",
-     "say": "혼자 두면 불안하다",
-     "n": 23,
-     "of": 363,
-     "ais": 5,
-     "quotes": [
-      {
-       "ai": "Gemini",
-       "week": "2026-11-22",
-       "slug": "dog-breeds-families-ko",
-       "sentence": "머리가 좋은 만큼 지루함을 쉽게 느끼고, 어릴 때 분리불안 교육을 잘해주어야 합니다."
-      },
-      {
-       "ai": "Google AI Mode",
-       "week": "2026-11-22",
-       "slug": "dogs-best-general-2",
-       "sentence": "머리가 너무 좋아서 심심하면 사고를 치거나 분리불안이 생길 수 있으므로 머리를 쓰는 노즈워크나 산책이 꼭 필요합니다."
-      },
-      {
-       "ai": "네이버 AI 브리핑",
-       "week": "2026-10-25",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "푸들처럼 지능이 높은 품종은 혼자 두면 분리불안이 생길 수 있으므로 꾸준한 지적 자극이 필요합니다."
-      }
-     ],
-     "ask": "혼자 두면 불안해한다",
-     "eg": "낮에 여덟 시간 혼자 둔다",
-     "how": "낮에 몇 시간까지 혼자 두는지"
-    },
-    {
-     "id": "bark",
-     "say": "짖음 주의",
-     "n": 7,
-     "of": 363,
-     "ais": 3,
-     "quotes": [
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "다만 자주 미용해야 하고, 자극에 예민해 짖음 훈련이 필요할 수 있어요."
-      },
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-11-22",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "푸들은 요구성 짖음을 줄이기 위해 정확한 생활 규칙을 세우는 것이 중요해요."
-      },
-      {
-       "ai": "Google AI Mode",
-       "week": "2026-11-15",
-       "slug": "dog-breeds-families-ko",
-       "sentence": "워낙 똑똑해서 에너지를 잘 풀어주지 않거나 외로움을 많이 타면 헛짖음이나 분리불안이 생길 수 있습니다."
-      }
-     ],
-     "ask": "많이 짖는다",
-     "eg": "초인종이 울리면 짖는다",
-     "how": "언제 얼마나 짖는지"
-    },
-    {
-     "id": "joints",
-     "say": "관절 주의",
-     "n": 2,
-     "of": 363,
-     "ais": 2,
-     "quotes": [
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-11-22",
-       "slug": "dog-breeds-easiest-train-ko",
-       "sentence": "토이 푸들에서는 슬개골 탈구가 흔하다고 소개돼 있어 관절 상태를 살펴보는 편이 좋아요."
-      },
-      {
-       "ai": "Claude",
-       "week": "2026-10-25",
-       "slug": "dogs-best-general-2",
-       "sentence": "대형견은 고관절 이형성증 같은 관절 질환이 생기기 쉬워 사료, 병원비, 보험 등 장기적인 비용을 미리 고려하는 것이 좋습니다."
-      }
-     ],
-     "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
-     "yn": true
-    },
-    {
-     "id": "moreshed",
-     "say": "털이 많이 빠진다",
-     "n": 1,
-     "of": 363,
-     "free": "dogs-best-general",
-     "ais": 1,
-     "quotes": [
-      {
-       "ai": "Claude",
-       "week": "2026-10-25",
-       "slug": "dogs-best-general-2",
-       "sentence": "털갈이가 많은 품종은 빗질과 청소가 자주 필요하고, 푸들처럼 털이 자라는 품종은 정기 미용 비용이 듭니다."
-      }
-     ],
-     "ask": "털이 많이 빠진다",
-     "eg": "날마다 청소기를 돌린다",
-     "how": "옷과 바닥에 털이 얼마나 붙는지"
-    },
-    {
-     "id": "tears",
-     "say": "눈물 자국 주의",
-     "n": 0,
-     "of": 363,
-     "ais": 0,
-     "quotes": [],
-     "ask": "눈물 자국이 생긴다",
-     "eg": "사료를 바꾸니 줄었다",
-     "how": "눈물 자국은 어떻게 닦는지"
-    },
-    {
-     "id": "shy",
-     "say": "낯선 이를 경계한다",
-     "n": 0,
-     "of": 363,
-     "ais": 0,
-     "quotes": [],
-     "ask": "낯선 사람을 경계한다",
-     "eg": "손님이 오면 숨는다",
-     "how": "손님이 오면 어떻게 하는지"
-    }
-   ]
-  },
-  {
    "id": "maltese",
    "name": "말티즈",
    "kind": "dog",
@@ -1761,19 +1395,34 @@
      "say": "애교가 많다",
      "n": 76,
      "of": 243,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 18,
+       "of": 34
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 22,
+       "of": 66
+      },
+      "d": 0.196
+     },
      "ais": 6,
      "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "순하고 애교 많지만 고집이 강할 수 있음"
+      },
       {
        "ai": "Google AI Overviews",
        "week": "2026-12-20",
        "slug": "dogs-best-general-3",
        "sentence": "애교가 많고 사람을 잘 따르며 실내에서 키우기 무난합니다."
-      },
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general",
-       "sentence": "말티즈는 애교가 많지만 긴 털이 엉키기 쉬워요."
       },
       {
        "ai": "네이버 AI 브리핑",
@@ -1788,19 +1437,34 @@
      "say": "눈물 자국 주의",
      "n": 43,
      "of": 243,
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 26,
+       "of": 66
+      },
+      "lo": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 1,
+       "of": 62
+      },
+      "d": 0.378
+     },
      "ais": 7,
      "quotes": [
-      {
-       "ai": "Google AI Overviews",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-3",
-       "sentence": "눈물 자국 관리와 슬개골 탈구 예방을 위한 바닥 환경이 중요합니다."
-      },
       {
        "ai": "Gemini",
        "week": "2026-12-20",
        "slug": "dogs-best-general",
        "sentence": "하얀 털을 가졌기 때문에 눈물 자국 등 위생 관리에 신경 써야 하며, 털을 길게 기르지 않는 이상 자주 빗어주어야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "눈물 자국 관리와 슬개골 탈구 예방을 위한 바닥 환경이 중요합니다."
       },
       {
        "ai": "네이버 AI 브리핑",
@@ -1843,6 +1507,21 @@
      "say": "사람을 잘 따른다",
      "n": 41,
      "of": 243,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 19,
+       "of": 62
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 4,
+       "of": 66
+      },
+      "d": 0.246
+     },
      "ais": 7,
      "quotes": [
       {
@@ -1870,19 +1549,34 @@
      "say": "온순하다",
      "n": 40,
      "of": 243,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 13,
+       "of": 34
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 3,
+       "of": 66
+      },
+      "d": 0.337
+     },
      "ais": 7,
      "quotes": [
-      {
-       "ai": "Gemini",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "몸집이 작고 온순하며, 보호자를 향한 애착과 충성심이 강합니다."
-      },
       {
        "ai": "네이버 AI 모드",
        "week": "2026-12-20",
        "slug": "dog-breeds-families-ko",
        "sentence": "순하고 애교 많지만 고집이 강할 수 있음"
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "몸집이 작고 온순하며, 보호자를 향한 애착과 충성심이 강합니다."
       },
       {
        "ai": "네이버 AI 브리핑",
@@ -1898,6 +1592,21 @@
      "n": 34,
      "of": 243,
      "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 23,
+       "of": 62
+      },
+      "lo": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 5,
+       "of": 34
+      },
+      "d": 0.224
+     },
      "ais": 7,
      "quotes": [
       {
@@ -1925,6 +1634,21 @@
      "say": "짖음 주의",
      "n": 29,
      "of": 243,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 25,
+       "of": 62
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 2,
+       "of": 66
+      },
+      "d": 0.373
+     },
      "ais": 7,
      "quotes": [
       {
@@ -1949,9 +1673,24 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 22,
      "of": 243,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 16,
+       "of": 62
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 0,
+       "of": 66
+      },
+      "d": 0.258
+     },
      "ais": 7,
      "quotes": [
       {
@@ -1981,19 +1720,34 @@
      "say": "눈물 자국 주의",
      "n": 43,
      "of": 243,
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 26,
+       "of": 66
+      },
+      "lo": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 1,
+       "of": 62
+      },
+      "d": 0.378
+     },
      "ais": 7,
      "quotes": [
-      {
-       "ai": "Google AI Overviews",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-3",
-       "sentence": "눈물 자국 관리와 슬개골 탈구 예방을 위한 바닥 환경이 중요합니다."
-      },
       {
        "ai": "Gemini",
        "week": "2026-12-20",
        "slug": "dogs-best-general",
        "sentence": "하얀 털을 가졌기 때문에 눈물 자국 등 위생 관리에 신경 써야 하며, 털을 길게 기르지 않는 이상 자주 빗어주어야 합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "눈물 자국 관리와 슬개골 탈구 예방을 위한 바닥 환경이 중요합니다."
       },
       {
        "ai": "네이버 AI 브리핑",
@@ -2035,13 +1789,28 @@
      ],
      "ask": "미용과 빗질이 번거롭다",
      "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
+     "how": "미용에 돈이 한 달 얼마나 드는지"
     },
     {
      "id": "bark",
      "say": "짖음 주의",
      "n": 29,
      "of": 243,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 25,
+       "of": 62
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 2,
+       "of": 66
+      },
+      "d": 0.373
+     },
      "ais": 7,
      "quotes": [
       {
@@ -2069,9 +1838,24 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 22,
      "of": 243,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 16,
+       "of": 62
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 0,
+       "of": 66
+      },
+      "d": 0.258
+     },
      "ais": 7,
      "quotes": [
       {
@@ -2178,8 +1962,8 @@
       }
      ],
      "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -2209,6 +1993,432 @@
    ]
   },
   {
+   "id": "poodle",
+   "name": "푸들",
+   "kind": "dog",
+   "answers": 363,
+   "against": {},
+   "described": 287,
+   "care": 30,
+   "gap": null,
+   "traits": [
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 233,
+     "of": 363,
+     "free": "dog-breeds-easiest-train-ko",
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 58,
+       "of": 61
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 46,
+       "of": 66
+      },
+      "d": 0.254
+     },
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "똑똑해 훈련이 수월하고 곱슬거리는 털 덕분에 털 빠짐 부담이 비교적 적은 편입니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "털 빠짐이 적고 지능이 매우 높아 훈련하기 좋습니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "스탠더드 푸들 — 영리하고 훈련을 잘 받아요."
+      }
+     ]
+    },
+    {
+     "id": "lessshed",
+     "say": "털이 덜 빠진다",
+     "n": 187,
+     "of": 363,
+     "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 39,
+       "of": 46
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 28,
+       "of": 64
+      },
+      "d": 0.41
+     },
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "자이언트푸들은 털이 덜 빠지지만 꾸준한 운동과 훈련이 필요합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "똑똑해 훈련이 수월하고 곱슬거리는 털 덕분에 털 빠짐 부담이 비교적 적은 편입니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "특히 털이 상대적으로 잘 빠지지 않는 편이라 털 날림에 예민한 보호자들에게 인기가 높습니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 100,
+     "of": 363,
+     "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 34,
+       "of": 46
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 13,
+       "of": 64
+      },
+      "d": 0.536
+     },
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "다만 정기적인 미용 관리가 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "푸들은 곱슬털이 엉키기 쉬워 매일 빗질하고 주기적으로 미용해야 합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 자주 미용해야 하고, 자극에 예민해 짖음 훈련이 필요할 수 있어요."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 57,
+     "of": 363,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "자이언트푸들은 털이 덜 빠지지만 꾸준한 운동과 훈련이 필요합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "크기가 큰 푸들로, 털갈이가 거의 없어 활동량이 많은 가정에 적합합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "반대로 산책 시간이 짧거나 오래 혼자 있는 집이라면, 활발한 품종의 어린 강아지는 부담이 될 수 있어요."
+      }
+     ]
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 23,
+     "of": 363,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "머리가 좋은 만큼 지루함을 쉽게 느끼고, 어릴 때 분리불안 교육을 잘해주어야 합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-2",
+       "sentence": "머리가 너무 좋아서 심심하면 사고를 치거나 분리불안이 생길 수 있으므로 머리를 쓰는 노즈워크나 산책이 꼭 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-10-25",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "푸들처럼 지능이 높은 품종은 혼자 두면 분리불안이 생길 수 있으므로 꾸준한 지적 자극이 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 21,
+     "of": 363,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "훈련 습득이 빠르고 사람을 잘 따르지만, 활동량이 많은 편이라 산책을 꾸준히 해줘야 해요."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "눈치채기가 빠르고 보호자에게 충성심과 애착이 강함."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general-2",
+       "sentence": "소형견인 토이·미니어처 푸들의 원종으로, 덩치는 크지만 푸들 특유의 극강의 지능과 친화력을 그대로 가지고 있습니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 100,
+     "of": 363,
+     "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 34,
+       "of": 46
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 13,
+       "of": 64
+      },
+      "d": 0.536
+     },
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "다만 정기적인 미용 관리가 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "푸들은 곱슬털이 엉키기 쉬워 매일 빗질하고 주기적으로 미용해야 합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 자주 미용해야 하고, 자극에 예민해 짖음 훈련이 필요할 수 있어요."
+      }
+     ],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 57,
+     "of": 363,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "자이언트푸들은 털이 덜 빠지지만 꾸준한 운동과 훈련이 필요합니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general",
+       "sentence": "크기가 큰 푸들로, 털갈이가 거의 없어 활동량이 많은 가정에 적합합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "반대로 산책 시간이 짧거나 오래 혼자 있는 집이라면, 활발한 품종의 어린 강아지는 부담이 될 수 있어요."
+      }
+     ],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 23,
+     "of": 363,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "머리가 좋은 만큼 지루함을 쉽게 느끼고, 어릴 때 분리불안 교육을 잘해주어야 합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-2",
+       "sentence": "머리가 너무 좋아서 심심하면 사고를 치거나 분리불안이 생길 수 있으므로 머리를 쓰는 노즈워크나 산책이 꼭 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-10-25",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "푸들처럼 지능이 높은 품종은 혼자 두면 분리불안이 생길 수 있으므로 꾸준한 지적 자극이 필요합니다."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 7,
+     "of": 363,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 자주 미용해야 하고, 자극에 예민해 짖음 훈련이 필요할 수 있어요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "푸들은 요구성 짖음을 줄이기 위해 정확한 생활 규칙을 세우는 것이 중요해요."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "워낙 똑똑해서 에너지를 잘 풀어주지 않거나 외로움을 많이 타면 헛짖음이나 분리불안이 생길 수 있습니다."
+      }
+     ],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 2,
+     "of": 363,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "토이 푸들에서는 슬개골 탈구가 흔하다고 소개돼 있어 관절 상태를 살펴보는 편이 좋아요."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-2",
+       "sentence": "대형견은 고관절 이형성증 같은 관절 질환이 생기기 쉬워 사료, 병원비, 보험 등 장기적인 비용을 미리 고려하는 것이 좋습니다."
+      }
+     ],
+     "ask": "관절로 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 1,
+     "of": 363,
+     "free": "dogs-best-general",
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-2",
+       "sentence": "털갈이가 많은 품종은 빗질과 청소가 자주 필요하고, 푸들처럼 털이 자라는 품종은 정기 미용 비용이 듭니다."
+      }
+     ],
+     "ask": "털이 많이 빠진다",
+     "eg": "날마다 청소기를 돌린다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 363,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다",
+     "eg": "사료를 바꾸니 줄었다",
+     "how": "눈물 자국은 어떻게 닦는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 363,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    }
+   ]
+  },
+  {
    "id": "bichon",
    "name": "비숑 프리제",
    "kind": "dog",
@@ -2223,8 +2433,29 @@
      "say": "사람을 잘 따른다",
      "n": 116,
      "of": 256,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 30,
+       "of": 51
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 27,
+       "of": 66
+      },
+      "d": 0.179
+     },
      "ais": 8,
      "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "비숑프리제는 밝고 사교적인 성격으로 가족과 친해지기 쉬운 편이에요."
+      },
       {
        "ai": "Gemini",
        "week": "2026-12-20",
@@ -2236,12 +2467,6 @@
        "week": "2026-12-20",
        "slug": "dogs-best-general-3",
        "sentence": "밝고 사교적인 성향에 솜사탕 같은 털이 매력적이지만 엉킴 방지 빗질과 미용 관리가 손이 갑니다."
-      },
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general",
-       "sentence": "비숑은 활발하고 사교적이에요."
       }
      ]
     },
@@ -2251,6 +2476,21 @@
      "n": 73,
      "of": 256,
      "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 34,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 20,
+       "of": 51
+      },
+      "d": 0.184
+     },
      "ais": 8,
      "quotes": [
       {
@@ -2268,8 +2508,8 @@
       {
        "ai": "네이버 AI 모드",
        "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "비숑은 털이 비교적 덜 빠지지만 모두 빗질과 산책이 필요하고 짖음이나 분리불안도 주의해야 합니다."
+       "slug": "dog-breeds-families-ko",
+       "sentence": "털이 덜 빠지는 편이지만 곱슬털 관리가 필요하므로, 미용 비용과 시간을 함께 고려하는 게 좋아요."
       }
      ]
     },
@@ -2296,8 +2536,8 @@
       {
        "ai": "네이버 AI 모드",
        "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "비숑은 털이 비교적 덜 빠지지만 모두 빗질과 산책이 필요하고 짖음이나 분리불안도 주의해야 합니다."
+       "slug": "dog-breeds-families-ko",
+       "sentence": "털이 덜 빠지는 편이지만 곱슬털 관리가 필요하므로, 미용 비용과 시간을 함께 고려하는 게 좋아요."
       }
      ]
     },
@@ -2333,13 +2573,28 @@
      "say": "온순하다",
      "n": 38,
      "of": 256,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 16,
+       "of": 51
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 6,
+       "of": 66
+      },
+      "d": 0.223
+     },
      "ais": 8,
      "quotes": [
       {
        "ai": "Claude",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "털이 빠지지 않는 편이고 온순하며 사람을 잘 따릅니다."
+       "week": "2026-12-13",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "명랑하고 온순하며 체구가 작아 아파트 생활에 좋습니다."
       },
       {
        "ai": "Gemini",
@@ -2417,6 +2672,21 @@
      "n": 73,
      "of": 256,
      "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 34,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 20,
+       "of": 51
+      },
+      "d": 0.184
+     },
      "ais": 8,
      "quotes": [
       {
@@ -2434,13 +2704,13 @@
       {
        "ai": "네이버 AI 모드",
        "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "비숑은 털이 비교적 덜 빠지지만 모두 빗질과 산책이 필요하고 짖음이나 분리불안도 주의해야 합니다."
+       "slug": "dog-breeds-families-ko",
+       "sentence": "털이 덜 빠지는 편이지만 곱슬털 관리가 필요하므로, 미용 비용과 시간을 함께 고려하는 게 좋아요."
       }
      ],
      "ask": "미용과 빗질이 번거롭다",
      "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
+     "how": "미용에 돈이 한 달 얼마나 드는지"
     },
     {
      "id": "active",
@@ -2474,22 +2744,22 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 5,
      "of": 256,
      "ais": 3,
      "quotes": [
       {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "비숑은 털이 비교적 덜 빠지지만 모두 빗질과 산책이 필요하고 짖음이나 분리불안도 주의해야 합니다."
-      },
-      {
        "ai": "Google AI Overviews",
        "week": "2026-12-13",
        "slug": "dog-breeds-apartment-living-ko",
        "sentence": "에너지가 넘치는 편이라 산책과 분리불안 예방에 신경 써야 해요."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "비숑은 분리 불안이 생기기 쉬우므로 혼자 있는 시간을 단계적으로 익히도록 도와야 합니다."
       }
      ],
      "ask": "혼자 두면 불안해한다",
@@ -2503,12 +2773,6 @@
      "of": 256,
      "ais": 2,
      "quotes": [
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "비숑은 털이 비교적 덜 빠지지만 모두 빗질과 산책이 필요하고 짖음이나 분리불안도 주의해야 합니다."
-      },
       {
        "ai": "ChatGPT",
        "week": "2026-11-01",
@@ -2535,8 +2799,8 @@
       }
      ],
      "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -2664,6 +2928,21 @@
      "say": "적게 움직인다",
      "n": 34,
      "of": 211,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 22,
+       "of": 63
+      },
+      "lo": {
+       "slug": "dogs-best-general",
+       "about": "털 안 빠지는 품종",
+       "n": 2,
+       "of": 52
+      },
+      "d": 0.311
+     },
      "ais": 6,
      "quotes": [
       {
@@ -2800,6 +3079,21 @@
      "say": "더위를 탄다",
      "n": 12,
      "of": 211,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 11,
+       "of": 63
+      },
+      "lo": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 0,
+       "of": 33
+      },
+      "d": 0.175
+     },
      "ais": 6,
      "quotes": [
       {
@@ -2883,7 +3177,7 @@
      ],
      "ask": "미용과 빗질이 번거롭다",
      "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
+     "how": "미용에 돈이 한 달 얼마나 드는지"
     },
     {
      "id": "stubborn",
@@ -2920,6 +3214,21 @@
      "say": "더위를 탄다",
      "n": 12,
      "of": 211,
+     "split": {
+      "hi": {
+       "slug": "dog-breeds-apartment-living-ko",
+       "about": "아파트에서 키울 품종",
+       "n": 11,
+       "of": 63
+      },
+      "lo": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 0,
+       "of": 33
+      },
+      "d": 0.175
+     },
      "ais": 6,
      "quotes": [
       {
@@ -2989,8 +3298,8 @@
       }
      ],
      "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -3292,7 +3601,7 @@
      ],
      "ask": "미용과 빗질이 번거롭다",
      "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
+     "how": "미용에 돈이 한 달 얼마나 드는지"
     },
     {
      "id": "moreshed",
@@ -3376,13 +3685,13 @@
       }
      ],
      "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 1,
      "of": 103,
      "ais": 1,
@@ -3446,8 +3755,29 @@
      "say": "사람을 잘 따른다",
      "n": 137,
      "of": 213,
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 52,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 39,
+       "of": 65
+      },
+      "d": 0.281
+     },
      "ais": 8,
      "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "골든 리트리버 — 친화적이고 훈련성이 좋은 편이라 가족견으로 많이 고려해요."
+      },
       {
        "ai": "Gemini",
        "week": "2026-12-20",
@@ -3459,12 +3789,6 @@
        "week": "2026-12-20",
        "slug": "dog-breeds-easiest-train-ko",
        "sentence": "사람을 좋아하고 성격이 온순해 기본 훈련과 간식 보상 훈련에 잘 반응합니다."
-      },
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-2",
-       "sentence": "골든 리트리버 — 친화적이고 훈련성이 좋은 편이라 가족견으로 많이 고려해요."
       }
      ]
     },
@@ -3500,8 +3824,29 @@
      "say": "많이 움직인다",
      "n": 114,
      "of": 213,
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 45,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 24,
+       "of": 65
+      },
+      "d": 0.393
+     },
      "ais": 8,
      "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "래브라도 리트리버 — 사람을 좋아하고 활발해요."
+      },
       {
        "ai": "Gemini",
        "week": "2026-12-20",
@@ -3513,12 +3858,6 @@
        "week": "2026-12-20",
        "slug": "dog-breeds-easiest-train-ko",
        "sentence": "골든 리트리버는 훈련에 협조적이지만 몸집이 크고 충분한 운동이 필요해요."
-      },
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-families-ko",
-       "sentence": "사람과 잘 어울리는 편이지만 매일 산책과 놀이가 필요하고 털도 꽤 빠집니다."
       }
      ]
     },
@@ -3528,19 +3867,34 @@
      "n": 64,
      "of": 213,
      "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 41,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 1,
+       "of": 65
+      },
+      "d": 0.68
+     },
      "ais": 7,
      "quotes": [
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-families-ko",
-       "sentence": "사람과 잘 어울리는 편이지만 매일 산책과 놀이가 필요하고 털도 꽤 빠집니다."
-      },
       {
        "ai": "Claude",
        "week": "2026-12-20",
        "slug": "dogs-best-general-2",
        "sentence": "털갈이가 많아 자주 빗어줘야 합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "사람과 잘 어울리는 편이지만 매일 산책과 놀이가 필요하고 털도 꽤 빠집니다."
       },
       {
        "ai": "Google AI Overviews",
@@ -3556,6 +3910,21 @@
      "n": 59,
      "of": 213,
      "free": "dog-breeds-easiest-train-ko",
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 35,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 22,
+       "of": 60
+      },
+      "d": 0.227
+     },
      "ais": 8,
      "quotes": [
       {
@@ -3584,6 +3953,21 @@
      "n": 27,
      "of": 213,
      "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 21,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 0,
+       "of": 65
+      },
+      "d": 0.356
+     },
      "ais": 5,
      "quotes": [
       {
@@ -3662,8 +4046,29 @@
      "say": "많이 움직인다",
      "n": 114,
      "of": 213,
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 45,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 24,
+       "of": 65
+      },
+      "d": 0.393
+     },
      "ais": 8,
      "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "래브라도 리트리버 — 사람을 좋아하고 활발해요."
+      },
       {
        "ai": "Gemini",
        "week": "2026-12-20",
@@ -3675,12 +4080,6 @@
        "week": "2026-12-20",
        "slug": "dog-breeds-easiest-train-ko",
        "sentence": "골든 리트리버는 훈련에 협조적이지만 몸집이 크고 충분한 운동이 필요해요."
-      },
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-families-ko",
-       "sentence": "사람과 잘 어울리는 편이지만 매일 산책과 놀이가 필요하고 털도 꽤 빠집니다."
       }
      ],
      "ask": "날마다 산책해야 한다",
@@ -3693,19 +4092,34 @@
      "n": 64,
      "of": 213,
      "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 41,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 1,
+       "of": 65
+      },
+      "d": 0.68
+     },
      "ais": 7,
      "quotes": [
-      {
-       "ai": "ChatGPT",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-families-ko",
-       "sentence": "사람과 잘 어울리는 편이지만 매일 산책과 놀이가 필요하고 털도 꽤 빠집니다."
-      },
       {
        "ai": "Claude",
        "week": "2026-12-20",
        "slug": "dogs-best-general-2",
        "sentence": "털갈이가 많아 자주 빗어줘야 합니다."
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "사람과 잘 어울리는 편이지만 매일 산책과 놀이가 필요하고 털도 꽤 빠집니다."
       },
       {
        "ai": "Google AI Overviews",
@@ -3724,6 +4138,21 @@
      "n": 27,
      "of": 213,
      "free": "dogs-best-general",
+     "split": {
+      "hi": {
+       "slug": "dogs-best-general-2",
+       "about": "중대형견 품종",
+       "n": 21,
+       "of": 59
+      },
+      "lo": {
+       "slug": "dog-breeds-easiest-train-ko",
+       "about": "훈련 쉬운 품종",
+       "n": 0,
+       "of": 65
+      },
+      "d": 0.356
+     },
      "ais": 5,
      "quotes": [
       {
@@ -3747,7 +4176,7 @@
      ],
      "ask": "미용과 빗질이 번거롭다",
      "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
+     "how": "미용에 돈이 한 달 얼마나 드는지"
     },
     {
      "id": "joints",
@@ -3770,13 +4199,13 @@
       }
      ],
      "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 1,
      "of": 213,
      "ais": 1,
@@ -3998,7 +4427,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 2,
      "of": 78,
      "ais": 2,
@@ -4030,7 +4459,7 @@
      "quotes": [],
      "ask": "미용과 빗질이 번거롭다",
      "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
+     "how": "미용에 돈이 한 달 얼마나 드는지"
     },
     {
      "id": "joints",
@@ -4047,8 +4476,8 @@
       }
      ],
      "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -4263,7 +4692,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 0,
      "of": 55,
      "ais": 0,
@@ -4282,7 +4711,7 @@
      "quotes": [],
      "ask": "미용과 빗질이 번거롭다",
      "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
+     "how": "미용에 돈이 한 달 얼마나 드는지"
     },
     {
      "id": "joints",
@@ -4292,8 +4721,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -4530,8 +4959,8 @@
       }
      ],
      "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -4603,7 +5032,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 0,
      "of": 51,
      "ais": 0,
@@ -4622,7 +5051,7 @@
      "quotes": [],
      "ask": "미용과 빗질이 번거롭다",
      "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
+     "how": "미용에 돈이 한 달 얼마나 드는지"
     },
     {
      "id": "tears",
@@ -4906,7 +5335,7 @@
      ],
      "ask": "미용과 빗질이 번거롭다",
      "eg": "두 달에 한 번 미용을 맡긴다",
-     "how": "미용에 한 달 얼마나 드는지"
+     "how": "미용에 돈이 한 달 얼마나 드는지"
     },
     {
      "id": "bark",
@@ -4928,7 +5357,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 1,
      "of": 27,
      "ais": 1,
@@ -4945,8 +5374,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "관절로 병원에 갔다",
-     "eg": "세 살에 슬개골 수술을 했다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -5016,6 +5445,21 @@
      "say": "안으면 늘어진다",
      "n": 68,
      "of": 126,
+     "split": {
+      "hi": {
+       "slug": "cat-breeds-affectionate-ko",
+       "about": "애교 많은 품종",
+       "n": 42,
+       "of": 65
+      },
+      "lo": {
+       "slug": "cat-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 26,
+       "of": 61
+      },
+      "d": 0.22
+     },
      "ais": 7,
      "quotes": [
       {
@@ -5071,6 +5515,21 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 20,
      "of": 126,
+     "split": {
+      "hi": {
+       "slug": "cat-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 16,
+       "of": 61
+      },
+      "lo": {
+       "slug": "cat-breeds-affectionate-ko",
+       "about": "애교 많은 품종",
+       "n": 4,
+       "of": 65
+      },
+      "d": 0.201
+     },
      "ais": 6,
      "quotes": [
       {
@@ -5143,6 +5602,21 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 20,
      "of": 126,
+     "split": {
+      "hi": {
+       "slug": "cat-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 16,
+       "of": 61
+      },
+      "lo": {
+       "slug": "cat-breeds-affectionate-ko",
+       "about": "애교 많은 품종",
+       "n": 4,
+       "of": 65
+      },
+      "d": 0.201
+     },
      "ais": 6,
      "quotes": [
       {
@@ -5195,8 +5669,8 @@
       }
      ],
      "ask": "심장으로 병원에 갔다",
-     "eg": "해마다 심장 검사를 받는다",
-     "how": "심장 검사를 받는지, 얼마나 드는지",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
      "yn": true
     },
     {
@@ -5230,7 +5704,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 0,
      "of": 126,
      "ais": 0,
@@ -5269,8 +5743,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "관절로 병원에 갔다",
-     "eg": "두 살에 진단을 받았다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     }
    ]
@@ -5345,6 +5819,21 @@
      "say": "똑똑하다",
      "n": 12,
      "of": 98,
+     "split": {
+      "hi": {
+       "slug": "cat-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 10,
+       "of": 47
+      },
+      "lo": {
+       "slug": "cat-breeds-affectionate-ko",
+       "about": "애교 많은 품종",
+       "n": 2,
+       "of": 51
+      },
+      "d": 0.174
+     },
      "ais": 5,
      "quotes": [
       {
@@ -5372,6 +5861,21 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 12,
      "of": 98,
+     "split": {
+      "hi": {
+       "slug": "cat-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 12,
+       "of": 47
+      },
+      "lo": {
+       "slug": "cat-breeds-affectionate-ko",
+       "about": "애교 많은 품종",
+       "n": 0,
+       "of": 51
+      },
+      "d": 0.255
+     },
      "ais": 6,
      "quotes": [
       {
@@ -5449,6 +5953,21 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 12,
      "of": 98,
+     "split": {
+      "hi": {
+       "slug": "cat-breeds-families-ko",
+       "about": "가족에게 좋은 품종",
+       "n": 12,
+       "of": 47
+      },
+      "lo": {
+       "slug": "cat-breeds-affectionate-ko",
+       "about": "애교 많은 품종",
+       "n": 0,
+       "of": 51
+      },
+      "d": 0.255
+     },
      "ais": 6,
      "quotes": [
       {
@@ -5548,7 +6067,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 1,
      "of": 98,
      "ais": 1,
@@ -5572,8 +6091,8 @@
      "ais": 1,
      "quotes": [],
      "ask": "관절로 병원에 갔다",
-     "eg": "두 살에 진단을 받았다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -5595,8 +6114,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "심장으로 병원에 갔다",
-     "eg": "해마다 심장 검사를 받는다",
-     "how": "심장 검사를 받는지, 얼마나 드는지",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
      "yn": true
     }
    ]
@@ -5640,7 +6159,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 12,
      "of": 71,
      "ais": 4,
@@ -5699,7 +6218,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 12,
      "of": 71,
      "ais": 4,
@@ -5786,8 +6305,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "관절로 병원에 갔다",
-     "eg": "두 살에 진단을 받았다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -5798,8 +6317,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "심장으로 병원에 갔다",
-     "eg": "해마다 심장 검사를 받는다",
-     "how": "심장 검사를 받는지, 얼마나 드는지",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
      "yn": true
     }
    ]
@@ -5983,7 +6502,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 0,
      "of": 58,
      "ais": 0,
@@ -6022,8 +6541,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "관절로 병원에 갔다",
-     "eg": "두 살에 진단을 받았다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -6034,8 +6553,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "심장으로 병원에 갔다",
-     "eg": "해마다 심장 검사를 받는다",
-     "how": "심장 검사를 받는지, 얼마나 드는지",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
      "yn": true
     }
    ]
@@ -6164,13 +6683,13 @@
       }
      ],
      "ask": "관절로 병원에 갔다",
-     "eg": "두 살에 진단을 받았다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 3,
      "of": 55,
      "ais": 2,
@@ -6249,8 +6768,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "심장으로 병원에 갔다",
-     "eg": "해마다 심장 검사를 받는다",
-     "how": "심장 검사를 받는지, 얼마나 드는지",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
      "yn": true
     }
    ]
@@ -6479,7 +6998,7 @@
     },
     {
      "id": "alone",
-     "say": "혼자 두면 불안하다",
+     "say": "혼자 두면 불안해한다",
      "n": 0,
      "of": 44,
      "ais": 0,
@@ -6507,8 +7026,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "관절로 병원에 갔다",
-     "eg": "두 살에 진단을 받았다",
-     "how": "관절로 병원에 간 적 있는지, 얼마나 들었는지",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절로 병원에 간 적 있는지, 돈이 얼마나 들었는지",
      "yn": true
     },
     {
@@ -6519,8 +7038,8 @@
      "ais": 0,
      "quotes": [],
      "ask": "심장으로 병원에 갔다",
-     "eg": "해마다 심장 검사를 받는다",
-     "how": "심장 검사를 받는지, 얼마나 드는지",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
      "yn": true
     }
    ]

@@ -63,7 +63,7 @@ try {
     check(`PC ${x}x${y}의 첫 화면에 그림과 깎기 단추가 다 보임`, !low.length, low);
   }
   await c.size(390, 844, 1, true);
-  await go();
+  await go('poodle/');
   for (const id of await c.evaluate(`[...document.querySelectorAll('#pet [data-t]')].map((e) => e.dataset.t)`)) {
     await tap(`#pet [data-t="${id}"]`);
     const [label, h] = [await c.evaluate(`document.querySelector('#pet [data-t="${id}"]').getAttribute('aria-label')`), await text('#panel h2')];
@@ -82,7 +82,7 @@ try {
   check('한 번 더 누르면 털이 돌아옴', (await count(cut)) === 0);
   await tap('[data-mark=no]'); await sleep(900);
   await tap(`#pet [data-t="${two.id}"]`); await tap('[data-mark=very]'); await sleep(400);
-  await go();
+  await go('poodle/');
   check('다시 열어도 고른 말이 남음', (await count(cut)) === 1);
   await tap('[data-finish]');
   await fill('#name', '콩이');
@@ -91,10 +91,12 @@ try {
   await fill('#own', '청소기를 무서워한다'); await tap('[data-own]');
   check('붙인 말이 그림과 목록에 들어감', (await text('#pet')).includes('무서워한다') && (await text('#panel')).includes('주인이 붙였습니다'), await text('#panel'));
   check('안 고른 말을 목록에 넣지 않음', (await count('.notes li')) === 3, await count('.notes li'));
+  await tap('[data-fur=white]');
+  check('고른 털색이 그림에 들어감', (await c.evaluate(`document.querySelector('#pet [data-t="${two.id}"] path').getAttribute('fill')`)) === '#c8321f' && (await c.evaluate(`[...document.querySelectorAll('#pet .tuft path')].some((e) => e.getAttribute('fill') === '#fffdf8')`)));
   await c.evaluate(`(() => { window.sent = ''; Object.defineProperty(navigator, 'share', { value: (x) => { window.sent = x.url; window.said = x.text; return Promise.resolve(); }, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: (x) => { window.sent = x.match(/https?:\\S+/)[0]; window.said = x; return Promise.resolve(); } }, configurable: true }); HTMLAnchorElement.prototype.click = function () { window.png = this.href.length; }; })()`);
   await tap('[data-send]');
   const sent = await c.evaluate('window.sent');
-  check('보내는 주소에 고른 것이 실림', sent.includes('/poodle/#m=') && sent.includes('n='), sent);
+  check('보내는 주소에 고른 것이 실림', sent.includes('/poodle/#m=') && sent.includes('n=') && sent.includes('c=white'), sent);
   await tap('[data-png]'); await sleep(900);
   check('그림이 만들어짐', (await c.evaluate('window.png ?? 0')) > 30000, await c.evaluate('window.png ?? 0'));
   // 받는 사람
@@ -108,7 +110,7 @@ try {
   await tap('[data-tab=ask]');
   check('묻기 화면에 AI가 거의 말하지 않은 것이 점선으로 보임', (await count(cut)) >= 3, await count(cut));
   for (const t of [w[0], w[1], w[2], w[2]]) await tap(`#pet [data-t="${t.id}"]`);
-  check('두 번 누르면 물음에서 빠짐', (await text('[data-askfriend]')).startsWith('2가지'), await text('[data-askfriend]'));
+  check('두 번 누르면 물음에서 빠짐', (await text('[data-askfriend]')).includes('2가지'), await text('[data-askfriend]'));
   await fill('#who', '민지'); await c.evaluate(spy); await tap('[data-askfriend]'); const said = await c.evaluate('window.said');
   const asking = await c.evaluate('window.sent');
   check('친구에게 갈 글에 고른 물음이 들어감', w.slice(0, 2).every((t, i) => said.includes(t.how)), said);

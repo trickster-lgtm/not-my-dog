@@ -1,6 +1,6 @@
 import { petSvg } from './lib/pet.mjs';
-import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, since, heard, letter, esc, pet, josa } from './lib/page.mjs';
-import { pack, unpack, tidy, packAsk, readAsk, askView } from './lib/state.mjs';
+import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, since, heard, letter, first, esc, pet, josa } from './lib/page.mjs';
+import { pack, unpack, tidy, packAsk, readAsk, askView, FURS } from './lib/state.mjs';
 
 const $ = (s) => document.querySelector(s);
 const base = document.body.dataset.base;
@@ -34,7 +34,7 @@ const PICK = `ask:${B.id}`;
 let pick = { ids: [], name: '' };
 try { pick = readAsk(B, localStorage.getItem(PICK)) ?? pick; } catch { /* 저장이 막힌 브라우저 */ }
 let mode = got ? 'got' : 'cut';
-let open = b.traits.find((t) => !s.marks[t.id])?.id ?? b.traits[0]?.id ?? null;
+let open = first(b, s.marks);
 let k = 0;
 // 이 품종을 지난번에 언제까지의 답으로 보았는지 남겨 두고, 새 주가 더해졌으면 그 차이를 보인다
 const SEEN = `seen:${B.id}`;
@@ -48,7 +48,7 @@ const link = () => `${page(b.id)}${pack(b, s, asked ? ask : null)}`;
 function ownForm() {
   const full = s.own.length >= (b.traits.length ? 3 : 8);
   const tips = b.traits.length ? [] : D.tips.filter((x) => !s.own.includes(x));
-  return `<div class="own"><label for="own">여기 없는 말 붙이기</label><div class="line"><input id="own" maxlength="12" autocomplete="off" placeholder="${b.kind === 'cat' ? '예 상자만 보면 들어간다' : '예 청소기를 무서워한다'}"${full ? ' disabled' : ''}><button type="button" data-own${full ? ' disabled' : ''}>붙이기</button></div>${tips.length && !full ? `<div class="tips">${tips.map((x) => `<button type="button" data-tip="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}${s.own.length ? `<div class="tips">${s.own.map((x, i) => `<button type="button" data-drop="${i}">${esc(x)} 떼기</button>`).join('')}</div>` : ''}</div>`;
+  return `<div class="own"><label for="own">여기 없는 말 붙이기</label><div class="line"><input id="own" maxlength="12" autocomplete="off" placeholder="${b.kind === 'cat' ? '보기: 상자만 보면 들어간다' : '보기: 청소기를 무서워한다'}"${full ? ' disabled' : ''}><button type="button" data-own${full ? ' disabled' : ''}>붙이기</button></div>${tips.length && !full ? `<div class="tips">${tips.map((x) => `<button type="button" data-tip="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}${s.own.length ? `<div class="tips">${s.own.map((x, i) => `<button type="button" data-drop="${i}">${esc(x)} 떼기</button>`).join('')}</div>` : ''}</div>`;
 }
 
 function askFriend() {
@@ -57,14 +57,14 @@ function askFriend() {
 }
 
 function after() {
-  if (mode === 'ask') return `${since(D, B, seen, { ask: pick.ids })}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="예 민지"></div></div><div class="own"><label for="letter">친구에게 보낼 글</label><textarea id="letter" rows="${pick.ids.length + 3}">${esc(letter(B, pick.ids))}</textarea></div><button type="button" class="go" data-askfriend>${pick.ids.length}가지를 키우는 친구에게 묻기</button><p class="n" id="asksay" role="status">글과 주소가 같이 갑니다. 친구가 주소를 열어 답하면 이 화면에 모이고, 바로 답장해도 됩니다.</p>` : ''}${askFriend()}`;
+  if (mode === 'ask') return `${since(D, B, seen, { ask: pick.ids })}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="보기: 민지"></div></div><div class="own"><label for="letter">친구에게 보낼 글</label><textarea id="letter" rows="${pick.ids.length + 3}">${esc(letter(B, pick.ids))}</textarea></div><button type="button" class="go" data-askfriend>키우는 친구에게 ${pick.ids.length}가지 묻기</button><p class="n" id="asksay" role="status">글과 주소가 같이 갑니다. 친구가 주소를 열어 답하면 이 화면에 모이고, 바로 답장해도 됩니다.</p>` : ''}${askFriend()}`;
   const done = b.traits.length - left();
   if (mode === 'cut') {
     const news = asked ? '' : since(D, B, seen, { cut: Object.keys(s.marks).filter((id) => s.marks[id] === 'no'), name: s.name });
     if (!b.traits.length) return `${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}`;
     return done ? `${news}<p class="n">${b.traits.length}가지 가운데 ${done}가지를 골랐습니다. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${askFriend()}` : news + askFriend();
   }
-  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="예 콩이"></div></div>${b.traits.length && !asked ? ownForm() : ''}<button type="button" class="go" data-send>${asked ? `${esc(ask.name || '물어본 친구')}에게 보내기` : `${esc(josa(b.name, '을', '를'))} 궁금해하는 친구에게 보내기`}</button><div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
+  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="보기: 콩이"></div></div>${b.asked ? '' : `<div class="own"><p><b>우리 ${pet(b)} 털색</b></p><div class="furs">${Object.entries(FURS).map(([id, name]) => `<button type="button" data-fur="${id}" aria-pressed="${s.fur === id}">${name}</button>`).join('')}</div></div>`}${b.traits.length && !asked ? ownForm() : ''}<button type="button" class="go" data-send>${asked ? `${esc(ask.name || '물어본 친구')}에게` : '친구에게'} 보내기</button><div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
   if (b.asked) return askFriend();
   return `${askFriend()}<button type="button" class="go" data-mine>우리 ${pet(b)}도 해 보기</button>`;
 }
@@ -81,7 +81,7 @@ function draw() {
   }
   const final = mode !== 'cut';
   $('#title').innerHTML = mode === 'cut' ? (asked ? askTitle(b, ask.name) : startTitle(D, b)) : headline(b, s, mode);
-  $('#pet').innerHTML = petSvg(b, { marks: s.marks, own: s.own, open: final ? null : open, final, title: `AI가 말한 ${b.name}` });
+  $('#pet').innerHTML = petSvg(b, { marks: s.marks, own: s.own, fur: s.fur, open: final ? null : open, title: `AI가 말한 ${b.name}` });
   $('#panel').innerHTML = final ? notes(b, s, mode) : b.traits.length ? panel(D, b, s, open, k) : mixedPanel(D, s);
   $('#after').innerHTML = after();
 }
@@ -140,7 +140,7 @@ async function share(url, text, out) {
 }
 
 async function png() {
-  const svg = petSvg(b, { marks: s.marks, own: s.own, final: true }).replace('<svg ', '<svg width="1000" height="1030" ');
+  const svg = petSvg(b, { marks: s.marks, own: s.own, fur: s.fur }).replace('<svg ', '<svg width="1000" height="1030" ');
   const img = new Image();
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   await img.decode();
@@ -151,7 +151,7 @@ async function png() {
   headline(b, s, 'done').split('<br>').forEach((l, i) => g.fillText(new DOMParser().parseFromString(l, 'text/html').body.textContent, 56, 104 + i * 80));
   g.drawImage(img, 40, 210);
   g.font = '400 29px "Noto Sans KR","Malgun Gothic",sans-serif';
-  g.fillText(b.traits.length ? '점선은 아닌 말, 빨강은 아주 그런 말입니다.' : `믹스견을 말한 AI 답 ${D.mixed.answers}개 가운데 성격을 적은 답은 ${D.mixed.described}개입니다.`, 56, 1272);
+  g.fillText(b.traits.length ? '점선은 아닌 말, 빨강은 아주 맞는 말입니다.' : `믹스견을 말한 AI 답 ${D.mixed.answers}개 가운데 성격을 적은 답은 ${D.mixed.described}개입니다.`, 56, 1272);
   g.fillText(`숫자는 그 말이 나온 AI 답의 수입니다. 자료 GenRank.com`, 56, 1314);
   const a = Object.assign(document.createElement('a'), { download: `${b.name}.png`, href: c.toDataURL('image/png') });
   a.click();
@@ -163,14 +163,15 @@ document.addEventListener('click', (e) => {
   if (!t) return;
   const d = t.dataset;
   if (mode === 'ask' && d.t) { toggle(d.t); return; }
-  if (d.tab) { if (location.hash) history.replaceState(null, '', location.pathname); if (got) { b = B; s = load(); } mode = d.tab; open = mode === 'ask' ? null : b.traits.find((x) => !s.marks[x.id])?.id ?? b.traits[0]?.id; draw(); scrollTo({ top: 0 }); return; }
+  if (d.tab) { if (location.hash) history.replaceState(null, '', location.pathname); if (got) { b = B; s = load(); } mode = d.tab; open = mode === 'ask' ? null : first(b, s.marks); draw(); scrollTo({ top: 0 }); return; }
   if (d.t && b.traits.some((x) => x.id === d.t)) { if (mode === 'cut') { open = d.t; k = 0; draw(); } return; }
   if (d.mark) mark(d.mark);
-  else if ('more' in d) { k += 1; draw(); } else if ('finish' in d) { mode = 'done'; draw(); scrollTo({ top: 0 }); } else if ('back' in d) { mode = 'cut'; draw(); scrollTo({ top: 0 }); } else if ('reset' in d) { s = tidy(b, null); open = b.traits[0]?.id; save(); draw(); } else if ('own' in d) { addOwn($('#own').value); } else if (d.tip) addOwn(d.tip);
+  else if (d.fur) { if (s.fur === d.fur) delete s.fur; else s.fur = d.fur; save(); draw(); $(`[data-fur=${d.fur}]`)?.focus({ preventScroll: true }); }
+  else if ('more' in d) { k += 1; draw(); } else if ('finish' in d) { mode = 'done'; draw(); scrollTo({ top: 0 }); } else if ('back' in d) { mode = 'cut'; draw(); scrollTo({ top: 0 }); } else if ('reset' in d) { s = tidy(b, null); open = first(b); save(); draw(); } else if ('own' in d) { addOwn($('#own').value); } else if (d.tip) addOwn(d.tip);
   else if (d.drop) { s.own.splice(Number(d.drop), 1); save(); draw(); } else if ('send' in d) send();
   else if ('askfriend' in d) askNow();
   else if ('png' in d) png();
-  else if ('mine' in d) { history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = b.traits.find((x) => !s.marks[x.id])?.id ?? b.traits[0]?.id; draw(); scrollTo({ top: 0 }); }
+  else if ('mine' in d) { history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = first(b, s.marks); draw(); scrollTo({ top: 0 }); }
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.t) { e.preventDefault(); const id = e.target.dataset.t; e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); $(`#pet [data-t="${id}"]`)?.focus(); }

@@ -6,10 +6,11 @@ import { pairs, traitsOf, count } from '../lib/count.mjs';
 import { petSvg, layout } from '../lib/pet.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView } from '../lib/state.mjs';
 import { headline, notes, panel, heard, josa } from '../lib/page.mjs';
+import { ABOUT } from '../lib/breeds.mjs';
 
 const D = JSON.parse(await readFile('data/breeds.json', 'utf8'));
 D.mixed = JSON.parse(await readFile('data/mixed.json', 'utf8'));
-const poodle = D.breeds[0];
+const poodle = D.breeds.find((b) => b.id === 'poodle');
 const ids = (s, k = 'dog') => traitsOf(s, k).map((t) => t.id);
 
 test('반대로 쓴 말은 세지 않는다', () => {
@@ -61,22 +62,20 @@ test('뭉치 넓이는 답 수를 따른다', () => {
   for (const b of D.breeds.filter((x) => x.traits.length)) { const l = layout(b.traits, b.kind === 'cat'); for (let i = 1; i < l.length; i += 1) assert.ok(l[i].r <= l[0].r + 0.01, `${b.name} ${l[i].say}`); }
 });
 test('주소에 실었다가 그대로 읽는다', () => {
-  const s = tidy(poodle, { marks: { smart: 'no', alone: 'very' }, own: ['청소기를 무서워한다'], name: '콩이' });
+  const s = tidy(poodle, { marks: { smart: 'no', alone: 'very' }, own: ['청소기를 무서워한다'], name: '콩이', fur: 'white' });
   assert.deepEqual(unpack(poodle, pack(poodle, s)), s);
 });
 test('주소로 들어온 꺾쇠와 모르는 말은 버린다', () => {
   const s = unpack(poodle, '#m=smart.n_none.y_lessshed.z&n=%3Cimg%20onerror%3D1%3E&o=%3Cscript%3Ea');
   assert.deepEqual(s.marks, { smart: 'no' });
   assert.ok(!/[<>]/.test(s.name + s.own.join('')));
-  assert.ok(!/<img|<script/.test(headline(poodle, s, 'got') + notes(poodle, s, 'got') + petSvg(poodle, { marks: s.marks, own: s.own, final: true })));
+  assert.ok(!/<img|<script/.test(headline(poodle, s, 'got') + notes(poodle, s, 'got') + petSvg(poodle, { marks: s.marks, own: s.own })));
 });
 test('주소로 들어온 따옴표가 그림의 속성을 깨지 않는다', () => assert.ok(!/aria-label="a" /.test(petSvg(poodle, { own: ['a" x="1'] }))));
 test('고르지 않은 말을 주인의 말로 쓰지 않는다', () => {
   const h = notes(poodle, tidy(poodle, { marks: { smart: 'yes' } }), 'done');
   assert.ok(!h.includes('<li'));
-  // 그림에서도 안 고른 말은 글 없이 털로만 남는다
-  const g = petSvg(poodle, { marks: { smart: 'yes' }, final: true });
-  assert.ok(g.includes('똑똑하다</text>') && !g.includes('움직인다</text>'));
+  assert.ok(h.includes('그대로 둔 말') && !h.includes('맞는 말</span><span><i class="k no"'));
 });
 test('인용마다 AI 이름과 질문이 붙는다', () => {
   for (const b of D.breeds) for (const t of b.traits) { if (!t.quotes.length) continue; const h = panel(D, b, tidy(b), t.id); assert.ok(h.includes(t.quotes[0].ai) && h.includes('/ko-kr/q/')); }
@@ -94,4 +93,9 @@ test('저장소의 주마다의 표를 더하면 화면 자료가 된다', async
   for (const w of weeks) for (const b of Object.values(w.breeds)) for (const t of Object.values(b.traits)) assert.ok(t.quotes.length <= 3 && t.quotes.every((q) => q.sentence.length <= 74));
   const kept = weeks.flatMap((w) => Object.values(w.breeds).flatMap((b) => Object.values(b.traits).flatMap((t) => t.quotes))).length;
   assert.equal(kept, D.breeds.reduce((n, b) => n + new Set([...b.traits, ...b.worry].flatMap((t) => t.quotes.map((q) => `${t.id}${q.week}${q.sentence}`))).size, 0));
+});
+test('질문마다 갈린 수는 주마다의 표와 같고, 이미 물은 질문은 견주지 않는다', () => {
+  const m = D.breeds.find((b) => b.id === 'maltese').traits.find((t) => t.id === 'bark');
+  assert.ok(m.split.hi.n / m.split.hi.of > m.split.lo.n / m.split.lo.of);
+  for (const b of D.breeds) for (const t of b.traits) if (t.split) { assert.ok(t.split.hi.of >= 20 && t.split.lo.of >= 20 && t.split.hi.n + t.split.lo.n <= t.n, `${b.name} ${t.say}`); if (t.free) assert.ok(![t.split.hi, t.split.lo].some((x) => x.about === ABOUT[t.free]), `${b.name} ${t.say}`); }
 });

@@ -65,7 +65,7 @@ try {
   await tap('[data-finish]');
   await fill('#name', '콩이');
   const title = await text('#title');
-  check('이름과 다른 가짓수가 제목에 들어감', title.includes('푸들 콩이는') && title.includes('2가지'), title);
+  check('이름과 다른 가짓수가 제목에 들어감', title.includes('푸들 콩이는') && title.includes('1가지를 깎고 1가지를'), title);
   await fill('#own', '청소기를 무서워한다'); await tap('[data-own]');
   check('붙인 말이 그림과 목록에 들어감', (await text('#pet')).includes('무서워한다') && (await text('#panel')).includes('주인이 붙였습니다'), await text('#panel'));
   check('안 고른 말을 목록에 넣지 않음', (await count('.notes li')) === 3, await count('.notes li'));
@@ -79,6 +79,16 @@ try {
   await c.evaluate('localStorage.clear()');
   await go(sent.replace(site.url, ''));
   check('받는 사람 화면에 보낸 이름과 물어볼 것이 보임', (await text('#title')).includes('콩이네') && (await text('#panel')).includes('데려오기 전에'), [await text('#title'), await text('#panel')]);
+  check('받은 그림이 모인 표에 들어감', (await text('.heard h2')).includes('1마리'), await text('.heard'));
+  await go('poodle/#q=1');
+  check('물어본 주소로 열면 묻는 제목이 나옴', (await text('#title')).includes('친구가 묻습니다'), await text('#title'));
+  await tap('[data-mark=very]'); await sleep(400); await tap('[data-finish]');
+  check('답을 물어본 친구에게 보냄', (await text('[data-send]')).includes('물어본 친구'), await text('[data-send]'));
+  await c.evaluate(`localStorage.removeItem('pet:poodle')`);
+  await go('poodle/#m=smart.y_lessshed.n&n=%EB%B3%B4%EB%A6%AC');
+  await go('poodle/');
+  check('두 친구의 답이 한 표에 모임', (await text('.heard h2')).includes('2마리') && (await text('.heard')).includes('보리'), await text('.heard'));
+  await go(sent.replace(site.url, ''));
   await tap('[data-mine]');
   check('받은 사람이 자기 것을 새로 시작함', (await count(cut)) === 0 && (await count('[data-mark]')) === 3);
   await go('mixed/');

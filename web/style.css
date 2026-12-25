@@ -38,9 +38,22 @@ blockquote{font-size:17px;line-height:1.5;margin-top:4px}
 .tips button{min-height:48px;font-weight:400;border-width:1px;font-size:15px}
 .notes{list-style:none;padding:0;display:grid;gap:8px}
 .notes b{display:block;font-size:18px}
-.notes .no b{color:#a02a18;text-decoration:line-through}
+.notes .no b{color:#55646c;text-decoration:line-through}
 .notes .very b{color:var(--red)}
 #panel h2+.notes{margin-top:10px}
+.key{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.k{width:16px;height:16px;border:2px solid #a7a8a3;background:#edebe5;margin-left:8px}
+.k:first-child{margin-left:0}
+.k.no{border:2px dashed #55646c;background:none}
+.k.very{border-color:#7d1a0d;background:var(--red)}
+.ask-friend{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:8px}
+.ask-friend>p{font-weight:700}
+.ask-friend button{width:100%}
+.heard table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.heard th,.heard td{padding:7px 4px;border-bottom:1px solid #a9b7bd;text-align:center;font-size:15px}
+.heard th:first-child{text-align:left}
+.heard thead th{font-weight:400;font-size:14px;color:var(--soft)}
+.heard td.very{color:var(--red);font-weight:700}
 .one{font-size:14px;color:var(--soft);margin-top:12px}
 #more{padding-top:44px;padding-bottom:56px;display:grid;gap:36px}
 .why h2{font-size:25px}

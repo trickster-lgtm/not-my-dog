@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { pairs, traitsOf, count } from '../lib/count.mjs';
 import { petSvg, layout } from '../lib/pet.mjs';
 import { pack, unpack, tidy } from '../lib/state.mjs';
-import { headline, notes, panel, josa } from '../lib/page.mjs';
+import { headline, notes, panel, heard, josa } from '../lib/page.mjs';
 
 const D = JSON.parse(await readFile('data/breeds.json', 'utf8'));
 D.mixed = JSON.parse(await readFile('data/mixed.json', 'utf8'));
@@ -20,6 +20,17 @@ test('반대로 쓴 말은 세지 않는다', () => {
   assert.ok(ids('처음에는 낯을 가릴 수 있습니다', 'cat').includes('shy'));
 });
 test('되묻는 말은 품종 이야기로 세지 않는다', () => assert.deepEqual(ids('원하시는 애교 스타일을 알려주시면 좁혀 드리겠습니다'), []));
+test('질문이 이미 물은 말은 세지 않는다', () => {
+  const a = { kind: 'dog', week: 'w', question: 'q', model: 'm', text: '푸들: 털이 잘 빠지지 않고 똑똑합니다' };
+  assert.deepEqual(Object.keys(count([{ ...a, slug: 'dogs-best-general' }]).poodle.traits), ['smart']);
+  assert.deepEqual(Object.keys(count([{ ...a, slug: 'dog-breeds-easiest-train-ko' }]).poodle.traits), ['lessshed']);
+});
+test('분모보다 큰 편수가 없다', () => { for (const b of D.breeds) for (const t of b.traits) assert.ok(t.n <= t.of && t.of <= b.answers, `${b.name} ${t.say} ${t.n}/${t.of}`); });
+test('들은 표는 고른 것만 센다', () => {
+  const h = heard(poodle, [tidy(poodle, { marks: { smart: 'very' }, name: '콩이' }), tidy(poodle, { marks: { smart: 'no' }, own: ['<b>a'] })]);
+  assert.ok(h.includes('2마리') && h.includes('콩이') && !h.includes('<b>a'));
+  assert.equal((h.match(/<tr>/g) ?? []).length, 2);
+});
 test('목록에 없는 품종의 줄이 앞 품종에 붙지 않는다', () => {
   const { out } = pairs('* 골든 리트리버: 온순합니다\n* 그레이트 데인: 심장 질환에 주의해야 합니다');
   assert.deepEqual(out.map(([id]) => id), ['retriever']);
@@ -45,7 +56,7 @@ test('주소로 들어온 따옴표가 그림의 속성을 깨지 않는다', ()
 test('고르지 않은 말을 주인의 말로 쓰지 않는다', () => {
   const h = notes(poodle, tidy(poodle, { marks: { smart: 'yes' } }), 'done');
   assert.ok(!h.includes('<li'));
-  assert.ok(h.includes('아직 고르지 않은 말'));
+  assert.ok(h.includes('안 고른 말'));
 });
 test('인용마다 AI 이름과 질문이 붙는다', () => {
   for (const b of D.breeds) for (const t of b.traits) { if (!t.quotes.length) continue; const h = panel(D, b, tidy(b), t.id); assert.ok(h.includes(t.quotes[0].ai) && h.includes('/ko-kr/q/')); }

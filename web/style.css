@@ -161,4 +161,18 @@ h1{font-size:33px}
 .question h1+.n{max-width:38em}
 .pets{grid-template-columns:1fr 1fr;gap:56px 48px}
 }
+.link{display:grid;place-items:center;text-decoration:none;font-weight:700;border:2px solid var(--red);background:var(--red)}
+.came main{padding-bottom:48px}
+.came #pet svg{max-height:38vh}
+.came ul{list-style:none;padding:0;margin:0}
+.came li{padding:16px 0;border-bottom:1px solid #a9b7bd;display:grid;gap:6px}
+.came li:last-child{border-bottom:0}
+.came li h2,.came li p{margin:0}
+.came li q{font-size:19px;font-weight:700;line-height:1.35}
+.came #do,.came #send{display:grid;gap:16px;margin-top:16px}
+.came .go{background:var(--red);border-color:var(--red)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pick button{padding:0 2px;font-size:16px}
+.pick [aria-pressed=true]{background:var(--ink);color:#fff}
 @media (min-width:900px){.together main{display:block;max-width:960px}.gang{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}#do{max-width:560px}}
+@media (min-width:900px){.came main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;max-width:1040px;align-items:start}.came h1,.came #list,.came #do,.came .src{grid-column:2}.came #pet{grid-column:1;grid-row:1/span 5;position:sticky;top:24px}.came #pet svg{max-height:70vh}}

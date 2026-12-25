@@ -130,6 +130,26 @@ try {
   const reply = await c.evaluate('window.sent');
   await go(reply.replace(site.url, ''));
   check('돌아온 답이 AI의 수와 한 표에 모임', (await text('.heard')).includes(w[0].ask) && (await text('.heard')).includes('몽이네: 맞아세 살에 수술 & 회복: 두 달') && (await text('.heard')).includes('몽이네: 아니야') && (await text('#title')).includes('몽이네'), [await text('#title'), await text('.heard')]);
+  // 데려온 뒤: 묻던 말에 우리 집 답을 적어, 답해 준 친구에게 그 친구의 답과 나란히 보낸다
+  check('답이 온 기기에 데려온 뒤로 가는 길이 있음', (await c.evaluate(`document.querySelector('.ask-friend a.go')?.getAttribute('href') ?? ''`)).includes('home/#b=poodle'), await text('.ask-friend'));
+  await tap('.ask-friend a.go'); for (let i = 0; i < 80 && !(await c.evaluate(`location.pathname.endsWith('/home/') && (document.documentElement.dataset.ready ?? '')`)); i += 1) await sleep(50);
+  check('적는 화면에 묻던 말 둘과 친구의 답이 있음', (await count('#list li')) === 2 && (await text('#list')).includes('몽이네: 맞아') && (await count('[data-send]')) === 0, await text('#list'));
+  await tap(`[data-id="${w[0].id}"][data-mark=later]`); await tap(`[data-id="${w[1].id}"][data-mark=no]`); await fill(`[data-tell="${w[1].id}"]`, '아직 <b>한 달</b>'); await fill('#name', '두유');
+  check('아직 모르는 말은 점선으로, 아닌 말은 그림에서 빠짐', (await count(cut)) === 1 && (await count('#pet [data-t]')) === 1, [await count(cut), await count('#pet [data-t]')]);
+  const homeAt = (await c.evaluate('location.href')).replace(site.url, '');
+  await go(homeAt);
+  check('다시 열어도 적은 답이 남음', (await text('#title')).includes('두유는') && (await count('[data-mark][aria-pressed=true]')) === 2, await text('#title'));
+  await c.evaluate(spy); await tap('[data-send]');
+  const came = await c.evaluate('window.sent');
+  const keepAll = await c.evaluate('JSON.stringify(localStorage)');
+  await c.evaluate('localStorage.clear()'); await go(came.replace(site.url, ''));
+  check('답해 준 친구가 열면 자기 답이 먼저, 데려온 개의 답이 그 아래', /네 답: 맞아.*두유: 아직 몰라/s.test(await text('#list')) && (await text('#title')).includes('두유') && (await count('#list input')) === 0 && (await count('#list b b')) === 0, [await text('#title'), await text('#list')]);
+  check('그 링크를 열어도 기기에 친구 답으로 쌓이지 않음', (await c.evaluate('localStorage.length')) === 0, await c.evaluate('JSON.stringify(localStorage)'));
+  const homeBad = [];
+  for (const wide of [320, 390, 768, 1280]) { await c.size(wide, 800, 1, wide < 700); await go(came.replace(site.url, '')); if (await c.evaluate('document.documentElement.scrollWidth > innerWidth')) homeBad.push(['친구', wide]); await c.evaluate(`Object.entries(JSON.parse(${JSON.stringify(keepAll)})).forEach(([k, v]) => localStorage.setItem(k, v))`); await go(homeAt); if (await c.evaluate(`document.documentElement.scrollWidth > innerWidth || [...document.querySelectorAll('#list button,#do button')].some((e) => e.getBoundingClientRect().height < 44)`)) homeBad.push(['적기', wide]); }
+  check('데려온 뒤 두 화면이 네 폭에서 넘치지 않고 단추가 작지 않음', !homeBad.length, homeBad);
+  await go('home/#b=%3Cimg%3E&q=x&m=y'); check('모르는 값으로 연 데려온 뒤 화면은 안내만 보임', (await text('#do')).includes('나란히 놓는 곳') && (await count('#list li')) === 0, await text('#do'));
+  await c.size(390, 844, 1, true);
   await go(`poodle/#m=${one.id}.y_${two.id}.n&n=%EB%B3%B4%EB%A6%AC`);
   await go('poodle/');
   const heardNow = await text('.heard');

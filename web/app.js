@@ -66,7 +66,7 @@ function askFriend() {
   // 방금 받은 답 하나뿐이면 바로 위에 이미 적혀 있다
   const many = l.length > (mode === 'got' ? 1 : 0);
   const again = mode === 'got' && pick.ids.length > 0;
-  return asked || !(many || again) ? '' : `<div class="ask-friend">${many ? heard(B, l) : ''}${again ? '<button type="button" data-tab="ask">다른 친구에게도 묻기</button>' : ''}</div>`;
+  return asked || !(many || again) ? '' : `<div class="ask-friend">${many ? heard(B, l) : ''}${pick.ids.length && l.some((x) => x.ids) ? `<a class="go link" href="${base}home/#b=${B.id}">데려왔으면 우리 답도 적어 보기</a>` : ''}${again ? '<button type="button" data-tab="ask">다른 친구에게도 묻기</button>' : ''}</div>`;
 }
 
 // 세우러 온 길이면 어디에 서는지 적고, 아니면 전에 모인 친구들로 가는 길을 둔다
@@ -74,8 +74,11 @@ function way() {
   if (asked || mode !== 'cut') return '';
   const g = party();
   if (g?.dogs.length) return `<p class="n">다 고르면 ${esc(beside(g))}에 세울 수 있어. 품종이 다르면 맨 위 품종 이름을 눌러 바꿔.</p>`;
+  // 다른 품종을 두고 묻던 답이 와 있으면 그리로 가는 길을 둔다
+  const wait = D.breeds.find((x) => x.id !== B.id && store.get(`ask:${x.id}`) && store.get(`heard:${x.id}`)?.includes('q='));
+  const back = wait ? `<p><a href="${base}${wait.id}/">${esc(wait.name)} 키우는 집에서 온 답 보기</a></p>` : '';
   const last = loadGang(D, gangs()[0]);
-  return last?.dogs.length ? `<p><a href="${base}together/${packGang(last)}">${esc(gangName(D, last))} 보기</a></p>` : '';
+  return back + (last?.dogs.length ? `<p><a href="${base}together/${packGang(last)}">${esc(gangName(D, last))} 보기</a></p>` : '');
 }
 
 // 우리 개를 친구네 개들 옆에 세우고 그 화면으로 간다

@@ -117,6 +117,25 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .how{font-size:15px;color:var(--soft);border-top:2px solid var(--ink);padding-top:16px}
 .how h2{color:var(--ink);font-size:18px}
 .how p{margin-top:8px}
+.go.alt{background:none;color:var(--ink);border-color:var(--ink)}
+.gang{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+.gang li{font-size:15px;line-height:1.4}
+.gang svg{display:block;width:100%;aspect-ratio:390/368;overflow:visible}
+.gang li>b{font-size:19px}
+.gang p{margin:2px 0}
+.gang .r{color:var(--red);font-weight:700}
+.gang .more{min-height:44px;margin:0}
+.together main{padding-bottom:48px}
+.together .key{margin:12px 0 0}
+#do{border-top:2px solid var(--ink);margin-top:20px;padding-top:14px;display:grid;gap:12px}
+#do b{color:var(--red)}
+#do .go:not(.alt),#do .red{background:var(--red);border-color:var(--red);color:#fff}
+#say:empty{display:none}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.row select{min-width:0;height:50px;border:2px solid var(--ink);background:#fff;padding:0 8px}
+#rest h2{margin-top:32px}
+#rest li{margin-top:8px}
+.src{margin-top:32px}
 #peek{display:none}
 @media (min-width:900px){
 body:not([data-mode=done]):not([data-mode=got]):not([data-mode=ask]) #peek{display:grid}
@@ -140,3 +159,4 @@ h1{font-size:33px}
 .question h1+.n{max-width:38em}
 .pets{grid-template-columns:1fr 1fr;gap:56px 48px}
 }
+@media (min-width:900px){.together main{display:block;max-width:960px}.gang{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}#do{max-width:560px}}

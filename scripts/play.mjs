@@ -103,8 +103,8 @@ try {
   // 받는 사람
   await c.evaluate('localStorage.clear()');
   await go(sent.replace(site.url, ''));
-  check('받는 사람 화면에 보낸 이름과 물어볼 것이 보임', (await text('#title')).includes('콩이네') && (await text('#panel')).includes('데려오기 전에'), [await text('#title'), await text('#panel')]);
-  check('받은 그림이 모인 표에 들어감', (await text('.heard')).includes('콩이네'), await text('.heard'));
+  check('받는 사람 화면에 보낸 이름과 물어볼 것이 보임', (await text('#title')).includes('콩이네') && (await text('#panel')).includes('콩이네 이야기'), [await text('#title'), await text('#panel')]);
+  check('받은 답이 하나뿐이면 표로 되풀이하지 않음', (await text('.heard')) === '', await text('.heard'));
   const spy = `(() => { window.sent = ''; Object.defineProperty(navigator, 'share', { value: (x) => { window.sent = x.url; window.said = x.text; return Promise.resolve(); }, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: (x) => { window.sent = x.match(/https?:\\S+/)[0]; window.said = x; return Promise.resolve(); } }, configurable: true }); })()`;
   // 데려오기 전인 사람: 물음을 고르고, 친구가 답하고, 답이 돌아온다
   await go('poodle/');
@@ -145,6 +145,30 @@ try {
   check('믹스견은 AI의 털이 없음', (await count('#pet [data-t]')) === 0);
   await tap('[data-tip]'); await fill('#own', '산책 & "간식"'); await tap('[data-own]');
   check('믹스견에 주인의 말만 붙음', (await count('#pet [data-t]')) === 2, await count('#pet [data-t]'));
+  // 친구네 개들과 나란히: 기기 셋을 저장을 비워 가며 흉내 낸다
+  const ready = async (p) => { for (let i = 0; i < 100 && !((await c.evaluate('location.pathname')).endsWith(p) && (await c.evaluate('document.documentElement.dataset.ready ?? ""'))); i += 1) await sleep(50); };
+  const shave = async (id, name) => { const t = all.find((b) => b.id === id).traits[0]; await tap(`#pet [data-t="${t.id}"]`); await tap('[data-mark=no]'); await tap('[data-finish]'); await fill('#name', name); };
+  const sentNow = async () => { await c.evaluate(spy); await tap('[data-send]'); return (await c.evaluate('window.sent')).replace(site.url, ''); };
+  await c.size(390, 844, 1, true);
+  await c.evaluate('localStorage.clear()'); await go('poodle/');
+  await shave('poodle', '가'); await tap('[data-stand]'); await ready('/together/');
+  check('내 개 한 마리로 모임이 시작됨', (await count('.gang li')) === 1, await text('#title'));
+  const g1 = await sentNow();
+  const join = async (id, name) => { await c.evaluate('localStorage.clear()'); await go(g1); await c.evaluate(`document.querySelector('#kind').value = '${id}'`); await tap('[data-go]'); await ready(`/${id}/`); await shave(id, name); await tap('[data-stand]'); await ready('/together/'); return sentNow(); };
+  const g2 = await join('maltese', '나');
+  check('받은 사람의 개가 옆에 섬', (await count('.gang li')) === 2 && (await text('#title')).includes('2마리'), await text('#title'));
+  const g3 = await join('ragdoll', '다');
+  await go(g2);
+  check('따로 넣은 두 링크를 열면 세 마리가 한 화면에 섬', (await count('.gang li')) === 3 && (await text('#say')).includes('1마리가 더 왔어'), [await text('#title'), await text('#say')]);
+  check('똑같은 링크를 다시 열어도 늘지 않음', (await go(g3), await count('.gang li')) === 3, await count('.gang li'));
+  for (const wide of [320, 360, 390, 768, 1280]) { await c.size(wide, 800, 1, wide < 700); await sleep(80); const r = await c.evaluate(`(() => { const o = []; if (document.documentElement.scrollWidth > innerWidth) o.push('넘침 ' + document.documentElement.scrollWidth); for (const e of document.querySelectorAll('main button,main select')) if (e.getBoundingClientRect().height < 44) o.push('작은 단추 ' + e.textContent.slice(0, 12)); for (const e of document.querySelectorAll('main p,main li,main b')) if (parseFloat(getComputedStyle(e).fontSize) < 14) o.push('작은 글자'); return o; })()`); check(`폭 ${wide}에서 모임 화면에 넘침, 작은 단추, 작은 글자 없음`, !r.length, r); }
+  await c.size(390, 844, 1, true);
+  await tap('.gang li:nth-child(2) [data-out]'); await go(g2);
+  check('뺀 개는 옛 링크를 열어도 돌아오지 않음', (await count('.gang li')) === 2, await count('.gang li'));
+  await c.evaluate('localStorage.clear()'); await go(`together/#g=abcd&d=${encodeURIComponent('zzzz~poodle~smart.n_x.n~<b>~<img src=x onerror=window.hit=1>~<i>말</i>')}&d=bad~none~~~`);
+  check('이상한 링크가 와도 그림만 그리고 코드는 돌지 않음', (await count('.gang li')) === 1 && !(await c.evaluate('window.hit ?? 0')) && (await count('.gang img, .gang i')) === 0, await c.evaluate(`document.querySelector('.gang')?.innerHTML.slice(-300)`));
+  await c.evaluate('localStorage.clear()'); await go('together/');
+  check('링크 없이 열면 무엇을 하는 곳인지와 품종 고르기가 보임', (await text('#title')).includes('나란히') && (await count('#kind option')) > 10, await text('#title'));
   await go('ragdoll/');
   const last = all.find((b) => b.id === 'ragdoll').traits.at(-1);
   await c.evaluate(`document.querySelector('#pet [data-t="${last.id}"]').focus()`);

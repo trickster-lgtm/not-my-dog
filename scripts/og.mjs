@@ -27,5 +27,9 @@ try {
     await c.evaluate(`(async () => { document.documentElement.innerHTML = ${JSON.stringify(`<head><style>${css}h1{font-size:52px}</style></head><body><div class="pet">${petSvg(a.pets[0])}</div><div class="t"><h1>"${esc(a.text)}"라고 물으면</h1><p>AI는 이런 ${esc(josa(a.pets[0].name, '을', '를'))} 말해</p><p class="g">GenRank.com의 이 질문에 AI가 한 답 ${a.of}개에서 셈</p></div></body>`)}; await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
     await writeFile(path.join(dist, 'og', `q-${a.slug}.png`), await c.shot());
   }
-  console.log(`공유 그림 ${D.breeds.length + asks.length}장`);
+  // 친구네 개들 화면. 답이 많은 개 셋을 깎지 않은 채로 세운다
+  const three = D.breeds.filter((b) => b.kind === 'dog' && b.traits.length).slice(0, 3);
+  await c.evaluate(`(async () => { document.documentElement.innerHTML = ${JSON.stringify(`<head><style>${css}body{display:block;padding:44px 48px}h1{font-size:62px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px;align-items:end}.g3 svg{display:block;width:100%;overflow:visible}</style></head><body><h1>친구네 개들과 나란히</h1><p style="margin-top:8px">AI가 말한 그대로인 개가 있을까</p><div class="g3">${three.map((b) => petSvg(b, { only: [] })).join('')}</div></body>`)}; await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
+  await writeFile(path.join(dist, 'og', 'together.png'), await c.shot());
+  console.log(`공유 그림 ${D.breeds.length + asks.length + 1}장`);
 } finally { await c.close(); }

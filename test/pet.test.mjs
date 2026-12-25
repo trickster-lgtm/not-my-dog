@@ -84,7 +84,7 @@ test('주소로 들어온 따옴표가 그림의 속성을 깨지 않는다', ()
 test('고르지 않은 말을 주인의 말로 쓰지 않는다', () => {
   const h = notes(poodle, tidy(poodle, { marks: { smart: 'yes' } }), 'done');
   assert.ok(!h.includes('<li'));
-  assert.ok(h.includes('그대로 둔 말') && !h.includes('맞는 말</span><span><i class="k no"'));
+  assert.ok(h.includes('맞거나 안 고른 말') && !h.includes('맞는 말</span><span><i class="k no"'));
 });
 test('인용마다 AI 이름과 질문이 붙는다', () => {
   for (const b of D.breeds) for (const t of b.traits) { if (!t.quotes.length) continue; const h = panel(D, b, tidy(b), t.id); assert.ok(h.includes(t.quotes[0].ai) && h.includes('/ko-kr/q/')); }
@@ -107,4 +107,23 @@ test('질문마다 갈린 수는 주마다의 표와 같고, 이미 물은 질�
   const m = D.breeds.find((b) => b.id === 'maltese').traits.find((t) => t.id === 'bark');
   assert.ok(m.split.hi.n / m.split.hi.of > m.split.lo.n / m.split.lo.of);
   for (const b of D.breeds) for (const t of b.traits) if (t.split) { assert.ok(t.split.hi.of >= 20 && t.split.lo.of >= 20 && t.split.hi.n + t.split.lo.n <= t.n, `${b.name} ${t.say}`); if (t.free) assert.ok(![t.split.hi, t.split.lo].some((x) => x.about === ABOUT[t.free]), `${b.name} ${t.say}`); }
+});
+
+test('모인 개들은 링크에 실렸다가 그대로 돌아오고, 갈라진 두 링크는 합쳐진다', async () => {
+  const { packGang, readGang, merge, gangFact, gangName } = await import('../lib/gang.mjs');
+  const [x, y] = D.breeds.filter((b) => b.kind === 'dog' && b.traits.length > 1);
+  const t = x.traits[0];
+  const dog = (key, b, name, marks) => ({ key, breed: b.id, marks, own: ['문 앞에서 잔다'], name });
+  const a = { id: 'room1', dogs: [dog('aaaa', x, '가~나', { [t.id]: 'no' })] };
+  const back = readGang(D, packGang(a));
+  assert.deepEqual(back.dogs, [{ ...a.dogs[0], name: '가 나' }]);
+  const left = { id: 'room1', dogs: [...back.dogs, dog('bbbb', y, '다', { [y.traits[0].id]: 'very' })] };
+  const right = { id: 'room1', dogs: [...back.dogs, dog('cccc', x, '라', { [t.id]: 'no' })] };
+  const all = merge(readGang(D, packGang(left)), readGang(D, packGang(right)));
+  assert.deepEqual(all.dogs.map((d) => d.key), ['aaaa', 'bbbb', 'cccc']);
+  assert.deepEqual(merge(left, right, ['bbbb']).dogs.map((d) => d.key), ['aaaa', 'cccc']);
+  assert.ok(gangName(D, all).endsWith('친구들 3마리'));
+  assert.ok(gangFact(D, all).includes(`${t.of}개 중 ${t.n}개`) && gangFact(D, all).includes('둘 다 아니야'));
+  assert.equal(readGang(D, '#g=<b>&d=x'), null);
+  assert.equal(readGang(D, '#m=smart.n'), null);
 });

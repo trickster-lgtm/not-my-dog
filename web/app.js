@@ -1,6 +1,8 @@
 import { petSvg } from './lib/pet.mjs';
 import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, since, heard, letter, first, esc, pet, josa } from './lib/page.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView, FURS } from './lib/state.mjs';
+import { MOST, merge, packGang, gangName } from './lib/gang.mjs';
+import { store, newKey, myKey, gangs, loadGang, saveGang, share } from './lib/store.mjs';
 
 const $ = (s) => document.querySelector(s);
 const base = document.body.dataset.base;
@@ -26,7 +28,9 @@ function keep(h) { try { const l = JSON.parse(localStorage.getItem(HEARD) ?? '[]
 const save = () => { if (b.asked) return; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 저장이 막힌 브라우저 */ } };
 
 const got = unpack(B, location.hash);
-if (got) keep(pack(b, got, ask));
+// 받은 개에 붙은 이름표. 내가 고친 개를 다시 연 것이면 친구 답으로 세지 않는다
+const gotKey = new URLSearchParams(location.hash.slice(1)).get('k');
+if (got && !(gotKey && gotKey === myKey(B.id, false))) keep(pack(b, got, ask));
 const asked = ask && !got;
 let s = got ?? (asked ? tidy(b, null) : load());
 // 데려오기 전인 사람이 고른 물음
@@ -43,7 +47,10 @@ try { seen = JSON.parse(localStorage.getItem(SEEN)); localStorage.setItem(SEEN, 
 
 const left = () => b.traits.filter((t) => !s.marks[t.id]).length;
 const page = (id) => new URL(`${base}${id}/`, location.href.split('#')[0]).href;
-const link = () => `${page(b.id)}${pack(b, s, asked ? ask : null)}`;
+const link = () => `${page(b.id)}${pack(b, s, asked ? ask : null)}${asked ? '' : `&k=${myKey(B.id)}`}`;
+// 친구네 개들 옆에 세우러 온 길이면 그 모임
+const party = () => loadGang(D, store.get('join'));
+const beside = (g) => (g.dogs.length > 1 ? gangName(D, g) : `${gangName(D, g)} 옆`);
 
 function ownForm() {
   const full = s.own.length >= (b.traits.length ? 3 : 8);
@@ -53,7 +60,30 @@ function ownForm() {
 
 function askFriend() {
   const l = friends();
-  return asked || !l.length ? '' : `<div class="ask-friend">${heard(B, l)}${mode === 'got' ? '<button type="button" data-tab="ask">다른 친구에게도 묻기</button>' : ''}</div>`;
+  // 방금 받은 답 하나뿐이면 바로 위에 이미 적혀 있다
+  const many = l.length > (mode === 'got' ? 1 : 0);
+  const again = mode === 'got' && pick.ids.length > 0;
+  return asked || !(many || again) ? '' : `<div class="ask-friend">${many ? heard(B, l) : ''}${again ? '<button type="button" data-tab="ask">다른 친구에게도 묻기</button>' : ''}</div>`;
+}
+
+// 세우러 온 길이면 어디에 서는지 적고, 아니면 전에 모인 친구들로 가는 길을 둔다
+function way() {
+  if (asked || mode !== 'cut') return '';
+  const g = party();
+  if (g?.dogs.length) return `<p class="n">다 고르면 ${esc(beside(g))}에 세울 수 있어. 품종이 다르면 맨 위 품종 이름을 눌러 바꿔.</p>`;
+  const last = loadGang(D, gangs()[0]);
+  return last?.dogs.length ? `<p><a href="${base}together/${packGang(last)}">${esc(gangName(D, last))} 보기</a></p>` : '';
+}
+
+// 우리 개를 친구네 개들 옆에 세우고 그 화면으로 간다
+function stand() {
+  const key = myKey(B.id);
+  const g = party() ?? { id: store.get('join') ?? newKey(), dogs: [] };
+  if (g.dogs.length >= MOST && !g.dogs.some((d) => d.key === key)) { $('#say').textContent = `${MOST}마리까지 설 수 있어. 모인 화면에서 한 마리를 빼고 다시 넣어 줘.`; return; }
+  const all = merge(g, { id: g.id, dogs: [{ key, breed: B.id, ...s }] });
+  saveGang(all);
+  store.set('join', null);
+  location.href = `${base}together/${packGang(all)}`;
 }
 
 function after() {
@@ -61,12 +91,12 @@ function after() {
   const done = b.traits.length - left();
   if (mode === 'cut') {
     const news = asked ? '' : since(D, B, seen, { cut: Object.keys(s.marks).filter((id) => s.marks[id] === 'no'), name: s.name });
-    if (!b.traits.length) return `${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}`;
-    return done ? `${news}<p class="n">${b.traits.length}가지 중 ${done}가지를 골랐어. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${askFriend()}` : news + askFriend();
+    if (!b.traits.length) return `${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}${way()}`;
+    return done ? `${news}<p class="n">${b.traits.length}가지 중 ${done}가지를 골랐어. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${way()}${askFriend()}` : news + way() + askFriend();
   }
-  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="보기: 콩이"></div></div>${b.asked ? '' : `<div class="own"><p><b>우리 ${pet(b)} 털색</b></p><div class="furs">${Object.entries(FURS).map(([id, name]) => `<button type="button" data-fur="${id}" aria-pressed="${s.fur === id}">${name}</button>`).join('')}</div></div>`}${b.traits.length && !asked ? ownForm() : ''}<button type="button" class="go" data-send>${asked ? `${esc(ask.name || '물어본 친구')}에게` : '친구에게'} 보내기</button><div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
+  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="보기: 콩이"></div></div>${b.asked ? '' : `<div class="own"><p><b>우리 ${pet(b)} 털색</b></p><div class="furs">${Object.entries(FURS).map(([id, name]) => `<button type="button" data-fur="${id}" aria-pressed="${s.fur === id}">${name}</button>`).join('')}</div></div>`}${b.traits.length && !asked ? ownForm() : ''}${asked ? `<button type="button" class="go" data-send>${esc(ask.name || '물어본 친구')}에게 보내기</button>` : party()?.dogs.length ? `<button type="button" class="go" data-stand>${esc(beside(party()))}에 세우기</button><button type="button" class="go alt" data-send>우리 ${pet(b)}만 보내기</button>` : '<button type="button" class="go" data-send>친구에게 보내기</button><button type="button" class="go alt" data-stand>친구네 개들과 나란히 세우기</button>'}<div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
   if (b.asked) return askFriend();
-  return `${askFriend()}<button type="button" class="go" data-mine>우리 ${pet(b)}도 해 보기</button>`;
+  return `${askFriend()}<button type="button" class="go" data-mine>${esc(s.name || `이 ${pet(b)}`)} 옆에 우리 개 세우기</button>`;
 }
 
 function draw() {
@@ -82,7 +112,7 @@ function draw() {
   const final = mode !== 'cut';
   $('#title').innerHTML = mode === 'cut' ? (asked ? askTitle(b, ask.name) : startTitle(D, b)) : headline(b, s, mode);
   $('#pet').innerHTML = petSvg(b, { marks: s.marks, own: s.own, fur: s.fur, open: final ? null : open, title: `AI가 말한 ${b.name}` });
-  $('#panel').innerHTML = final ? notes(b, s, mode) : b.traits.length ? panel(D, b, s, open, k) : mixedPanel(D, s);
+  $('#panel').innerHTML = final ? notes(b, s, mode, pick.ids.length > 0) : b.traits.length ? panel(D, b, s, open, k) : mixedPanel(D, s);
   $('#after').innerHTML = after();
 }
 
@@ -134,11 +164,6 @@ function toggle(id) {
   open = id; savePick(); draw();
 }
 
-async function share(url, text, out) {
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: document.title, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  try { await navigator.clipboard.writeText(`${text}\n${url}`); $(out).textContent = '글이랑 주소를 복사했어. 친구에게 붙여 넣어.'; } catch { $(out).innerHTML = `이 주소를 보내 줘. <a href="${esc(url)}">${esc(url)}</a>`; }
-}
-
 async function png() {
   const svg = petSvg(b, { marks: s.marks, own: s.own, fur: s.fur }).replace('<svg ', '<svg width="1000" height="1030" ');
   const img = new Image();
@@ -170,9 +195,10 @@ document.addEventListener('click', (e) => {
   else if (d.fur) { if (s.fur === d.fur) delete s.fur; else s.fur = d.fur; save(); draw(); $(`[data-fur=${d.fur}]`)?.focus({ preventScroll: true }); }
   else if ('more' in d) { k += 1; draw(); } else if ('finish' in d) { mode = 'done'; draw(); scrollTo({ top: 0 }); } else if ('back' in d) { mode = 'cut'; draw(); scrollTo({ top: 0 }); } else if ('reset' in d) { s = tidy(b, null); open = first(b); save(); draw(); } else if ('own' in d) { addOwn($('#own').value); } else if (d.tip) addOwn(d.tip);
   else if (d.drop) { s.own.splice(Number(d.drop), 1); save(); draw(); } else if ('send' in d) send();
+  else if ('stand' in d) stand();
   else if ('askfriend' in d) askNow();
   else if ('png' in d) png();
-  else if ('mine' in d) { history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = first(b, s.marks); draw(); scrollTo({ top: 0 }); }
+  else if ('mine' in d) { if (got && !b.asked) { const g = { id: newKey(), dogs: [{ key: /^[a-z0-9]{4,8}$/.test(gotKey ?? '') ? gotKey : newKey(), breed: B.id, ...got }] }; saveGang(g); store.set('join', g.id); } history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = first(b, s.marks); draw(); scrollTo({ top: 0 }); }
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.t) { e.preventDefault(); const id = e.target.dataset.t; e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); $(`#pet [data-t="${id}"]`)?.focus(); }
@@ -185,7 +211,7 @@ document.addEventListener('input', (e) => {
   s.name = e.target.value.trim().slice(0, 8);
   save();
   $('#title').innerHTML = headline(b, s, mode);
-  $('#panel').innerHTML = notes(b, s, mode);
+  $('#panel').innerHTML = notes(b, s, mode, pick.ids.length > 0);
 });
 document.addEventListener('change', (e) => { if (e.target.id === 'breed') location.href = page(e.target.value); });
 addEventListener('hashchange', () => location.reload());

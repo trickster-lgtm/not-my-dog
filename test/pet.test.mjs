@@ -40,7 +40,7 @@ test('질문이 이미 물은 말은 세지 않는다', () => {
 test('분모보다 큰 편수가 없다', () => { for (const b of D.breeds) for (const t of b.traits) assert.ok(t.n <= t.of && t.of <= b.answers, `${b.name} ${t.say} ${t.n}/${t.of}`); });
 test('들은 표는 친구마다 고른 답을 적는다', () => {
   const h = heard(poodle, [tidy(poodle, { marks: { smart: 'very' }, name: '콩이' }), tidy(poodle, { marks: { smart: 'no' }, own: ['<b>a'] })]);
-  assert.ok(h.includes('2곳') && h.includes('콩이') && !h.includes('<b>a'));
+  assert.ok(h.includes('콩이네') && h.includes('이름 없는 친구') && !h.includes('<b>a'));
   assert.equal((h.match(/<li>/g) ?? []).length, 1);
 });
 test('물음을 주소에 싣고 답도 그 물음 안에서만 읽는다', () => {
@@ -53,6 +53,15 @@ test('물음을 주소에 싣고 답도 그 물음 안에서만 읽는다', () =
 test('목록에 없는 품종의 줄이 앞 품종에 붙지 않는다', () => {
   const { out } = pairs('* 골든 리트리버: 온순합니다\n* 그레이트 데인: 심장 질환에 주의해야 합니다');
   assert.deepEqual(out.map(([id]) => id), ['retriever']);
+});
+test('여러 품종이나 고르는 방법을 말한 문장은 앞 품종의 말로 세지 않는다', () => {
+  const said = (text) => pairs(text).out.map(([, s]) => s).join(' ');
+  assert.ok(!said('푸들: 똑똑합니다\n대형견은 관절 질환이 생기기 쉽습니다.').includes('관절'));
+  assert.ok(!said('시츄: 온순합니다. 다만 소형견은 관절과 치아 관리도 필요합니다.').includes('관절'));
+  assert.ok(said('시츄: 온순합니다. 다만 소형견은 관절과 치아 관리도 필요합니다.').includes('온순'));
+  assert.ok(!said('푸들\n털갈이가 많은 품종은 빗질이 자주 필요합니다.').includes('털갈이'));
+  assert.deepEqual(ids('분리불안과 건강 문제는 품종 선택 시 고려해야 함', 'cat'), []);
+  assert.deepEqual(ids('활발하게 뛰어놀기보다 곁에 누워 있는 것을 좋아합니다', 'cat').filter((t) => t === 'active'), []);
 });
 test('한 답에 같은 말이 여러 번 나와도 한 번 센다', () => {
   const T = count([{ kind: 'dog', week: 'w', slug: 's', question: 'q', model: 'm', text: '푸들: 똑똑합니다\n푸들은 지능이 높습니다' }]);

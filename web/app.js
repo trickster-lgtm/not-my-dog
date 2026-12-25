@@ -5,11 +5,11 @@ import { pack, unpack, tidy, packAsk, readAsk, askView, FURS } from './lib/state
 const $ = (s) => document.querySelector(s);
 const base = document.body.dataset.base;
 // 자료를 받지 못하면 까닭과 할 일을 적는다. 첫 화면의 그림과 문장은 자료 없이도 보인다
-const slow = setTimeout(() => notice('자료를 받는 데 시간이 걸리고 있습니다. 다 받으면 뭉치를 누를 수 있습니다.'), 2500);
+const slow = setTimeout(() => notice('자료를 받는 데 시간이 걸리고 있어. 다 받으면 뭉치를 누를 수 있어.'), 2500);
 function notice(text, retry) { $('#after').innerHTML = text ? `<p class="notice" role="status">${text}</p>${retry ? '<button type="button" class="go" id="retry">다시 받기</button>' : ''}` : ''; $('#retry')?.addEventListener('click', () => location.reload()); }
 const D = await fetch(`${base}breeds.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => {
   clearTimeout(slow);
-  notice(navigator.onLine ? '자료를 받지 못해 뭉치를 누를 수 없습니다.' : '인터넷이 끊겨 자료를 받지 못했습니다. 연결한 뒤 다시 받아 주십시오.', true);
+  notice(navigator.onLine ? '자료를 받지 못해서 뭉치를 누를 수 없어.' : '인터넷이 끊겨서 자료를 받지 못했어. 연결한 뒤 다시 받아 줘.', true);
   throw e;
 });
 clearTimeout(slow);
@@ -57,12 +57,12 @@ function askFriend() {
 }
 
 function after() {
-  if (mode === 'ask') return `${since(D, B, seen, { ask: pick.ids })}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="보기: 민지"></div></div><div class="own"><label for="letter">친구에게 보낼 글</label><textarea id="letter" rows="${pick.ids.length + 3}">${esc(letter(B, pick.ids))}</textarea></div><button type="button" class="go" data-askfriend>키우는 친구에게 ${pick.ids.length}가지 묻기</button><p class="n" id="asksay" role="status">글과 주소가 같이 갑니다. 친구가 주소를 열어 답하면 이 화면에 모이고, 바로 답장해도 됩니다.</p>` : ''}${askFriend()}`;
+  if (mode === 'ask') return `${since(D, B, seen, { ask: pick.ids })}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="보기: 민지"></div></div><div class="own"><label for="letter">친구에게 보낼 글</label><textarea id="letter" rows="${pick.ids.length + 3}">${esc(letter(B, pick.ids))}</textarea></div><button type="button" class="go" data-askfriend>키우는 친구에게 ${pick.ids.length}가지 묻기</button><p class="n" id="asksay" role="status">글이랑 주소가 같이 가. 친구가 주소를 열어 답하면 여기 모이고, 바로 답장해도 돼.</p>` : ''}${askFriend()}`;
   const done = b.traits.length - left();
   if (mode === 'cut') {
     const news = asked ? '' : since(D, B, seen, { cut: Object.keys(s.marks).filter((id) => s.marks[id] === 'no'), name: s.name });
     if (!b.traits.length) return `${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}`;
-    return done ? `${news}<p class="n">${b.traits.length}가지 가운데 ${done}가지를 골랐습니다. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${askFriend()}` : news + askFriend();
+    return done ? `${news}<p class="n">${b.traits.length}가지 중 ${done}가지를 골랐어. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${askFriend()}` : news + askFriend();
   }
   if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="보기: 콩이"></div></div>${b.asked ? '' : `<div class="own"><p><b>우리 ${pet(b)} 털색</b></p><div class="furs">${Object.entries(FURS).map(([id, name]) => `<button type="button" data-fur="${id}" aria-pressed="${s.fur === id}">${name}</button>`).join('')}</div></div>`}${b.traits.length && !asked ? ownForm() : ''}<button type="button" class="go" data-send>${asked ? `${esc(ask.name || '물어본 친구')}에게` : '친구에게'} 보내기</button><div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
   if (b.asked) return askFriend();
@@ -126,7 +126,7 @@ function addOwn(text) {
   draw();
 }
 
-const send = () => share(link(), `${s.name ? `${s.name}네` : '우리 집'} ${b.name}입니다. AI가 말한 ${josa(b.name, '과', '와')} 다른 데를 고쳤습니다.`, '#say');
+const send = () => share(link(), `${s.name ? `${s.name}네` : '우리 집'} ${josa(b.name, '이야', '야')}. AI가 말한 ${josa(b.name, '과', '와')} 다른 데를 깎았어.`, '#say');
 const askNow = () => share(`${page(B.id)}${packAsk(pick)}`, $('#letter').value.trim(), '#asksay');
 function savePick() { try { localStorage.setItem(PICK, packAsk(pick)); } catch { /* 저장이 막힌 브라우저 */ } }
 function toggle(id) {
@@ -136,7 +136,7 @@ function toggle(id) {
 
 async function share(url, text, out) {
   if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: document.title, text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  try { await navigator.clipboard.writeText(`${text}\n${url}`); $(out).textContent = '글과 주소를 복사했습니다. 친구에게 붙여 넣어 주십시오.'; } catch { $(out).innerHTML = `이 주소를 보내 주십시오. <a href="${esc(url)}">${esc(url)}</a>`; }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); $(out).textContent = '글이랑 주소를 복사했어. 친구에게 붙여 넣어.'; } catch { $(out).innerHTML = `이 주소를 보내 줘. <a href="${esc(url)}">${esc(url)}</a>`; }
 }
 
 async function png() {
@@ -151,11 +151,11 @@ async function png() {
   headline(b, s, 'done').split('<br>').forEach((l, i) => g.fillText(new DOMParser().parseFromString(l, 'text/html').body.textContent, 56, 104 + i * 80));
   g.drawImage(img, 40, 210);
   g.font = '400 29px "Noto Sans KR","Malgun Gothic",sans-serif';
-  g.fillText(b.traits.length ? '점선은 아닌 말, 빨강은 아주 맞는 말입니다.' : `믹스견을 말한 AI 답 ${D.mixed.answers}개 가운데 성격을 적은 답은 ${D.mixed.described}개입니다.`, 56, 1272);
-  g.fillText(`숫자는 그 말이 나온 AI 답의 수입니다. 자료 GenRank.com`, 56, 1314);
+  g.fillText(b.traits.length ? '점선은 아닌 말, 빨강은 완전 맞는 말이야.' : `믹스견을 말한 AI 답 ${D.mixed.answers}개 가운데 성격을 적은 답은 ${D.mixed.described}개야.`, 56, 1272);
+  g.fillText(`숫자는 그 말이 나온 AI 답의 수. 자료 GenRank.com`, 56, 1314);
   const a = Object.assign(document.createElement('a'), { download: `${b.name}.png`, href: c.toDataURL('image/png') });
   a.click();
-  $('#say').textContent = '그림을 저장했습니다.';
+  $('#say').textContent = '그림을 저장했어.';
 }
 
 document.addEventListener('click', (e) => {
@@ -166,6 +166,7 @@ document.addEventListener('click', (e) => {
   if (d.tab) { if (location.hash) history.replaceState(null, '', location.pathname); if (got) { b = B; s = load(); } mode = d.tab; open = mode === 'ask' ? null : first(b, s.marks); draw(); scrollTo({ top: 0 }); return; }
   if (d.t && b.traits.some((x) => x.id === d.t)) { if (mode === 'cut') { open = d.t; k = 0; draw(); } return; }
   if (d.mark) mark(d.mark);
+  else if ('peek' in d) document.querySelector('.duo').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   else if (d.fur) { if (s.fur === d.fur) delete s.fur; else s.fur = d.fur; save(); draw(); $(`[data-fur=${d.fur}]`)?.focus({ preventScroll: true }); }
   else if ('more' in d) { k += 1; draw(); } else if ('finish' in d) { mode = 'done'; draw(); scrollTo({ top: 0 }); } else if ('back' in d) { mode = 'cut'; draw(); scrollTo({ top: 0 }); } else if ('reset' in d) { s = tidy(b, null); open = first(b); save(); draw(); } else if ('own' in d) { addOwn($('#own').value); } else if (d.tip) addOwn(d.tip);
   else if (d.drop) { s.own.splice(Number(d.drop), 1); save(); draw(); } else if ('send' in d) send();

@@ -111,7 +111,14 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .how{font-size:15px;color:var(--soft);border-top:2px solid var(--ink);padding-top:16px}
 .how h2{color:var(--ink);font-size:18px}
 .how p{margin-top:8px}
+#peek{display:none}
 @media (min-width:900px){
+body:not([data-mode=done]):not([data-mode=got]):not([data-mode=ask]) #peek{display:grid}
+#peek{width:100%;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:22px;padding:14px 0 0;border:0;border-top:2px solid var(--ink);text-align:left;font-weight:400;font-size:14px;color:var(--soft);line-height:1.45}
+#peek strong{grid-column:1/-1;font-size:19px;color:var(--ink);letter-spacing:-.03em}
+#peek svg{display:block;width:100%;max-width:210px;max-height:none;overflow:visible;margin:4px 0 6px}
+#peek .tuft{cursor:pointer}
+#peek b{display:block;font-size:16px;color:var(--red)}
 main{max-width:1120px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:48px;align-items:start;padding-top:20px}
 h1,.tabs,#side{grid-column:2}
 h1{font-size:33px}

@@ -15,16 +15,17 @@ const save = async (f) => { await sleep(700); await writeFile(path.join(docs, f)
 const go = async (p) => { await c.goto('about:blank'); await c.goto(site.url + p); await sleep(300); };
 const patch = (body) => c.send('Page.addScriptToEvaluateOnNewDocument', { source: `{ const f = window.fetch; window.fetch = ${body}; }` });
 const CASES = [
-  { file: 'slow', want: '자료를 받는 데 시간이 걸리고 있습니다', patch: '(...a) => new Promise((r) => setTimeout(r, 9000)).then(() => f(...a))', wait: 3000 },
-  { file: 'error', want: '자료를 받지 못해 뭉치를 누를 수 없습니다', patch: "() => Promise.resolve(new Response('', { status: 503 }))", wait: 500 },
-  { file: 'offline', want: '인터넷이 끊겨 자료를 받지 못했습니다', patch: "(Object.defineProperty(navigator, 'onLine', { get: () => false }), () => Promise.reject(new TypeError('offline')))", wait: 500 },
+  { file: 'slow', want: '자료를 받는 데 시간이 걸리고 있어', patch: '(...a) => new Promise((r) => setTimeout(r, 9000)).then(() => f(...a))', wait: 3000 },
+  { file: 'error', want: '자료를 받지 못해서 뭉치를 누를 수 없어', patch: "() => Promise.resolve(new Response('', { status: 503 }))", wait: 500 },
+  { file: 'offline', want: '인터넷이 끊겨서 자료를 받지 못했어', patch: "(Object.defineProperty(navigator, 'onLine', { get: () => false }), () => Promise.reject(new TypeError('offline')))", wait: 500 },
 ];
 let bad = 0;
 try {
   await mkdir(path.join(docs, 'states'), { recursive: true });
   await c.size(390, 844, 2, true);
-  await go('poodle/');
+  await go('');
   await save('first.png');
+  await go('poodle/');
   // 그날 자료에 없는 말이면 다른 말을 누른다
   const have = await c.evaluate(`[...document.querySelectorAll('#pet [data-t]')].map((e) => e.dataset.t)`);
   await click(`[data-t=${have.includes('lessshed') ? 'lessshed' : have[1]}]`); await click('[data-mark=no]'); await sleep(900);

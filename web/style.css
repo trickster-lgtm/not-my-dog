@@ -44,6 +44,9 @@ blockquote{font-size:17px;line-height:1.5;margin-top:4px}
 .a.very{color:var(--red)}
 q{display:block;quotes:none;font-size:16px}
 .tell{margin-top:8px}
+/* 물음을 받은 친구의 화면. 적을 칸이 단추 아래로 가리지 않게 단추를 붙박지 않고, 작은 전화에서도 칸과 단추가 같이 보이게 그림을 줄인다 */
+.tell+.ask{position:static}
+@media (max-width:899px){body:has(.tell+.ask) #pet svg{max-height:34vh}}
 .split{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.35}
 .split li{display:flex;justify-content:space-between;gap:8px}
 .split b{white-space:nowrap}

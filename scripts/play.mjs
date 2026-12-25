@@ -9,7 +9,9 @@ const c = await openChrome();
 let bad = 0;
 const check = (name, ok, got) => { if (!ok) bad += 1; console.log(ok ? '맞음' : '다름', name, ok ? '' : JSON.stringify(got)); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const go = async (p = '') => { await c.goto('about:blank'); await c.goto(site.url + p); for (let i = 0; i < 80 && !(await c.evaluate('document.documentElement.dataset.ready ?? ""')); i += 1) await sleep(50); };
+// 쪽이 바뀌는 사이에는 문서가 없거나 읽기가 끊길 수 있으므로 다시 묻는다
+const ready = async (p = '') => { for (let i = 0; i < 100 && !(await c.evaluate(`location.pathname.endsWith(${JSON.stringify(p)}) && (document.documentElement?.dataset.ready ?? '')`).catch(() => '')); i += 1) await sleep(50); };
+const go = async (p = '') => { await c.goto('about:blank'); await c.goto(site.url + p); await ready(); };
 const text = (s) => c.evaluate(`document.querySelector(${JSON.stringify(s)})?.textContent ?? ''`);
 const count = (s) => c.evaluate(`document.querySelectorAll(${JSON.stringify(s)}).length`);
 const cut = '#pet path[stroke-dasharray="5 6"]';
@@ -132,7 +134,7 @@ try {
   check('돌아온 답이 AI의 수와 한 표에 모임', (await text('.heard')).includes(w[0].ask) && (await text('.heard')).includes('몽이네: 맞아세 살에 수술 & 회복: 두 달') && (await text('.heard')).includes('몽이네: 아니야') && (await text('#title')).includes('몽이네'), [await text('#title'), await text('.heard')]);
   // 데려온 뒤: 묻던 말에 우리 집 답을 적어, 답해 준 친구에게 그 친구의 답과 나란히 보낸다
   check('답이 온 기기에 데려온 뒤로 가는 길이 있음', (await c.evaluate(`document.querySelector('.ask-friend a.go')?.getAttribute('href') ?? ''`)).includes('home/#b=poodle'), await text('.ask-friend'));
-  await tap('.ask-friend a.go'); for (let i = 0; i < 80 && !(await c.evaluate(`location.pathname.endsWith('/home/') && (document.documentElement.dataset.ready ?? '')`)); i += 1) await sleep(50);
+  await tap('.ask-friend a.go'); await ready('/home/');
   check('적는 화면에 묻던 말 둘과 친구의 답이 있음', (await count('#list li')) === 2 && (await text('#list')).includes('몽이네: 맞아') && (await count('[data-send]')) === 0, await text('#list'));
   await tap(`[data-id="${w[0].id}"][data-mark=later]`); await tap(`[data-id="${w[1].id}"][data-mark=no]`); await fill(`[data-tell="${w[1].id}"]`, '아직 <b>한 달</b>'); await fill('#name', '두유');
   check('아직 모르는 말은 점선으로, 아닌 말은 그림에서 빠짐', (await count(cut)) === 1 && (await count('#pet [data-t]')) === 1, [await count(cut), await count('#pet [data-t]')]);
@@ -167,7 +169,6 @@ try {
   await tap('[data-tip]'); await fill('#own', '산책 & "간식"'); await tap('[data-own]');
   check('믹스견에 주인의 말만 붙음', (await count('#pet [data-t]')) === 2, await count('#pet [data-t]'));
   // 친구네 개들과 나란히: 기기 셋을 저장을 비워 가며 흉내 낸다
-  const ready = async (p) => { for (let i = 0; i < 100 && !((await c.evaluate('location.pathname')).endsWith(p) && (await c.evaluate('document.documentElement.dataset.ready ?? ""'))); i += 1) await sleep(50); };
   const shave = async (id, name) => { const t = all.find((b) => b.id === id).traits[0]; await tap(`#pet [data-t="${t.id}"]`); await tap('[data-mark=no]'); await tap('[data-finish]'); await fill('#name', name); };
   const sentNow = async () => { await c.evaluate(spy); await tap('[data-send]'); return (await c.evaluate('window.sent')).replace(site.url, ''); };
   await c.size(390, 844, 1, true);

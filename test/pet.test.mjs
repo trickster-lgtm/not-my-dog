@@ -127,3 +127,13 @@ test('모인 개들은 링크에 실렸다가 그대로 돌아오고, 갈라진 
   assert.equal(readGang(D, '#g=<b>&d=x'), null);
   assert.equal(readGang(D, '#m=smart.n'), null);
 });
+
+test('화면에 있는 품종끼리도 문장 주인을 바꾸지 않는다', () => {
+  const says = (text, id, kind = 'dog') => pairs(text).out.filter((x) => x[0] === id).flatMap((x) => traitsOf(x[1], kind).map((t) => t.id));
+  const two = '1. 포메라니안\n특징: 활발하고 애교가 많습니다.\n2. 프렌치 불독\n특징: 조용하고 사교성이 좋으며 운동량이 적습니다.';
+  assert.ok(!says(two, 'pomeranian').includes('lazy'));
+  assert.ok(says(two, 'frenchie').includes('lazy'));
+  assert.ok(!says('프렌치 불독: 짖음이 적고 에너지가 폭발적이지 않아 실내 생활에 적합합니다.', 'frenchie').includes('active'));
+  assert.ok(!says('브리티시 숏헤어: 털 관리가 쉬움', 'british', 'cat').includes('brush'));
+  assert.ok(!says('진돗개는 실외 배변을 고집할 수 있습니다.', 'jindo').includes('stubborn'));
+});

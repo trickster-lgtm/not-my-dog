@@ -1157,7 +1157,7 @@
       {
        "id": "people",
        "say": "사람을 잘 따른다",
-       "n": 38,
+       "n": 37,
        "of": 61
       },
       {
@@ -5345,6 +5345,1815 @@
    ]
   },
   {
+   "id": "collie",
+   "name": "보더 콜리",
+   "kind": "dog",
+   "answers": 103,
+   "against": {},
+   "described": 66,
+   "care": 0,
+   "gap": null,
+   "traits": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 60,
+     "of": 103,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "매우 똑똑하지만 하루 운동량과 정신적 자극이 많이 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "지능은 높으나 운동량이 많아 초보자에게 어려울 수 있음"
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "다만 에너지가 아주 높고 자극이 많이 필요한 편이라, 초보 보호자에게 꼭 가장 쉬운 선택은 아닙니다."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 23,
+     "of": 103,
+     "free": "dog-breeds-easiest-train-ko",
+     "ais": 6,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "매우 똑똑하지만 하루 운동량과 정신적 자극이 많이 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "지능은 높으나 운동량이 많아 초보자에게 어려울 수 있음"
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "세상에서 가장 영리한 견종으로 불립니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 60,
+     "of": 103,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "매우 똑똑하지만 하루 운동량과 정신적 자극이 많이 필요합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "지능은 높으나 운동량이 많아 초보자에게 어려울 수 있음"
+      },
+      {
+       "ai": "ChatGPT",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "다만 에너지가 아주 높고 자극이 많이 필요한 편이라, 초보 보호자에게 꼭 가장 쉬운 선택은 아닙니다."
+      }
+     ],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 1,
+     "of": 103,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "단순한 산책뿐 아니라 놀이와 훈련, 탐색 활동까지 제공해야 지루함을 줄일 수 있으며, 풍성한 털 관리도 함께 고려해야 합니다."
+      }
+     ],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 103,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 103,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 103,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 103,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다",
+     "eg": "사료를 바꾸니 줄었다",
+     "how": "눈물 자국은 어떻게 닦는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 103,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다",
+     "eg": "날마다 청소기를 돌린다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 103,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    }
+   ]
+  },
+  {
+   "id": "chihuahua",
+   "name": "치와와",
+   "kind": "dog",
+   "answers": 61,
+   "against": {},
+   "described": 13,
+   "care": 7,
+   "gap": null,
+   "traits": [
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 6,
+     "of": 61,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "몸은 작지만 용감하고 경계심이 다소 있을 수 있습니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-3",
+       "sentence": "추위, 치아, 슬개골 및 낯선 사람에 대한 경계심을 살펴야 합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "멕시코산, 3kg/15\\-20cm, 털빠짐 있음, 용감함, 경계심강함"
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 4,
+     "of": 61,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general-3",
+       "sentence": "몸집은 작지만 용감하고 충성심이 강하며 독립성도 어느 정도 있는 편입니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 6,
+     "of": 61,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "몸은 작지만 용감하고 경계심이 다소 있을 수 있습니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-3",
+       "sentence": "추위, 치아, 슬개골 및 낯선 사람에 대한 경계심을 살펴야 합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "멕시코산, 3kg/15\\-20cm, 털빠짐 있음, 용감함, 경계심강함"
+      }
+     ],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 1,
+     "of": 61,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-3",
+       "sentence": "추위, 치아, 슬개골 및 낯선 사람에 대한 경계심을 살펴야 합니다."
+      }
+     ],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "stubborn",
+     "say": "고집이 있다",
+     "n": 1,
+     "of": 61,
+     "ais": 1,
+     "quotes": [],
+     "ask": "고집이 있다",
+     "eg": "배변을 가르치는 데 석 달 걸렸다",
+     "how": "배변을 가르치는 데 얼마나 걸렸는지"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 61,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 61,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 0,
+     "of": 61,
+     "ais": 0,
+     "quotes": [],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 61,
+     "free": "dogs-best-general",
+     "ais": 0,
+     "quotes": [],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 61,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다",
+     "eg": "사료를 바꾸니 줄었다",
+     "how": "눈물 자국은 어떻게 닦는지"
+    }
+   ]
+  },
+  {
+   "id": "jindo",
+   "name": "진돗개",
+   "kind": "dog",
+   "answers": 52,
+   "against": {},
+   "described": 29,
+   "care": 9,
+   "gap": null,
+   "traits": [
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 24,
+     "of": 52,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "진돗개와 같은 토종견은 충성심이 강하고 경계심이 많아 훈련 난이도가 있을 수 있습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-3",
+       "sentence": "대표적인 국내 토지 견종이자 중대형견으로, 충성심이 강하고 마당이 있는 주택이나 교외 환경에서 주로 선호됩니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-29",
+       "slug": "dogs-best-general-3",
+       "sentence": "한국 토종견, 충성심 강함."
+      }
+     ]
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 9,
+     "of": 52,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "진돗개와 같은 토종견은 충성심이 강하고 경계심이 많아 훈련 난이도가 있을 수 있습니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "낯선 사람에게 경계심을 보일 수 있으므로 어릴 때부터 다양한 사람과 상황에 익숙해지도록 돕는 게 좋아요."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "낯선 사람에 대한 경계심이 있어 사회화가 중요."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 4,
+     "of": 52,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-01",
+       "slug": "dogs-best-general-2",
+       "sentence": "체력이 뛰어나고 영리하지만 독립심이 강해 어릴 때부터 단호한 훈련이 필요해요."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-3",
+       "sentence": "진돗개는 충성심이 강하고 똑똑하여 단독주택이나 넓은 공간에서 키우기 좋습니다."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 4,
+     "of": 52,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-2",
+       "sentence": "진돗개는 영리하지만 독립심과 경계심이 강해 매일 충분한 산책과 단호한 훈련을 감당할 수 있을 때 적합합니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 9,
+     "of": 52,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "진돗개와 같은 토종견은 충성심이 강하고 경계심이 많아 훈련 난이도가 있을 수 있습니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "낯선 사람에게 경계심을 보일 수 있으므로 어릴 때부터 다양한 사람과 상황에 익숙해지도록 돕는 게 좋아요."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "낯선 사람에 대한 경계심이 있어 사회화가 중요."
+      }
+     ],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 4,
+     "of": 52,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-10-25",
+       "slug": "dogs-best-general-2",
+       "sentence": "진돗개는 영리하지만 독립심과 경계심이 강해 매일 충분한 산책과 단호한 훈련을 감당할 수 있을 때 적합합니다."
+      }
+     ],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 2,
+     "of": 52,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-15",
+       "slug": "dogs-best-general-2",
+       "sentence": "평균 체중은 약 15 ~ 20킬로그램이며, 빽빽한 이중모 때문에 꾸준한 빗질이 필요해요."
+      }
+     ],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 52,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 52,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 52,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 52,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다",
+     "eg": "사료를 바꾸니 줄었다",
+     "how": "눈물 자국은 어떻게 닦는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 52,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다",
+     "eg": "날마다 청소기를 돌린다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    }
+   ]
+  },
+  {
+   "id": "shepherd",
+   "name": "저먼 셰퍼드",
+   "kind": "dog",
+   "answers": 40,
+   "against": {},
+   "described": 9,
+   "care": 0,
+   "gap": null,
+   "traits": [
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 8,
+     "of": 40,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general-2",
+       "sentence": "훈련 능력과 충성심이 뛰어나지만, 사회화 교육과 꾸준한 훈련이 중요합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "충성심이 극도로 높고 보호자의 통제를 완벽히 따르려는 성향이 강해 훈련 성과가 매우 뛰어납니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "경찰견, 군견, 안내견의 표준답게 명령 수행력과 충성도가 극대화되어 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 3,
+     "of": 40,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "에너지가 매우 많고 영역 동물적 기질이 있으므로, 사회화 훈련이 아주 중요합니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 3,
+     "of": 40,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "에너지가 매우 많고 영역 동물적 기질이 있으므로, 사회화 훈련이 아주 중요합니다."
+      }
+     ],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 40,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 40,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 40,
+     "free": "dogs-best-general",
+     "ais": 0,
+     "quotes": [],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 40,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 40,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다",
+     "eg": "사료를 바꾸니 줄었다",
+     "how": "눈물 자국은 어떻게 닦는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 40,
+     "free": "dogs-best-general",
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다",
+     "eg": "날마다 청소기를 돌린다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 40,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    }
+   ]
+  },
+  {
+   "id": "frenchie",
+   "name": "프렌치 불도그",
+   "kind": "dog",
+   "answers": 38,
+   "against": {},
+   "described": 28,
+   "care": 20,
+   "gap": null,
+   "traits": [
+    {
+     "id": "lazy",
+     "say": "적게 움직인다",
+     "n": 17,
+     "of": 38,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "조용하고 활동량이 적어 실내 생활에 적합합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "야외 활동량이 엄청나게 많지 않아 실내 생활에 적합합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "조용하고 사교성이 좋으며 운동량이 적습니다."
+      }
+     ]
+    },
+    {
+     "id": "breath",
+     "say": "호흡 주의",
+     "n": 17,
+     "of": 38,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 더위에 약하고 호흡기 문제가 있을 수 있습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "호흡기나 체온 관리에 주의가 필요해요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "단두종(코가 납작한 얼굴) 특성상 더위와 추위에 약하므로 실내 온도 조절에 유의해야 하며, 호흡기나 피부 관리에 신경을 써야 합니다."
+      }
+     ]
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 14,
+     "of": 38,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 더위에 약하고 호흡기 문제가 있을 수 있습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "단두종(코가 납작한 얼굴) 특성상 더위와 추위에 약하므로 실내 온도 조절에 유의해야 하며, 호흡기나 피부 관리에 신경을 써야 합니다."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 11,
+     "of": 38,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "조용하고 순한 편이며 과격한 운동을 덜 요구해 실내 생활에 잘 맞아요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털이 짧고 관리가 편하며, 성격이 온화하고 잘 짖지 않습니다."
+      }
+     ]
+    },
+    {
+     "id": "quiet",
+     "say": "잘 짖지 않는다",
+     "n": 10,
+     "of": 38,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "털이 짧고 관리가 편하며, 성격이 온화하고 잘 짖지 않습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "짖음이 적고 운동량이 많지 않아 아파트에 많이 키웁니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 6,
+     "of": 38,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "조용하고 사교성이 좋으며 운동량이 적습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-10-25",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "조용하고 느긋하며 사람을 좋아하는 중소형견입니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "breath",
+     "say": "호흡 주의",
+     "n": 17,
+     "of": 38,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 더위에 약하고 호흡기 문제가 있을 수 있습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "호흡기나 체온 관리에 주의가 필요해요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "단두종(코가 납작한 얼굴) 특성상 더위와 추위에 약하므로 실내 온도 조절에 유의해야 하며, 호흡기나 피부 관리에 신경을 써야 합니다."
+      }
+     ],
+     "ask": "숨을 가쁘게 쉰다",
+     "eg": "더운 날 코를 곤다",
+     "how": "숨을 가쁘게 쉬거나 코를 고는지"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 14,
+     "of": 38,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "다만 더위에 약하고 호흡기 문제가 있을 수 있습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "단두종(코가 납작한 얼굴) 특성상 더위와 추위에 약하므로 실내 온도 조절에 유의해야 하며, 호흡기나 피부 관리에 신경을 써야 합니다."
+      }
+     ],
+     "ask": "더위를 많이 탄다",
+     "eg": "여름에는 밤에만 걷는다",
+     "how": "여름에는 산책을 언제 하는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 1,
+     "of": 38,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-01",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "단모종이지만 털 빠짐이 다소 있고, 온도 변화(특히 더위)에 약하므로 여름철 실내 온도 관리가 필수적입니다."
+      }
+     ],
+     "ask": "털이 많이 빠진다",
+     "eg": "날마다 청소기를 돌린다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 38,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 38,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 0,
+     "of": 38,
+     "ais": 0,
+     "quotes": [],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 38,
+     "ais": 0,
+     "quotes": [],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 38,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    }
+   ]
+  },
+  {
+   "id": "beagle",
+   "name": "비글",
+   "kind": "dog",
+   "answers": 30,
+   "against": {},
+   "described": 24,
+   "care": 10,
+   "gap": null,
+   "traits": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 18,
+     "of": 30,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "중형견으로 활발하고 친화력이 좋습니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-2",
+       "sentence": "에너지 넘침, 호기심 많음."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-10-25",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "에너지가 넘치고 긍정적이며 친화력이 뛰어납니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 15,
+     "of": 30,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "중형견으로 활발하고 친화력이 좋습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-10-25",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "에너지가 넘치고 긍정적이며 친화력이 뛰어납니다."
+      }
+     ]
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 10,
+     "of": 30,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "냄새 맡기와 짖음이 있어 울타리나 산책 관리가 필요합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-2",
+       "sentence": "비글은 특유의 울림 있는 짖음(하울링)이 있을 수 있어 철저한 예절 교육이 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 3,
+     "of": 30,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "한 자료는 차분하고 느긋한 성격이라 아이에게 매우 너그러운 편이라고 설명합니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 18,
+     "of": 30,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "중형견으로 활발하고 친화력이 좋습니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-2",
+       "sentence": "에너지 넘침, 호기심 많음."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-10-25",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "에너지가 넘치고 긍정적이며 친화력이 뛰어납니다."
+      }
+     ],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 10,
+     "of": 30,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-2",
+       "sentence": "냄새 맡기와 짖음이 있어 울타리나 산책 관리가 필요합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-22",
+       "slug": "dogs-best-general-2",
+       "sentence": "비글은 특유의 울림 있는 짖음(하울링)이 있을 수 있어 철저한 예절 교육이 필요합니다."
+      }
+     ],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다",
+     "eg": "사료를 바꾸니 줄었다",
+     "how": "눈물 자국은 어떻게 닦는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다",
+     "eg": "날마다 청소기를 돌린다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    }
+   ]
+  },
+  {
+   "id": "pug",
+   "name": "퍼그",
+   "kind": "dog",
+   "answers": 30,
+   "against": {},
+   "described": 12,
+   "care": 10,
+   "gap": null,
+   "traits": [
+    {
+     "id": "breath",
+     "say": "호흡 주의",
+     "n": 10,
+     "of": 30,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "호흡기와 눈 관련 질환에 주의해야 합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "차분하고 무난하지만 호흡기 건강 관리 필요"
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 7,
+     "of": 30,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "차분하고 사교적이라 아이와도 잘 어울리는 편이에요."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "퍼그 — 사람 친화적이고 실내 적응력 높음."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 5,
+     "of": 30,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "차분하고 무난하지만 호흡기 건강 관리 필요"
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "조용하고 느긋한 편입니다."
+      },
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "퍼그 — 온화하고 애정 많아 실내 적응력 높음."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 3,
+     "of": 30,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-22",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "퍼그 — 온화하고 애정 많아 실내 적응력 높음."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "breath",
+     "say": "호흡 주의",
+     "n": 10,
+     "of": 30,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "호흡기와 눈 관련 질환에 주의해야 합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "차분하고 무난하지만 호흡기 건강 관리 필요"
+      }
+     ],
+     "ask": "숨을 가쁘게 쉰다",
+     "eg": "더운 날 코를 곤다",
+     "how": "숨을 가쁘게 쉬거나 코를 고는지"
+    },
+    {
+     "id": "heat",
+     "say": "더위를 탄다",
+     "n": 1,
+     "of": 30,
+     "ais": 1,
+     "quotes": [],
+     "ask": "더위를 많이 탄다",
+     "eg": "여름에는 밤에만 걷는다",
+     "how": "여름에는 산책을 언제 하는지"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 30,
+     "free": "dogs-best-general",
+     "ais": 0,
+     "quotes": [],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다",
+     "eg": "사료를 바꾸니 줄었다",
+     "how": "눈물 자국은 어떻게 닦는지"
+    }
+   ]
+  },
+  {
+   "id": "cavalier",
+   "name": "카발리에",
+   "kind": "dog",
+   "answers": 30,
+   "against": {},
+   "described": 28,
+   "care": 4,
+   "gap": null,
+   "traits": [
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 22,
+     "of": 30,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "온순하고 애정이 많아 아파트 같은 좁은 공간에서도 잘 지냅니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "영국의 왕실에서 사랑받던 견종으로, 차분하고 다정한 성격을 가지고 있습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "온순하고 다정하며 공격성이 거의 없습니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 18,
+     "of": 30,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "영국의 왕실에서 사랑받던 견종으로, 차분하고 다정한 성격을 가지고 있습니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-13",
+       "slug": "dog-breeds-easiest-train-ko",
+       "sentence": "카발리에 킹 찰스 스패니얼은 다정한 가정견으로 꼽혀요."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "온순하고 사람을 좋아해 아파트 생활에 무난합니다."
+      }
+     ]
+    },
+    {
+     "id": "sweet",
+     "say": "애교가 많다",
+     "n": 9,
+     "of": 30,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "온순하고 애정이 많아 아파트 같은 좁은 공간에서도 잘 지냅니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "영국의 왕실에서 사랑받던 견종으로, 성격이 온화하고 애교가 많습니다."
+      }
+     ]
+    },
+    {
+     "id": "quiet",
+     "say": "잘 짖지 않는다",
+     "n": 4,
+     "of": 30,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Microsoft Copilot",
+       "week": "2026-11-15",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "불필요한 짖음이 거의 없음"
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-08",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "사람을 매우 좋아하고 잘 짖지 않으며 상황 적응력이 뛰어납니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 2,
+     "of": 30,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "외로움을 타거나 분리불안이 생기기 쉬우므로 집에 사람이 자주 있는 편인 가족에게 좋습니다."
+      }
+     ],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 2,
+     "of": 30,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "활발하긴 하지만 실내에서는 얌전한 편이며, 적당한 산책만으로도 에너지가 잘 소비되어 아파트 생활에 잘 적응합니다."
+      }
+     ],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 1,
+     "of": 30,
+     "ais": 1,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-11-01",
+       "slug": "dog-breeds-families-ko",
+       "sentence": "털 빠짐이 다소 있으며, 귀 관리(귓병 예방)에 신경 써야 합니다."
+      }
+     ],
+     "ask": "털이 많이 빠진다",
+     "eg": "날마다 청소기를 돌린다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다",
+     "eg": "사료를 바꾸니 줄었다",
+     "how": "눈물 자국은 어떻게 닦는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 30,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    }
+   ]
+  },
+  {
+   "id": "coton",
+   "name": "꼬똥 드 툴레아",
+   "kind": "dog",
+   "answers": 25,
+   "against": {},
+   "described": 10,
+   "care": 0,
+   "gap": null,
+   "traits": [
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 6,
+     "of": 25,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "dogs-best-general",
+       "sentence": "매우 온순하고 사회성이 좋음."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-11-01",
+       "slug": "dogs-best-general",
+       "sentence": "부드러운 털과 온화한 성격이 특징이며, 털에 기름기가 적은 편으로 소개됩니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-01",
+       "slug": "dogs-best-general",
+       "sentence": "성격도 매우 순하고 온순합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 4,
+     "of": 25,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general",
+       "sentence": "부드럽고 포근한 털을 가졌고 친근한 성격으로 알려져 있어요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "dogs-best-general",
+       "sentence": "사람을 매우 좋아하고 감정 교감을 잘합니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "bark",
+     "say": "짖음 주의",
+     "n": 0,
+     "of": 25,
+     "ais": 0,
+     "quotes": [],
+     "ask": "많이 짖는다",
+     "eg": "초인종이 울리면 짖는다",
+     "how": "언제 얼마나 짖는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 25,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 0,
+     "of": 25,
+     "ais": 0,
+     "quotes": [],
+     "ask": "날마다 산책해야 한다",
+     "eg": "하루 두 번, 삼십 분씩 걷는다",
+     "how": "하루에 산책을 얼마나 하는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 25,
+     "free": "dogs-best-general",
+     "ais": 0,
+     "quotes": [],
+     "ask": "미용과 빗질이 번거롭다",
+     "eg": "두 달에 한 번 미용을 맡긴다",
+     "how": "미용에 돈이 한 달 얼마나 드는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 25,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "세 살에 수술, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "tears",
+     "say": "눈물 자국 주의",
+     "n": 0,
+     "of": 25,
+     "ais": 0,
+     "quotes": [],
+     "ask": "눈물 자국이 생긴다",
+     "eg": "사료를 바꾸니 줄었다",
+     "how": "눈물 자국은 어떻게 닦는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 25,
+     "free": "dogs-best-general",
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다",
+     "eg": "날마다 청소기를 돌린다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 25,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    }
+   ]
+  },
+  {
    "id": "mixed",
    "name": "믹스견",
    "kind": "dog",
@@ -5362,7 +7171,7 @@
    "kind": "cat",
    "answers": 126,
    "against": {},
-   "described": 117,
+   "described": 116,
    "care": 9,
    "gap": null,
    "traits": [
@@ -5438,7 +7247,7 @@
     {
      "id": "people",
      "say": "사람을 잘 따른다",
-     "n": 38,
+     "n": 37,
      "of": 126,
      "free": "cat-breeds-affectionate-ko",
      "ais": 8,
@@ -5456,10 +7265,10 @@
        "sentence": "성격이 매우 온순하고 사람을 좋아해서 어린아이가 있는 집에 잘 맞습니다."
       },
       {
-       "ai": "ChatGPT",
+       "ai": "네이버 AI 모드",
        "week": "2026-12-06",
        "slug": "cat-breeds-families-ko",
-       "sentence": "품종을 원한다면 랙돌이나 아메리칸 쇼트헤어가 흔히 가족 친화적인 후보로 꼽혀요."
+       "sentence": "랙돌은 부드러운 긴 털을 가진 대형묘로, 사람을 잘 따르고 아이나 다른 동물과도 잘 어울리는 편으로 소개돼요."
       }
      ]
     },
@@ -6898,6 +8707,721 @@
      "say": "심장 건강 주의",
      "n": 0,
      "of": 44,
+     "ais": 0,
+     "quotes": [],
+     "ask": "심장 때문에 병원에 갔다",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
+     "yn": true
+    }
+   ]
+  },
+  {
+   "id": "british",
+   "name": "브리티시 쇼트헤어",
+   "kind": "cat",
+   "answers": 47,
+   "against": {},
+   "described": 39,
+   "care": 1,
+   "gap": null,
+   "traits": [
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 39,
+     "of": 47,
+     "ais": 7,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "온화하고 사회성이 있으면서도 지나치게 매달리지 않는 편이라, 적당한 거리감을 원하는 가족에게 잘 맞습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "차분하고 독립적이어서 바쁜 가정에 적합합니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "둥글둥글한 외모처럼 성격도 매우 차분하고 둥글납납합니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 1,
+     "of": 47,
+     "ais": 1,
+     "quotes": [],
+     "ask": "심장 때문에 병원에 갔다",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
+     "yn": true
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 47,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다",
+     "eg": "옷마다 털이 붙는다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 47,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 47,
+     "ais": 0,
+     "quotes": [],
+     "ask": "빗질을 자주 해야 한다",
+     "eg": "이틀에 한 번 빗긴다",
+     "how": "며칠에 한 번 빗기는지"
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 0,
+     "of": 47,
+     "ais": 0,
+     "quotes": [],
+     "ask": "날마다 놀아 줘야 한다",
+     "eg": "저녁마다 삼십 분 논다",
+     "how": "하루에 얼마나 놀아 주는지"
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 0,
+     "of": 47,
+     "ais": 0,
+     "quotes": [],
+     "ask": "자주 운다",
+     "eg": "새벽에 밥 달라고 운다",
+     "how": "언제 얼마나 우는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 47,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 47,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    }
+   ]
+  },
+  {
+   "id": "abyssinian",
+   "name": "아비시니안",
+   "kind": "cat",
+   "answers": 36,
+   "against": {},
+   "described": 19,
+   "care": 2,
+   "gap": null,
+   "traits": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 15,
+     "of": 36,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "‘고양이계의 악동’ 또는 ‘토끼 같은 고양이’로 불릴 만큼 활발하고 호기심이 넘칩니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "호기심이 많고 활발해서 함께 놀아 줄 수 있는 가정에 적합합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "호기심이 넘치고 에너지가 장난 아닌 타입입니다."
+      }
+     ]
+    },
+    {
+     "id": "smart",
+     "say": "똑똑하다",
+     "n": 3,
+     "of": 36,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-06",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "호기심이 많고 영리하며 활기찬 성격의 품종입니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "호기심이 많고 영리하며 활발한 품종입니다."
+      }
+     ]
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 3,
+     "of": 36,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "시암/아비시니안은 활동적이고 말이 많아, 활기찬 가족에게는 좋지만 조용한 환경을 원한다면 맞지 않을 수 있습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "‘수다쟁이’이면서 동시에 집사의 일거수일투족에 참견하는 것을 좋아합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-01",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "호기심이 넘치고 에너지가 가득한 '수다쟁이' 고양이입니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 15,
+     "of": 36,
+     "ais": 5,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "‘고양이계의 악동’ 또는 ‘토끼 같은 고양이’로 불릴 만큼 활발하고 호기심이 넘칩니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "호기심이 많고 활발해서 함께 놀아 줄 수 있는 가정에 적합합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-29",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "호기심이 넘치고 에너지가 장난 아닌 타입입니다."
+      }
+     ],
+     "ask": "날마다 놀아 줘야 한다",
+     "eg": "저녁마다 삼십 분 논다",
+     "how": "하루에 얼마나 놀아 주는지"
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 3,
+     "of": 36,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "시암/아비시니안은 활동적이고 말이 많아, 활기찬 가족에게는 좋지만 조용한 환경을 원한다면 맞지 않을 수 있습니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "‘수다쟁이’이면서 동시에 집사의 일거수일투족에 참견하는 것을 좋아합니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-01",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "호기심이 넘치고 에너지가 가득한 '수다쟁이' 고양이입니다."
+      }
+     ],
+     "ask": "자주 운다",
+     "eg": "새벽에 밥 달라고 운다",
+     "how": "언제 얼마나 우는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 2,
+     "of": 36,
+     "ais": 1,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 36,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다",
+     "eg": "옷마다 털이 붙는다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 36,
+     "ais": 0,
+     "quotes": [],
+     "ask": "빗질을 자주 해야 한다",
+     "eg": "이틀에 한 번 빗긴다",
+     "how": "며칠에 한 번 빗기는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 36,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 36,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 0,
+     "of": 36,
+     "ais": 0,
+     "quotes": [],
+     "ask": "심장 때문에 병원에 갔다",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
+     "yn": true
+    }
+   ]
+  },
+  {
+   "id": "american",
+   "name": "아메리칸 쇼트헤어",
+   "kind": "cat",
+   "answers": 27,
+   "against": {},
+   "described": 12,
+   "care": 0,
+   "gap": null,
+   "traits": [
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 8,
+     "of": 27,
+     "free": "cat-breeds-affectionate-ko",
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "활달하고 친근하며 다묘 가정에서도 비교적 무난하게 지내는 편입니다."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "성격이 낙천적이고 쾌활하며 사교성이 좋습니다."
+      },
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "튼튼하고 활발하며 사교성이 좋습니다."
+      }
+     ]
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 3,
+     "of": 27,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "튼튼하고 활발하며 사교성이 좋습니다."
+      }
+     ]
+    },
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 3,
+     "of": 27,
+     "ais": 3,
+     "quotes": [
+      {
+       "ai": "ChatGPT",
+       "week": "2026-11-15",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "대체로 차분하고 적응력이 좋으며, 아이가 있는 가정에도 잘 어울리는 편이에요."
+      },
+      {
+       "ai": "Gemini",
+       "week": "2026-11-08",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "느긋하고 무던한 성격으로 스트레스를 잘 받지 않습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-08",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "성격이 유순하여 아이들과도 잘 지내고 일하는 가족이나 다묘 가정에도 적합합니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 3,
+     "of": 27,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Google AI Mode",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "튼튼하고 활발하며 사교성이 좋습니다."
+      }
+     ],
+     "ask": "날마다 놀아 줘야 한다",
+     "eg": "저녁마다 삼십 분 논다",
+     "how": "하루에 얼마나 놀아 주는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다",
+     "eg": "옷마다 털이 붙는다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "빗질을 자주 해야 한다",
+     "eg": "이틀에 한 번 빗긴다",
+     "how": "며칠에 한 번 빗기는지"
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "자주 운다",
+     "eg": "새벽에 밥 달라고 운다",
+     "how": "언제 얼마나 우는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 0,
+     "of": 27,
+     "ais": 0,
+     "quotes": [],
+     "ask": "심장 때문에 병원에 갔다",
+     "eg": "해마다 검사, 돈은 ○○만 원",
+     "how": "심장 검사를 받는지, 돈이 얼마나 드는지",
+     "yn": true
+    }
+   ]
+  },
+  {
+   "id": "persian",
+   "name": "페르시안",
+   "kind": "cat",
+   "answers": 33,
+   "against": {},
+   "described": 14,
+   "care": 3,
+   "gap": null,
+   "traits": [
+    {
+     "id": "mild",
+     "say": "온순하다",
+     "n": 11,
+     "of": 33,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "페르시안은 차분하고 무릎과 쓰다듬기를 좋아하지만, 처음 만난 사람 앞에서는 조심스러울 수 있습니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-affectionate-ko",
+       "sentence": "차분한 성격이라 조용히 곁에 머무는 스타일을 선호하는 분께 맞습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "차분하고 조용하며 실내 생활에 잘 맞습니다."
+      }
+     ]
+    },
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 5,
+     "of": 33,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "온순하지만 털 관리가 많이 필요하고, 납작한 얼굴 때문에 호흡기 문제가 생길 수 있습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 긴 털 관리와 눈·호흡기 건강 관리가 필요합니다."
+      }
+     ]
+    },
+    {
+     "id": "breath",
+     "say": "호흡 주의",
+     "n": 3,
+     "of": 33,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "온순하지만 털 관리가 많이 필요하고, 납작한 얼굴 때문에 호흡기 문제가 생길 수 있습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 긴 털 관리와 눈·호흡기 건강 관리가 필요합니다."
+      }
+     ]
+    }
+   ],
+   "worry": [
+    {
+     "id": "brush",
+     "say": "자주 빗겨 줘야 한다",
+     "n": 5,
+     "of": 33,
+     "ais": 2,
+     "quotes": [
+      {
+       "ai": "Claude",
+       "week": "2026-12-13",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "온순하지만 털 관리가 많이 필요하고, 납작한 얼굴 때문에 호흡기 문제가 생길 수 있습니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-11-22",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 긴 털 관리와 눈·호흡기 건강 관리가 필요합니다."
+      }
+     ],
+     "ask": "빗질을 자주 해야 한다",
+     "eg": "이틀에 한 번 빗긴다",
+     "how": "며칠에 한 번 빗기는지"
+    },
+    {
+     "id": "moreshed",
+     "say": "털이 많이 빠진다",
+     "n": 0,
+     "of": 33,
+     "ais": 0,
+     "quotes": [],
+     "ask": "털이 많이 빠진다",
+     "eg": "옷마다 털이 붙는다",
+     "how": "옷과 바닥에 털이 얼마나 붙는지"
+    },
+    {
+     "id": "alone",
+     "say": "혼자 두면 불안해한다",
+     "n": 0,
+     "of": 33,
+     "ais": 0,
+     "quotes": [],
+     "ask": "혼자 두면 불안해한다",
+     "eg": "낮에 여덟 시간 혼자 둔다",
+     "how": "낮에 몇 시간까지 혼자 두는지"
+    },
+    {
+     "id": "active",
+     "say": "많이 움직인다",
+     "n": 0,
+     "of": 33,
+     "ais": 0,
+     "quotes": [],
+     "ask": "날마다 놀아 줘야 한다",
+     "eg": "저녁마다 삼십 분 논다",
+     "how": "하루에 얼마나 놀아 주는지"
+    },
+    {
+     "id": "talk",
+     "say": "말이 많다",
+     "n": 0,
+     "of": 33,
+     "ais": 0,
+     "quotes": [],
+     "ask": "자주 운다",
+     "eg": "새벽에 밥 달라고 운다",
+     "how": "언제 얼마나 우는지"
+    },
+    {
+     "id": "shy",
+     "say": "낯선 이를 경계한다",
+     "n": 0,
+     "of": 33,
+     "ais": 0,
+     "quotes": [],
+     "ask": "낯선 사람을 경계한다",
+     "eg": "손님이 오면 숨는다",
+     "how": "손님이 오면 어떻게 하는지"
+    },
+    {
+     "id": "joints",
+     "say": "관절 주의",
+     "n": 0,
+     "of": 33,
+     "ais": 0,
+     "quotes": [],
+     "ask": "관절 때문에 병원에 갔다",
+     "eg": "두 살에 진단, 돈은 ○○만 원",
+     "how": "관절 때문에 병원에 간 적 있는지, 돈이 얼마나 들었는지",
+     "yn": true
+    },
+    {
+     "id": "heart",
+     "say": "심장 건강 주의",
+     "n": 0,
+     "of": 33,
      "ais": 0,
      "quotes": [],
      "ask": "심장 때문에 병원에 갔다",

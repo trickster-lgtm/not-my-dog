@@ -6,7 +6,7 @@ import { pairs, traitsOf, count } from '../lib/count.mjs';
 import { petSvg, layout } from '../lib/pet.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView } from '../lib/state.mjs';
 import { headline, notes, panel, heard, josa, first } from '../lib/page.mjs';
-import { packHome, readHome, readList } from '../lib/home.mjs';
+import { homePet, homeView, packHome, readHome, readList } from '../lib/home.mjs';
 import { ABOUT } from '../lib/breeds.mjs';
 
 const D = JSON.parse(await readFile('data/breeds.json', 'utf8'));
@@ -165,10 +165,19 @@ test('데려온 뒤의 답과 친구가 해 준 답을 주소에 싣고 그대�
   // 친구의 답은 맞아와 아니야만 남기고, 받는 화면에서 "네 답"이라 부르므로 이름은 싣지 않는다
   assert.deepEqual(r.from.marks, { joints: 'yes', alone: 'yes' });
   assert.equal(r.from.name, '');
-  const html = readList(r.b, r.s, r.from);
+  const html = readList(D, r.b, r.s, r.from);
   assert.ok(html.indexOf('네 답') < html.indexOf('두유'));
   // AI가 하지 않은 말을 AI의 말로 적지 않는다
   assert.ok(html.includes('&#34;관절 주의&#34;') || html.includes('"관절 주의"'));
+});
+
+test('답하지 않은 말은 받는 화면에 나오지 않고, 적는 화면에서는 벌써 그런 것처럼 적지 않는다', () => {
+  const b = D.breeds.find((x) => x.id === 'bichon');
+  const r = readHome(D, '#b=bichon&q=joints.alone&m=alone.y&fm=joints.y_alone.y');
+  assert.deepEqual(r.b.traits.map((t) => t.id), ['alone']);
+  assert.ok(!readList(D, r.b, r.s, r.from).includes('병원'));
+  assert.ok(!homePet(r.b, r.s).includes('병원'));
+  assert.ok(!homePet(homeView(b, ['joints', 'alone']), { marks: { alone: 'yes' } }).includes('병원'));
 });
 
 test('아직 몰라는 데려온 뒤에만 받고, 모르는 값은 버린다', () => {
@@ -177,5 +186,5 @@ test('아직 몰라는 데려온 뒤에만 받고, 모르는 값은 버린다', 
   assert.equal(readHome(D, '#b=<img>&q=joints&m=joints.y'), null);
   assert.equal(readHome(D, '#b=bichon&q=joints&m=joints.constructor').s, null);
   assert.equal(readHome(D, '#b=bichon&q=nope&m=nope.y').s, null);
-  assert.ok(!readList(...Object.values((({ b: v, s, from }) => ({ v, s, from }))(readHome(D, '#b=bichon&q=joints&m=joints.y&n=<b>x&t=joints:<script>')))).includes('<script'));
+  assert.ok(!readList(D, ...Object.values((({ b: v, s, from }) => ({ v, s, from }))(readHome(D, '#b=bichon&q=joints&m=joints.y&n=<b>x&t=joints:<script>')))).includes('<script'));
 });

@@ -14,7 +14,7 @@ const D = await fetch('../breeds.json').then((r) => { if (!r.ok) throw new Error
 function read({ b, s, who, from }) {
   $('#title').innerHTML = readTitle(b, s, who);
   $('#pet').innerHTML = homePet(b, s);
-  $('#list').innerHTML = readList(b, s, from);
+  $('#list').innerHTML = readList(D, b, s, from);
   $('#do').innerHTML = `<p class="one">${esc(s.name || `이 ${pet(b)}`)} 한 마리 이야기야. ${esc(josa(b.name, '이', '가'))} 다 그렇다는 뜻은 아니야.</p>${homeVet(b)}<p><a href="../${b.id}/">AI가 말하는 ${esc(b.name)} 그림 보기</a></p>`;
 }
 
@@ -40,7 +40,7 @@ function write(b0) {
     $('#send').innerHTML = Object.keys(s.marks).length ? `<h2>답해 준 친구에게 알려 주기</h2>${(got.length ? got : [null]).map((f, i) => `<button type="button" class="go" data-send="${i}">${esc(f ? (f.name ? `${f.name}네` : '이름 없는 친구') : '친구')}에게 보내기</button>`).join('')}<p class="n">링크에는 이름, 털색, 우리 집 답과 그 친구가 해 준 답이 담겨. 링크를 가진 사람은 누구나 볼 수 있어.</p><p class="n" id="say" role="status"></p>` : '<p class="n">하나라도 고르면 답해 준 친구에게 보낼 수 있어.</p>';
   };
   paint();
-  $('#list').innerHTML = writeList(b, s, got);
+  $('#list').innerHTML = writeList(D, b, s, got);
   $('#do').innerHTML = `${homeVet(b)}${homeForm(b, s, who)}<div id="send"></div>`;
   send();
   document.addEventListener('click', (e) => {

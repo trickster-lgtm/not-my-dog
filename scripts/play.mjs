@@ -147,6 +147,8 @@ try {
   await c.evaluate('localStorage.clear()'); await go(came.replace(site.url, ''));
   check('답해 준 친구가 열면 자기 답이 먼저, 데려온 개의 답이 그 아래', /네 답: 맞아.*두유: 아직 몰라/s.test(await text('#list')) && (await text('#title')).includes('두유') && (await count('#list input')) === 0 && (await count('#list b b')) === 0, [await text('#title'), await text('#list')]);
   check('그 링크를 열어도 기기에 친구 답으로 쌓이지 않음', (await c.evaluate('localStorage.length')) === 0, await c.evaluate('JSON.stringify(localStorage)'));
+  await go(`home/#b=poodle&q=${w[0].id}.${w[1].id}&m=${w[1].id}.y&fm=${w[0].id}.y`);
+  check('하나만 답하고 보내면 답하지 않은 말은 그림과 목록에 없음', (await count('#pet [data-t]')) === 1 && (await count('#list li')) === 1 && (await count(`#pet [data-t="${w[1].id}"]`)) === 1, await text('#pet'));
   const homeBad = [];
   for (const wide of [320, 390, 768, 1280]) { await c.size(wide, 800, 1, wide < 700); await go(came.replace(site.url, '')); if (await c.evaluate('document.documentElement.scrollWidth > innerWidth')) homeBad.push(['친구', wide]); await c.evaluate(`Object.entries(JSON.parse(${JSON.stringify(keepAll)})).forEach(([k, v]) => localStorage.setItem(k, v))`); await go(homeAt); if (await c.evaluate(`document.documentElement.scrollWidth > innerWidth || [...document.querySelectorAll('#list button,#do button')].some((e) => e.getBoundingClientRect().height < 44)`)) homeBad.push(['적기', wide]); }
   check('데려온 뒤 두 화면이 네 폭에서 넘치지 않고 단추가 작지 않음', !homeBad.length, homeBad);

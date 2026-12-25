@@ -43,11 +43,15 @@ blockquote{font-size:17px;line-height:1.5;margin-top:4px}
 .a{color:var(--soft);font-weight:700;white-space:nowrap}
 .a.very{color:var(--red)}
 q{display:block;quotes:none;font-size:16px}
-.notes input{width:100%;height:48px;border:2px solid var(--ink);background:#fff;padding:0 10px;margin-top:4px}
-.notes label{display:block;font-size:15px;color:var(--soft);margin-top:4px}
+.tell{margin-top:8px}
+.free{margin-top:26px;font-size:14px}
+.said{margin-top:26px;border-top:1px solid #a9b7bd;padding-top:12px}
+.tell input{width:100%;height:48px;border:2px solid var(--ink);background:#fff;padding:0 10px;margin-top:4px}
+.tell label{display:block;font-weight:700}
+.notes .tell label{font-weight:400;font-size:15px;color:var(--soft)}
 textarea{width:100%;font:inherit;color:inherit;letter-spacing:inherit;border:2px solid var(--ink);border-radius:0;background:#fff;padding:10px 12px;resize:vertical}
 textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.notes input::placeholder{color:#6a777d}
+.tell input::placeholder{color:#6a777d}
 .notes .no b{color:#55646c;text-decoration:line-through}
 .notes .very b{color:var(--red)}
 #panel h2+.notes{margin-top:10px}

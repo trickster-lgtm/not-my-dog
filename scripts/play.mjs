@@ -115,7 +115,7 @@ try {
   check('묻는 주소에 물음과 이름이 실림', w.slice(0, 2).every((t) => asking.split('q=')[1].split('&')[0].split('.').includes(t.id)) && asking.includes('w='), asking);
   await go(asking.replace(site.url, ''));
   check('물음을 받은 친구는 누가 왜 묻는지와 물어본 말만 봄', (await text('#title')).includes('민지가 푸들을 데려올지') && (await count('#pet [data-t]')) === 2 && !(await text('#pet')).includes('AI 답'), [await text('#title'), await text('#pet')]);
-  await tap('[data-mark=yes]'); await sleep(400); await tap('[data-mark=no]'); await sleep(700); check('병원에 갔는지는 예와 아니오로만 답함', (await count('[data-mark=very]')) === 0 || !w.find((t) => t.yn) || (await text('#panel h2')) !== w[0].ask); await tap('[data-finish]'); await fill('[data-tell]', '세 살에 수술 & 회복: 두 달'); await fill('#name', '몽이');
+  await fill('[data-tell]', '세 살에 수술 & 회복: 두 달'); await tap('[data-mark=yes]'); await sleep(400); await tap('[data-mark=no]'); await sleep(700); check('병원에 갔는지는 예와 아니오로만 답함', (await count('[data-mark=very]')) === 0 || !w.find((t) => t.yn) || (await text('#panel h2')) !== w[0].ask); await tap('[data-finish]'); check('적은 한 줄이 보내기 전에 다시 보임', await c.evaluate(`document.querySelector('[data-tell]').value.startsWith('세 살')`)); await fill('#name', '몽이');
   await c.evaluate(spy); await tap('[data-send]');
   const reply = await c.evaluate('window.sent');
   await go(reply.replace(site.url, ''));

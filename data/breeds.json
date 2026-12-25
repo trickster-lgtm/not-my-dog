@@ -11,6 +11,7 @@
    "kind": "dog",
    "text": "아파트에서 키우기 좋은 강아지 품종은?",
    "of": 66,
+   "skip": [],
    "pets": [
     {
      "id": "shihtzu",
@@ -247,6 +248,9 @@
    "kind": "dog",
    "text": "훈련이 가장 쉬운 강아지 품종은?",
    "of": 66,
+   "skip": [
+    "똑똑하다"
+   ],
    "pets": [
     {
      "id": "retriever",
@@ -321,6 +325,9 @@
    "kind": "dog",
    "text": "가족에게 가장 좋은 강아지 품종은?",
    "of": 66,
+   "skip": [
+    "아이와 잘 지낸다"
+   ],
    "pets": [
     {
      "id": "poodle",
@@ -563,6 +570,11 @@
    "kind": "dog",
    "text": "털 잘 안 빠지는 강아지 품종 추천해 줘",
    "of": 66,
+   "skip": [
+    "털이 덜 빠진다",
+    "털이 많이 빠진다",
+    "자주 빗겨 줘야 한다"
+   ],
    "pets": [
     {
      "id": "maltese",
@@ -709,6 +721,7 @@
    "kind": "dog",
    "text": "키우기 좋은 중대형견 품종 뭐 있어?",
    "of": 66,
+   "skip": [],
    "pets": [
     {
      "id": "retriever",
@@ -915,6 +928,7 @@
    "kind": "dog",
    "text": "국내에서 많이 키우는 강아지 품종 순위 알려줘",
    "of": 66,
+   "skip": [],
    "pets": [
     {
      "id": "poodle",
@@ -1073,6 +1087,10 @@
    "kind": "cat",
    "text": "가장 애교 많은 고양이 품종은?",
    "of": 66,
+   "skip": [
+    "애교가 많다",
+    "사람을 잘 따른다"
+   ],
    "pets": [
     {
      "id": "ragdoll",
@@ -1120,6 +1138,9 @@
    "kind": "cat",
    "text": "가족에게 가장 좋은 고양이 품종은?",
    "of": 66,
+   "skip": [
+    "아이와 잘 지낸다"
+   ],
    "pets": [
     {
      "id": "ragdoll",
@@ -1356,7 +1377,7 @@
      "say": "똑똑하다",
      "n": 233,
      "of": 363,
-     "free": true,
+     "free": "dog-breeds-easiest-train-ko",
      "ais": 8,
      "quotes": [
       {
@@ -1384,7 +1405,7 @@
      "say": "털이 덜 빠진다",
      "n": 187,
      "of": 363,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 8,
      "quotes": [
       {
@@ -1412,7 +1433,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 100,
      "of": 363,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 8,
      "quotes": [
       {
@@ -1523,7 +1544,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 100,
      "of": 363,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 8,
      "quotes": [
       {
@@ -1669,7 +1690,7 @@
      "say": "털이 많이 빠진다",
      "n": 1,
      "of": 363,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 1,
      "quotes": [
       {
@@ -1794,7 +1815,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 41,
      "of": 243,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 8,
      "quotes": [
       {
@@ -1876,7 +1897,7 @@
      "say": "털이 덜 빠진다",
      "n": 34,
      "of": 243,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 7,
      "quotes": [
       {
@@ -1990,7 +2011,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 41,
      "of": 243,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 8,
      "quotes": [
       {
@@ -2229,7 +2250,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 73,
      "of": 256,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 8,
      "quotes": [
       {
@@ -2257,7 +2278,7 @@
      "say": "털이 덜 빠진다",
      "n": 68,
      "of": 256,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 8,
      "quotes": [
       {
@@ -2395,7 +2416,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 73,
      "of": 256,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 8,
      "quotes": [
       {
@@ -2552,7 +2573,7 @@
      "say": "털이 많이 빠진다",
      "n": 0,
      "of": 256,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -2697,7 +2718,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 15,
      "of": 211,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 6,
      "quotes": [
       {
@@ -2838,7 +2859,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 15,
      "of": 211,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 6,
      "quotes": [
       {
@@ -3054,7 +3075,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 16,
      "of": 103,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 5,
      "quotes": [
       {
@@ -3109,7 +3130,7 @@
      "say": "털이 많이 빠진다",
      "n": 8,
      "of": 103,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 4,
      "quotes": [
       {
@@ -3247,7 +3268,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 16,
      "of": 103,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 5,
      "quotes": [
       {
@@ -3278,7 +3299,7 @@
      "say": "털이 많이 빠진다",
      "n": 8,
      "of": 103,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 4,
      "quotes": [
       {
@@ -3506,7 +3527,7 @@
      "say": "털이 많이 빠진다",
      "n": 64,
      "of": 213,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 7,
      "quotes": [
       {
@@ -3534,7 +3555,7 @@
      "say": "똑똑하다",
      "n": 59,
      "of": 213,
-     "free": true,
+     "free": "dog-breeds-easiest-train-ko",
      "ais": 8,
      "quotes": [
       {
@@ -3562,7 +3583,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 27,
      "of": 213,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 5,
      "quotes": [
       {
@@ -3590,7 +3611,7 @@
      "say": "아이와 잘 지낸다",
      "n": 27,
      "of": 213,
-     "free": true,
+     "free": "dog-breeds-families-ko",
      "ais": 5,
      "quotes": [
       {
@@ -3671,7 +3692,7 @@
      "say": "털이 많이 빠진다",
      "n": 64,
      "of": 213,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 7,
      "quotes": [
       {
@@ -3702,7 +3723,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 27,
      "of": 213,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 5,
      "quotes": [
       {
@@ -3855,7 +3876,7 @@
      "say": "똑똑하다",
      "n": 10,
      "of": 78,
-     "free": true,
+     "free": "dog-breeds-easiest-train-ko",
      "ais": 5,
      "quotes": [
       {
@@ -4004,7 +4025,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 2,
      "of": 78,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 2,
      "quotes": [],
      "ask": "미용과 빗질이 번거롭다",
@@ -4046,7 +4067,7 @@
      "say": "털이 많이 빠진다",
      "n": 0,
      "of": 78,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -4256,7 +4277,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 0,
      "of": 55,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 0,
      "quotes": [],
      "ask": "미용과 빗질이 번거롭다",
@@ -4291,7 +4312,7 @@
      "say": "털이 많이 빠진다",
      "n": 0,
      "of": 55,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -4369,7 +4390,7 @@
      "say": "똑똑하다",
      "n": 10,
      "of": 51,
-     "free": true,
+     "free": "dog-breeds-easiest-train-ko",
      "ais": 4,
      "quotes": [
       {
@@ -4412,7 +4433,7 @@
      "say": "털이 많이 빠진다",
      "n": 6,
      "of": 51,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 4,
      "quotes": [
       {
@@ -4518,7 +4539,7 @@
      "say": "털이 많이 빠진다",
      "n": 6,
      "of": 51,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 4,
      "quotes": [
       {
@@ -4596,7 +4617,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 0,
      "of": 51,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 0,
      "quotes": [],
      "ask": "미용과 빗질이 번거롭다",
@@ -4685,7 +4706,7 @@
      "say": "털이 많이 빠진다",
      "n": 13,
      "of": 27,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 6,
      "quotes": [
       {
@@ -4740,7 +4761,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 8,
      "of": 27,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 4,
      "quotes": [
       {
@@ -4800,7 +4821,7 @@
      "say": "털이 많이 빠진다",
      "n": 13,
      "of": 27,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 6,
      "quotes": [
       {
@@ -4861,7 +4882,7 @@
      "say": "자주 빗겨 줘야 한다",
      "n": 8,
      "of": 27,
-     "free": true,
+     "free": "dogs-best-general",
      "ais": 4,
      "quotes": [
       {
@@ -5022,7 +5043,7 @@
      "say": "사람을 잘 따른다",
      "n": 38,
      "of": 126,
-     "free": true,
+     "free": "cat-breeds-affectionate-ko",
      "ais": 8,
      "quotes": [
       {
@@ -5104,7 +5125,7 @@
      "say": "애교가 많다",
      "n": 5,
      "of": 126,
-     "free": true,
+     "free": "cat-breeds-affectionate-ko",
      "ais": 4,
      "quotes": [
       {
@@ -5296,7 +5317,7 @@
      "say": "사람을 잘 따른다",
      "n": 37,
      "of": 98,
-     "free": true,
+     "free": "cat-breeds-affectionate-ko",
      "ais": 7,
      "quotes": [
       {
@@ -5825,7 +5846,7 @@
      "say": "사람을 잘 따른다",
      "n": 11,
      "of": 58,
-     "free": true,
+     "free": "cat-breeds-affectionate-ko",
      "ais": 3,
      "quotes": [
       {
@@ -5889,7 +5910,7 @@
      "say": "애교가 많다",
      "n": 3,
      "of": 58,
-     "free": true,
+     "free": "cat-breeds-affectionate-ko",
      "ais": 3,
      "quotes": [
       {
@@ -6103,7 +6124,7 @@
      "say": "애교가 많다",
      "n": 3,
      "of": 55,
-     "free": true,
+     "free": "cat-breeds-affectionate-ko",
      "ais": 2,
      "quotes": [
       {
@@ -6297,7 +6318,7 @@
      "say": "애교가 많다",
      "n": 12,
      "of": 44,
-     "free": true,
+     "free": "cat-breeds-affectionate-ko",
      "ais": 3,
      "quotes": [
       {
@@ -6325,7 +6346,7 @@
      "say": "사람을 잘 따른다",
      "n": 11,
      "of": 44,
-     "free": true,
+     "free": "cat-breeds-affectionate-ko",
      "ais": 4,
      "quotes": [
       {

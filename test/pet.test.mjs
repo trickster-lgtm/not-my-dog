@@ -74,7 +74,9 @@ test('주소로 들어온 따옴표가 그림의 속성을 깨지 않는다', ()
 test('고르지 않은 말을 주인의 말로 쓰지 않는다', () => {
   const h = notes(poodle, tidy(poodle, { marks: { smart: 'yes' } }), 'done');
   assert.ok(!h.includes('<li'));
-  assert.ok(h.includes('안 고른 말'));
+  // 그림에서도 안 고른 말은 글 없이 털로만 남는다
+  const g = petSvg(poodle, { marks: { smart: 'yes' }, final: true });
+  assert.ok(g.includes('똑똑하다</text>') && !g.includes('움직인다</text>'));
 });
 test('인용마다 AI 이름과 질문이 붙는다', () => {
   for (const b of D.breeds) for (const t of b.traits) { if (!t.quotes.length) continue; const h = panel(D, b, tidy(b), t.id); assert.ok(h.includes(t.quotes[0].ai) && h.includes('/ko-kr/q/')); }

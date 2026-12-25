@@ -20,7 +20,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.t
 .n b{color:var(--ink)}
 blockquote{font-size:17px;line-height:1.5;margin-top:4px}
 .cite{font-size:14px;color:var(--soft);margin-top:2px}
-.cite b{color:var(--ink)}
+blockquote b{font-size:15px;margin-right:2px}
+.vet{margin-top:8px}
 .more{border:0;min-height:0;padding:8px 2px;margin:-8px 0;font-weight:400;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .ask{display:grid;grid-template-columns:1fr 1.34fr 1.34fr;gap:6px;margin:10px -16px -16px;padding:2px 16px 16px;background:#fff;position:sticky;bottom:0}
 .ask::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:10px;background:linear-gradient(#fff0,#fff)}
@@ -46,6 +47,8 @@ q{display:block;quotes:none;font-size:16px}
 .tell{margin-top:8px}
 /* 물음을 받은 친구의 화면. 적을 칸이 단추 아래로 가리지 않게 단추를 붙박지 않고, 작은 전화에서도 칸과 단추가 같이 보이게 그림을 줄인다 */
 .tell+.ask{position:static}
+/* 낮은 전화에서도 AI의 문장 한 줄이 단추 위로 보이게 그림을 조금 줄인다 */
+@media (max-width:899px) and (max-height:760px){#pet svg{max-height:max(296px,calc(100vh - 332px))}.ask{padding-bottom:10px}}
 @media (max-width:899px){body:has(.tell+.ask) #pet svg{max-height:34vh}}
 .split{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.35}
 .split li{display:flex;justify-content:space-between;gap:8px}

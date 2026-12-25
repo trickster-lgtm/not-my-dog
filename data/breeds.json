@@ -5350,7 +5350,7 @@
    "kind": "dog",
    "answers": 92,
    "against": {},
-   "described": 13,
+   "described": 12,
    "care": 0,
    "gap": null,
    "traits": [],
@@ -5701,14 +5701,14 @@
    "kind": "cat",
    "answers": 98,
    "against": {},
-   "described": 81,
+   "described": 80,
    "care": 3,
    "gap": null,
    "traits": [
     {
      "id": "mild",
      "say": "온순하다",
-     "n": 65,
+     "n": 64,
      "of": 98,
      "ais": 7,
      "quotes": [
@@ -6058,7 +6058,7 @@
     {
      "id": "talk",
      "say": "말이 많다",
-     "n": 38,
+     "n": 37,
      "of": 71,
      "ais": 8,
      "quotes": [
@@ -6114,7 +6114,7 @@
     {
      "id": "talk",
      "say": "말이 많다",
-     "n": 38,
+     "n": 37,
      "of": 71,
      "ais": 8,
      "quotes": [

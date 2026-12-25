@@ -48,6 +48,13 @@ try {
   check('전화 첫 화면에 깎기 단추가 다 보임', fold[2] <= fold[3], fold);
   // 글꼴이 달라 한 줄 밀렸다고 배포를 멈추지는 않는다. 알리기만 한다
   console.log(fold[0] + 24 <= fold[1] ? '맞음' : '주의', `전화 첫 화면에서 AI의 문장이 단추 위로 ${Math.round(fold[1] - fold[0])}픽셀 보임(한 줄 26픽셀)`);
+  // 노트북과 PC에서는 그림과 깎기 단추가 나란히 첫 화면에 있어야 한다
+  for (const [x, y] of [[1024, 640], [1366, 650], [1920, 950]]) {
+    await c.size(x, y, 1, false);
+    const low = [];
+    for (const id of ids.filter((i) => i !== 'mixed')) { await go(`${id}/`); const end = await c.evaluate(`Math.max(document.querySelector('[data-mark=no]').getBoundingClientRect().bottom, document.querySelector('#pet svg').getBoundingClientRect().bottom)`); if (end > y) low.push([id, Math.round(end)]); }
+    check(`PC ${x}x${y}의 첫 화면에 그림과 깎기 단추가 다 보임`, !low.length, low);
+  }
   await c.size(390, 844, 1, true);
   await go();
   for (const id of await c.evaluate(`[...document.querySelectorAll('#pet [data-t]')].map((e) => e.dataset.t)`)) {

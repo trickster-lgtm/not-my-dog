@@ -1,7 +1,7 @@
 import { petSvg } from './lib/pet.mjs';
 import { esc, josa } from './lib/page.mjs';
 import { pack, tidy } from './lib/state.mjs';
-import { MOST, packGang, readGang, merge, gangName, gangTitle, gangFact, gangList } from './lib/gang.mjs';
+import { MOST, packGang, readGang, merge, gangName, gangTitle, gangFact, gangList, hasHealth } from './lib/gang.mjs';
 import { store, newKey, myKey, gangs, loadGang, saveGang, share } from './lib/store.mjs';
 
 const $ = (s) => document.querySelector(s);
@@ -29,18 +29,18 @@ function keep() {
 }
 const link = () => location.href.split('#')[0] + packGang(g);
 
-function draw(word = '') {
+function draw(word = '', fresh = []) {
   const own = mine();
   const here = own.filter((d) => g.dogs.some((x) => x.key === d.key));
   const wait = own.filter((d) => !here.includes(d)).slice(0, 3);
   const some = here.length || wait.length;
-  $('#title').innerHTML = g.dogs.length ? gangTitle(D, g, here.length > 0) : '친구네 개들과<br>나란히 세워 봐';
-  $('#list').innerHTML = g.dogs.length ? gangList(D, g, (d) => `../${d.breed}/${pack(B(d.breed), d)}&k=${d.key}`) : '';
+  $('#title').innerHTML = g.dogs.length ? gangTitle(D, g, here.length > 0, fresh) : '친구네 개들과<br>나란히 세워 봐';
+  $('#list').innerHTML = g.dogs.length ? gangList(D, g, (d) => `../${d.breed}/${pack(B(d.breed), d)}&k=${d.key}`, fresh) : '';
   const kinds = [['dog', '개'], ['cat', '고양이']].map(([k, n]) => `<optgroup label="${n}">${D.breeds.filter((b) => b.kind === k).map((b) => `<option value="${b.id}">${esc(b.name)}</option>`).join('')}</optgroup>`).join('');
   const add = g.dogs.length >= MOST ? `<p class="n">${MOST}마리까지 설 수 있어. 한 마리를 빼면 새로 넣을 수 있어.</p>`
-    : `${wait.map((d) => `<button type="button" class="go${here.length ? ' alt' : ''}" data-add="${d.breed}">${esc(d.name || `우리 집 ${B(d.breed).name}`)} 넣기</button>`).join('')}<div class="own"><label for="kind">${some ? '다른 품종도 넣기' : '우리 개나 고양이의 품종'}</label><div class="row"><select id="kind"><option value="">품종 고르기</option>${kinds}</select><button type="button" data-go${some ? '' : ' class="red"'}>${some ? '고르기' : '우리 개도 넣기'}</button></div></div>`;
+    : `${wait.map((d) => `<button type="button" class="go${here.length ? ' alt' : ''}" data-add="${d.breed}">${esc(d.name || `우리 집 ${B(d.breed).name}`)} 넣기</button>`).join('')}<div class="own"><label for="kind">${some ? '우리 집에 한 마리 더 있으면' : '우리 집 개나 고양이 품종'}</label><div class="row"><select id="kind"><option value="">품종 고르기</option>${kinds}</select><button type="button" data-go${some ? '' : ' class="red"'}>${some ? '넣기' : '넣으러 가기'}</button></div></div>`;
   const send = g.dogs.length ? `<button type="button" class="go${here.length ? '' : ' alt'}" data-send>친구들에게 보내기</button><p class="n">링크에는 개 이름, 품종, 털색, 고른 말, 붙인 말이 담겨. 링크를 가진 사람은 누구나 볼 수 있어.</p>` : '';
-  $('#do').innerHTML = `${g.dogs.length ? gangFact(D, g) : '<p>우리 개에게 안 맞는 AI의 말을 깎고, 그 그림을 친구네 개 옆에 세우는 곳이야. 품종부터 골라 줘.</p>'}<p class="n" id="say" role="status">${word}</p>${here.length ? send + add : add + send}${g.dogs.length > 1 ? '<button type="button" data-png>그림 저장</button>' : ''}`;
+  $('#do').innerHTML = `${g.dogs.length ? gangFact(D, g) : '<p>우리 개에게 안 맞는 AI의 말을 깎고, 그 그림을 친구네 개 옆에 세우는 곳이야. 품종부터 골라 줘.</p>'}${hasHealth(g) ? '<p class="n">관절이나 심장, 호흡은 수의사한테 물어봐.</p>' : ''}<p class="n" id="say" role="status">${word}</p>${here.length ? send + add : add + send}${g.dogs.length > 1 ? '<button type="button" data-png>그림 저장</button>' : ''}`;
   const rest = gangs().filter((x) => x !== g.id).map((x) => loadGang(D, x)).filter((x) => x?.dogs.length);
   $('#rest').innerHTML = `${g.dogs.length ? '<h2>다른 친구도 개를 넣었으면</h2><p>그 친구가 보낸 링크도 열어 봐. 링크마다 있던 개들이 이 화면에 같이 서.</p>' : ''}${rest.length ? `<h2>전에 모인 친구들</h2><ul>${rest.map((x) => `<li><a href="${packGang(x)}">${esc(gangName(D, x))}</a></li>`).join('')}</ul>` : ''}`;
 }
@@ -56,7 +56,7 @@ async function png() {
   const F = '"Noto Sans KR","Malgun Gothic",sans-serif';
   x.fillStyle = '#dfe7ea'; x.fillRect(0, 0, c.width, c.height);
   x.fillStyle = '#1d2a30'; x.font = `700 62px ${F}`;
-  $('#title').innerText.split('\n').forEach((l, i) => x.fillText(l, 48, 100 + i * 80));
+  gangTitle(D, g, true).split('<br>').map((l) => l.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))).forEach((l, i) => x.fillText(l, 48, 100 + i * 80));
   for (const [i, d] of g.dogs.entries()) {
     const img = new Image();
     const svg = petSvg(B(d.breed), { marks: d.marks, own: d.own, fur: d.fur, only: [] });
@@ -69,7 +69,7 @@ async function png() {
     x.drawImage(img, X, Y + W - H, W, H);
     x.font = `700 ${col === 2 ? 38 : 32}px ${F}`;
     x.fillText(`${d.name ? `${d.name} ` : ''}${B(d.breed).name}`, X + 8, Y + W + 40, W);
-    // 깎은 말과 딱 맞는 말을 합쳐 두 줄까지
+    // 깎은 말과 완전 맞는 말을 합쳐 두 줄까지
     const b = B(d.breed);
     const of = (v) => b.traits.filter((t) => d.marks[t.id] === v).map((t) => t.say);
     const says = [...of('no').slice(0, 1).map((t) => [t, true]), ...of('very').concat(d.own).map((t) => [t, false]), ...of('no').slice(1).map((t) => [t, true])].slice(0, 2);
@@ -83,7 +83,8 @@ async function png() {
     x.fillStyle = '#1d2a30';
   }
   x.font = `400 28px ${F}`;
-  x.fillText('점선은 AI가 말했지만 아닌 것, 빨강은 딱 맞는 것. 자료 GenRank.com', 48, c.height - 40);
+  x.fillText('점선은 AI가 말했지만 아닌 말, 빨강은 완전 맞는 말. 자료 GenRank.com', 48, c.height - (hasHealth(g) ? 62 : 40));
+  if (hasHealth(g)) x.fillText('관절이나 심장, 호흡은 수의사한테 물어봐.', 48, c.height - 24);
   Object.assign(document.createElement('a'), { download: '친구네 개들.png', href: c.toDataURL('image/png') }).click();
   $('#say').textContent = '그림을 저장했어.';
 }
@@ -117,6 +118,5 @@ document.addEventListener('click', (e) => {
   } else if ('png' in d) png();
 });
 addEventListener('hashchange', () => location.reload());
-const more = now && old ? g.dogs.length - old.dogs.length : 0;
-draw(more > 0 ? `전에 보던 ${old.dogs.length}마리에 ${more}마리가 더 왔어.` : '');
+draw('', now && old ? g.dogs.filter((d) => !old.dogs.some((x) => x.key === d.key)) : []);
 document.documentElement.dataset.ready = '1';

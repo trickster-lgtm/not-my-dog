@@ -29,7 +29,10 @@ const save = () => { if (b.asked) return; try { localStorage.setItem(KEY, JSON.s
 
 const got = unpack(B, location.hash);
 // 받은 개에 붙은 이름표. 내가 고친 개를 다시 연 것이면 친구 답으로 세지 않는다
-const gotKey = new URLSearchParams(location.hash.slice(1)).get('k');
+const inLink = (k) => { const v = new URLSearchParams(location.hash.slice(1)).get(k) ?? ''; return /^[a-z0-9]{4,8}$/.test(v) ? v : null; };
+const gotKey = inLink('k');
+// 보낼 때마다 새로 붙는 모임 번호. 같은 링크를 받은 친구들이 따로 넣은 개가 나중에 한 화면에 모인다
+const gotRoom = inLink('g');
 if (got && !(gotKey && gotKey === myKey(B.id, false))) keep(pack(b, got, ask));
 const asked = ask && !got;
 let s = got ?? (asked ? tidy(b, null) : load());
@@ -156,7 +159,7 @@ function addOwn(text) {
   draw();
 }
 
-const send = () => share(link(), `${s.name ? `${s.name}네` : '우리 집'} ${josa(b.name, '이야', '야')}. AI가 말한 ${josa(b.name, '과', '와')} 다른 데를 깎았어.`, '#say');
+const send = () => share(asked ? link() : `${link()}&g=${newKey()}`, `${s.name ? `${s.name}네` : '우리 집'} ${josa(b.name, '이야', '야')}. AI가 말한 ${josa(b.name, '과', '와')} 다른 데를 깎았어.`, '#say');
 const askNow = () => share(`${page(B.id)}${packAsk(pick)}`, $('#letter').value.trim(), '#asksay');
 function savePick() { try { localStorage.setItem(PICK, packAsk(pick)); } catch { /* 저장이 막힌 브라우저 */ } }
 function toggle(id) {
@@ -198,7 +201,7 @@ document.addEventListener('click', (e) => {
   else if ('stand' in d) stand();
   else if ('askfriend' in d) askNow();
   else if ('png' in d) png();
-  else if ('mine' in d) { if (got && !b.asked) { const g = { id: newKey(), dogs: [{ key: /^[a-z0-9]{4,8}$/.test(gotKey ?? '') ? gotKey : newKey(), breed: B.id, ...got }] }; saveGang(g); store.set('join', g.id); } history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = first(b, s.marks); draw(); scrollTo({ top: 0 }); }
+  else if ('mine' in d) { if (got && !b.asked) { const g = merge(loadGang(D, gotRoom), { id: gotRoom ?? newKey(), dogs: [{ key: gotKey ?? newKey(), breed: B.id, ...got }] }); saveGang(g); store.set('join', g.id); } history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = first(b, s.marks); draw(); scrollTo({ top: 0 }); }
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.t) { e.preventDefault(); const id = e.target.dataset.t; e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); $(`#pet [data-t="${id}"]`)?.focus(); }

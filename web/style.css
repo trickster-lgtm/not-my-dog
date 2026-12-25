@@ -123,12 +123,13 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .gang svg{display:block;width:100%;aspect-ratio:390/368;overflow:visible}
 .gang li>b{font-size:19px}
 .gang p{margin:2px 0}
+.gang .new{font-weight:700}.gang .new::before{content:"";display:inline-block;width:8px;height:8px;margin:0 6px 2px 0;background:var(--ink)}
 .gang .r{color:var(--red);font-weight:700}
 .gang .more{min-height:44px;margin:0}
 .together main{padding-bottom:48px}
 .together .key{margin:12px 0 0}
 #do{border-top:2px solid var(--ink);margin-top:20px;padding-top:14px;display:grid;gap:12px}
-#do b{color:var(--red)}
+#do b{color:inherit}
 #do .go:not(.alt),#do .red{background:var(--red);border-color:var(--red);color:#fff}
 #say:empty{display:none}
 .row{display:grid;grid-template-columns:1fr auto;gap:8px}

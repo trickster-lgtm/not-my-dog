@@ -159,8 +159,15 @@ try {
   check('받은 사람의 개가 옆에 섬', (await count('.gang li')) === 2 && (await text('#title')).includes('2마리'), await text('#title'));
   const g3 = await join('ragdoll', '다');
   await go(g2);
-  check('따로 넣은 두 링크를 열면 세 마리가 한 화면에 섬', (await count('.gang li')) === 3 && (await text('#say')).includes('1마리가 더 왔어'), [await text('#title'), await text('#say')]);
+  check('따로 넣은 두 링크를 열면 세 마리가 한 화면에 섬', (await count('.gang li')) === 3 && (await text('#title')).includes('나가 새로 왔어') && (await count('.gang .new')) === 1, await text('#title'));
   check('똑같은 링크를 다시 열어도 늘지 않음', (await go(g3), await count('.gang li')) === 3, await count('.gang li'));
+  // 가장 많이 누를 길: 한 마리만 보낸 링크를 받은 두 친구가 따로 넣어도 보낸 사람 화면에서 모인다
+  await c.evaluate('localStorage.clear()'); await go('poodle/'); await shave('poodle', '가'); const solo = await sentNow();
+  const besides = async (id, name) => { await c.evaluate('localStorage.clear()'); await go(solo); await tap('[data-mine]'); if (id !== 'poodle') { await go(`${id}/`); } await shave(id, name); await tap('[data-stand]'); await ready('/together/'); return sentNow(); };
+  const [s1, s2] = [await besides('poodle', '나'), await besides('maltese', '다')];
+  await c.evaluate('localStorage.clear()'); await go(s1); await go(s2);
+  check('한 마리 링크를 받은 두 친구가 따로 넣어도 세 마리가 모임', (await count('.gang li')) === 3, await text('#title'));
+  await c.evaluate('localStorage.clear()'); await go(g2); await go(g3);
   for (const wide of [320, 360, 390, 768, 1280]) { await c.size(wide, 800, 1, wide < 700); await sleep(80); const r = await c.evaluate(`(() => { const o = []; if (document.documentElement.scrollWidth > innerWidth) o.push('넘침 ' + document.documentElement.scrollWidth); for (const e of document.querySelectorAll('main button,main select')) if (e.getBoundingClientRect().height < 44) o.push('작은 단추 ' + e.textContent.slice(0, 12)); for (const e of document.querySelectorAll('main p,main li,main b')) if (parseFloat(getComputedStyle(e).fontSize) < 14) o.push('작은 글자'); return o; })()`); check(`폭 ${wide}에서 모임 화면에 넘침, 작은 단추, 작은 글자 없음`, !r.length, r); }
   await c.size(390, 844, 1, true);
   await tap('.gang li:nth-child(2) [data-out]'); await go(g2);

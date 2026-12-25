@@ -122,7 +122,7 @@ test('모인 개들은 링크에 실렸다가 그대로 돌아오고, 갈라진 
   const all = merge(readGang(D, packGang(left)), readGang(D, packGang(right)));
   assert.deepEqual(all.dogs.map((d) => d.key), ['aaaa', 'bbbb', 'cccc']);
   assert.deepEqual(merge(left, right, ['bbbb']).dogs.map((d) => d.key), ['aaaa', 'cccc']);
-  assert.ok(gangName(D, all).endsWith('친구들 3마리'));
+  assert.ok(gangName(D, all).endsWith('친구들 모두 3마리'));
   assert.ok(gangFact(D, all).includes(`${t.of}개 중 ${t.n}개`) && gangFact(D, all).includes('둘 다 아니야'));
   assert.equal(readGang(D, '#g=<b>&d=x'), null);
   assert.equal(readGang(D, '#m=smart.n'), null);

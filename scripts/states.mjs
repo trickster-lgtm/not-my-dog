@@ -34,6 +34,13 @@ try {
   await c.evaluate(`{ const n = document.querySelector('#name'); n.value = '콩이'; n.dispatchEvent(new Event('input', { bubbles: true })); scrollTo(0, 0); }`);
   await save('card.png');
   await c.evaluate('localStorage.clear()');
+  // 고른 말은 그날 자료에 있는 것에서 가져온다
+  const D = await c.evaluate(`fetch('../breeds.json').then((r) => r.json()).then((d) => d.breeds.map((b) => ({ id: b.id, t: b.traits.map((t) => t.id) })))`);
+  const dogs = [['poodle', '콩이', '', ['lessshed.n', 'alone.v']], ['maltese', '두부', '', ['sweet.n', 'tears.v']], ['shihtzu', '보리', 'gray', ['mild.n', 'lazy.n']], ['pomeranian', '몽이', 'cream', ['bark.n', 'sweet.n']]]
+    .map(([id, name, fur, m], i) => { const t = D.find((b) => b.id === id).t; return `dog${i}~${id}~${m.filter((x) => t.includes(x.split('.')[0])).join('_') || `${t[0]}.n`}~${fur}~${name}`; });
+  await go(`together/#g=docs1&${dogs.map((d) => `d=${encodeURIComponent(d)}`).join('&')}`);
+  await save('together.png');
+  await c.evaluate('localStorage.clear()');
   await go('poodle/');
   await click('[data-tab=ask]'); await sleep(300);
   const list = await c.evaluate(`[...document.querySelectorAll('#pet [data-t]')].map((e) => e.dataset.t)`);

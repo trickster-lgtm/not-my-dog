@@ -266,33 +266,6 @@
      ]
     },
     {
-     "id": "people",
-     "say": "사람을 잘 따른다",
-     "n": 42,
-     "of": 243,
-     "ais": 8,
-     "quotes": [
-      {
-       "ai": "Gemini",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "몸집이 작고 온순하며, 보호자를 향한 애착과 충성심이 강합니다."
-      },
-      {
-       "ai": "Google AI Overviews",
-       "week": "2026-12-20",
-       "slug": "dogs-best-general-3",
-       "sentence": "애교가 많고 사람을 잘 따르며 실내에서 키우기 무난합니다."
-      },
-      {
-       "ai": "네이버 AI 모드",
-       "week": "2026-12-20",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "말티즈는 보호자에게 애착이 강한 편이라 혼자 있는 시간에 적응하도록 돕는 게 좋아요."
-      }
-     ]
-    },
-    {
      "id": "brush",
      "say": "자주 빗겨 줘야 한다",
      "n": 42,
@@ -316,6 +289,33 @@
        "week": "2026-12-13",
        "slug": "dog-breeds-apartment-living-ko",
        "sentence": "다만 털 관리와 분리불안에 신경 써야 합니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 42,
+     "of": 243,
+     "ais": 8,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "몸집이 작고 온순하며, 보호자를 향한 애착과 충성심이 강합니다."
+      },
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "dogs-best-general-3",
+       "sentence": "애교가 많고 사람을 잘 따르며 실내에서 키우기 무난합니다."
+      },
+      {
+       "ai": "네이버 AI 모드",
+       "week": "2026-12-20",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "말티즈는 보호자에게 애착이 강한 편이라 혼자 있는 시간에 적응하도록 돕는 게 좋아요."
       }
      ]
     },
@@ -1479,30 +1479,9 @@
      ]
     },
     {
-     "id": "people",
-     "say": "사람을 잘 따른다",
-     "n": 10,
-     "of": 51,
-     "ais": 4,
-     "quotes": [
-      {
-       "ai": "Gemini",
-       "week": "2026-12-13",
-       "slug": "dogs-best-general-2",
-       "sentence": "짧은 다리와 엉덩이가 매력 포인트이며, 밝고 사교적인 성격을 가졌습니다."
-      },
-      {
-       "ai": "Claude",
-       "week": "2026-11-29",
-       "slug": "dog-breeds-apartment-living-ko",
-       "sentence": "영리하고 친근하지만 활동량이 어느 정도 필요하고 짖음이 있을 수 있습니다."
-      }
-     ]
-    },
-    {
      "id": "joints",
      "say": "관절 주의",
-     "n": 10,
+     "n": 11,
      "of": 51,
      "ais": 4,
      "quotes": [
@@ -1538,6 +1517,27 @@
        "week": "2026-12-13",
        "slug": "dogs-best-general-2",
        "sentence": "영리하고 눈치가 빠르며 유쾌한 성격을 지녔으나, 목양견 출신이라 운동량이 꽤 필요하고 털 빠짐이 심한 편입니다."
+      },
+      {
+       "ai": "Claude",
+       "week": "2026-11-29",
+       "slug": "dog-breeds-apartment-living-ko",
+       "sentence": "영리하고 친근하지만 활동량이 어느 정도 필요하고 짖음이 있을 수 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "say": "사람을 잘 따른다",
+     "n": 10,
+     "of": 51,
+     "ais": 4,
+     "quotes": [
+      {
+       "ai": "Gemini",
+       "week": "2026-12-13",
+       "slug": "dogs-best-general-2",
+       "sentence": "짧은 다리와 엉덩이가 매력 포인트이며, 밝고 사교적인 성격을 가졌습니다."
       },
       {
        "ai": "Claude",
@@ -1753,7 +1753,7 @@
    "kind": "cat",
    "answers": 126,
    "described": 117,
-   "care": 7,
+   "care": 9,
    "gap": null,
    "traits": [
     {
@@ -1867,10 +1867,16 @@
     {
      "id": "heart",
      "say": "심장 건강 주의",
-     "n": 7,
+     "n": 9,
      "of": 126,
-     "ais": 3,
+     "ais": 5,
      "quotes": [
+      {
+       "ai": "Google AI Overviews",
+       "week": "2026-12-20",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "다만 털 관리가 필요하고 심장·신장 관련 유전 질환 소인을 염두에 두어야 합니다."
+      },
       {
        "ai": "Gemini",
        "week": "2026-11-22",
@@ -1878,10 +1884,10 @@
        "sentence": "몸집이 굵직한 대형묘이며, 유전적으로 심장질환(비대성 심근증)에 주의해야 하므로 정기 검진이 필요합니다."
       },
       {
-       "ai": "네이버 AI 브리핑",
-       "week": "2026-11-01",
-       "slug": "cat-breeds-affectionate-ko",
-       "sentence": "랙돌은 안기는 것을 좋아하며 순한 성격으로 알려져 있으나, 유전적으로 비대성 심근증에 취약할 수 있습니다."
+       "ai": "Google AI Mode",
+       "week": "2026-11-08",
+       "slug": "cat-breeds-families-ko",
+       "sentence": "몸집이 큰 편이며, 비대성 심근병증\\(HCM\\) 같은 유전적 건강 체크가 필요합니다."
       }
      ]
     },

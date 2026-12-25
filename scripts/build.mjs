@@ -10,8 +10,6 @@ const site = arg('site', 'http://127.0.0.1:4173').replace(/\/$/, '');
 const base = `${new URL(site).pathname.replace(/\/$/, '')}/`;
 const D = JSON.parse(await readFile('data/breeds.json', 'utf8'));
 D.mixed = JSON.parse(await readFile('data/mixed.json', 'utf8'));
-const m = D.breeds.find((b) => b.id === 'mixed');
-if (m.answers !== D.mixed.answers) throw new Error(`믹스견 답 수가 다릅니다. 센 수 ${m.answers}, 읽은 수 ${D.mixed.answers}. 새로 읽고 data/mixed.json을 고치십시오.`);
 D.tips = ['똑똑하다', '온순하다', '애교가 많다', '많이 움직인다', '혼자 두면 불안하다', '짖음 주의', '사람을 잘 따른다', '고집이 있다'];
 for (const t of D.tips) if (!TRAITS.some((x) => x.say === t)) throw new Error(`이름표에 없는 말: ${t}`);
 

@@ -117,7 +117,7 @@ async function png() {
   headline(b, s, 'done').split('<br>').forEach((l, i) => g.fillText(new DOMParser().parseFromString(l, 'text/html').body.textContent, 56, 104 + i * 80));
   g.drawImage(img, 40, 210);
   g.font = '400 29px "Noto Sans KR","Malgun Gothic",sans-serif';
-  g.fillText(b.traits.length ? '점선은 깎은 말, 빨강은 더한 말입니다.' : `믹스견을 말한 AI 답 ${D.mixed.answers}편 가운데 성격을 적은 답은 ${D.mixed.described}편입니다.`, 56, 1272);
+  g.fillText(b.traits.length ? '점선은 아닌 말, 빨강은 유난한 말과 붙인 말입니다.' : `믹스견을 말한 AI 답 ${D.mixed.answers}개 가운데 성격을 적은 답은 ${D.mixed.described}개입니다.`, 56, 1272);
   g.fillText(`숫자는 그 말이 나온 AI 답의 수입니다. 자료 GenRank.com`, 56, 1314);
   const a = Object.assign(document.createElement('a'), { download: `${b.name}.png`, href: c.toDataURL('image/png') });
   a.click();

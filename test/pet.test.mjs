@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { merge } from '../lib/week.mjs';
 import { pairs, traitsOf, count } from '../lib/count.mjs';
 import { petSvg, layout } from '../lib/pet.mjs';
 import { pack, unpack, tidy } from '../lib/state.mjs';
@@ -62,4 +63,16 @@ test('인용마다 AI 이름과 질문이 붙는다', () => {
   for (const b of D.breeds) for (const t of b.traits) { if (!t.quotes.length) continue; const h = panel(D, b, tidy(b), t.id); assert.ok(h.includes(t.quotes[0].ai) && h.includes('/ko-kr/q/')); }
 });
 test('조사가 받침을 따른다', () => { assert.equal(josa('푸들', '은', '는'), '푸들은'); assert.equal(josa('콩이', '은', '는'), '콩이는'); });
-test('믹스견 답 수가 읽은 수와 같다', () => assert.equal(D.breeds.find((b) => b.id === 'mixed').answers, D.mixed.answers));
+test('사람이 읽은 믹스견 답 수는 그 주까지 센 수와 같다', async () => {
+  const weeks = await Promise.all((await readdir('data/weeks')).filter((f) => f.slice(0, 10) <= D.mixed.to).map(async (f) => JSON.parse(await readFile(`data/weeks/${f}`, 'utf8'))));
+  assert.equal(merge(weeks).breeds.find((b) => b.id === 'mixed').answers, D.mixed.answers);
+});
+test('저장소의 주마다의 표를 더하면 화면 자료가 된다', async () => {
+  const weeks = await Promise.all((await readdir('data/weeks')).map(async (f) => JSON.parse(await readFile(`data/weeks/${f}`, 'utf8'))));
+  const { mixed, ...rest } = D;
+  assert.ok(mixed);
+  assert.deepEqual(merge(weeks), rest);
+  for (const w of weeks) for (const b of Object.values(w.breeds)) for (const t of Object.values(b.traits)) assert.ok(t.quotes.length <= 3 && t.quotes.every((q) => q.sentence.length <= 74));
+  const kept = weeks.flatMap((w) => Object.values(w.breeds).flatMap((b) => Object.values(b.traits).flatMap((t) => t.quotes))).length;
+  assert.equal(kept, D.breeds.flatMap((b) => b.traits.flatMap((t) => t.quotes)).length);
+});

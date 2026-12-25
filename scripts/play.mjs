@@ -65,7 +65,7 @@ try {
   await tap('[data-finish]');
   await fill('#name', '콩이');
   const title = await text('#title');
-  check('이름과 다른 가짓수가 제목에 들어감', title.includes('푸들 콩이는') && title.includes('1가지를 깎고 1가지를'), title);
+  check('이름과 다른 가짓수가 제목에 들어감', title.includes('푸들 콩이는') && title.includes('1가지는 아니고 1가지는 유난'), title);
   await fill('#own', '청소기를 무서워한다'); await tap('[data-own]');
   check('붙인 말이 그림과 목록에 들어감', (await text('#pet')).includes('무서워한다') && (await text('#panel')).includes('주인이 붙였습니다'), await text('#panel'));
   check('안 고른 말을 목록에 넣지 않음', (await count('.notes li')) === 3, await count('.notes li'));

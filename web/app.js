@@ -1,10 +1,18 @@
 import { petSvg } from './lib/pet.mjs';
-import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, heard, esc, pet, josa } from './lib/page.mjs';
+import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, since, heard, esc, pet, josa } from './lib/page.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView } from './lib/state.mjs';
 
 const $ = (s) => document.querySelector(s);
 const base = document.body.dataset.base;
-const D = await (await fetch(`${base}breeds.json`)).json();
+// 자료를 받지 못하면 까닭과 할 일을 적는다. 첫 화면의 그림과 문장은 자료 없이도 보인다
+const slow = setTimeout(() => notice('자료를 받는 데 시간이 걸리고 있습니다. 다 받으면 뭉치를 누를 수 있습니다.'), 2500);
+function notice(text, retry) { $('#after').innerHTML = text ? `<p class="notice" role="status">${text}</p>${retry ? '<button type="button" class="go" id="retry">다시 받기</button>' : ''}` : ''; $('#retry')?.addEventListener('click', () => location.reload()); }
+const D = await fetch(`${base}breeds.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => {
+  clearTimeout(slow);
+  notice(navigator.onLine ? '자료를 받지 못해 뭉치를 누를 수 없습니다.' : '인터넷이 끊겨 자료를 받지 못했습니다. 연결한 뒤 다시 받아 주십시오.', true);
+  throw e;
+});
+clearTimeout(slow);
 const B = D.breeds.find((x) => x.id === document.body.dataset.breed);
 const ask = readAsk(B, location.hash); // 물음이나 답이 실린 주소로 들어왔는지
 let b = ask ? askView(B, ask.ids) : B;
@@ -28,9 +36,14 @@ try { pick = readAsk(B, localStorage.getItem(PICK)) ?? pick; } catch { /* 저장
 let mode = got ? 'got' : 'cut';
 let open = b.traits.find((t) => !s.marks[t.id])?.id ?? b.traits[0]?.id ?? null;
 let k = 0;
+// 이 품종을 지난번에 언제까지의 답으로 보았는지 남겨 두고, 새 주가 더해졌으면 그 차이를 보인다
+const SEEN = `seen:${B.id}`;
+let seen = null;
+try { seen = JSON.parse(localStorage.getItem(SEEN)); localStorage.setItem(SEEN, JSON.stringify({ to: D.to, answers: B.answers, n: Object.fromEntries(B.traits.map((t) => [t.id, t.n])) })); } catch { /* 저장이 막힌 브라우저 */ }
 
 const left = () => b.traits.filter((t) => !s.marks[t.id]).length;
-const link = () => `${location.origin}${base}${b.id}/${pack(b, s, asked ? ask : null)}`;
+const page = (id) => new URL(`${base}${id}/`, location.href.split('#')[0]).href;
+const link = () => `${page(b.id)}${pack(b, s, asked ? ask : null)}`;
 
 function ownForm() {
   const full = s.own.length >= (b.traits.length ? 3 : 8);
@@ -44,13 +57,14 @@ function askFriend() {
 }
 
 function after() {
-  if (mode === 'ask') return `${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="예 민지"></div></div><button type="button" class="go" data-askfriend>${pick.ids.length}가지를 키우는 친구에게 묻기</button><p class="n" id="asksay" role="status">친구가 답해서 보내 준 주소를 열면 이 화면에 모입니다.</p>` : ''}${askFriend()}`;
+  if (mode === 'ask') return `${since(D, B, seen)}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="예 민지"></div></div><button type="button" class="go" data-askfriend>${pick.ids.length}가지를 키우는 친구에게 묻기</button><p class="n" id="asksay" role="status">친구가 답해서 보내 준 주소를 열면 이 화면에 모입니다.</p>` : ''}${askFriend()}`;
   const done = b.traits.length - left();
   if (mode === 'cut') {
+    const news = asked ? '' : since(D, B, seen);
     if (!b.traits.length) return `${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}`;
-    return done ? `<p class="n">${b.traits.length}가지 가운데 ${done}가지를 골랐습니다. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${askFriend()}` : askFriend();
+    return done ? `${news}<p class="n">${b.traits.length}가지 가운데 ${done}가지를 골랐습니다. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${askFriend()}` : news + askFriend();
   }
-  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="예 콩이"></div></div>${b.traits.length ? ownForm() : ''}<button type="button" class="go" data-send>${asked ? `${esc(ask.name || '물어본 친구')}에게 보내기` : `${esc(josa(b.name, '을', '를'))} 궁금해하는 친구에게 보내기`}</button><div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
+  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="예 콩이"></div></div>${b.traits.length && !asked ? ownForm() : ''}<button type="button" class="go" data-send>${asked ? `${esc(ask.name || '물어본 친구')}에게 보내기` : `${esc(josa(b.name, '을', '를'))} 궁금해하는 친구에게 보내기`}</button><div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
   if (b.asked) return askFriend();
   return `${askFriend()}<button type="button" class="go" data-mine>우리 ${pet(b)}도 해 보기</button>`;
 }
@@ -113,7 +127,7 @@ function addOwn(text) {
 }
 
 const send = () => share(link(), `${s.name ? `${s.name}네` : '우리 집'} ${b.name}입니다. AI가 말한 ${josa(b.name, '과', '와')} 다른 데를 고쳤습니다.`, '#say');
-const askNow = () => share(`${location.origin}${base}${B.id}/${packAsk(pick)}`, `${josa(B.name, '을', '를')} 데려올지 고민하고 있습니다. ${pick.ids.length}가지만 답해 주십시오.`, '#asksay');
+const askNow = () => share(`${page(B.id)}${packAsk(pick)}`, `${josa(B.name, '을', '를')} 데려올지 고민하고 있습니다. ${pick.ids.length}가지만 답해 주십시오.`, '#asksay');
 function savePick() { try { localStorage.setItem(PICK, packAsk(pick)); } catch { /* 저장이 막힌 브라우저 */ } }
 function toggle(id) {
   if (pick.ids.includes(id)) pick.ids = pick.ids.filter((x) => x !== id); else if (pick.ids.length < 5) pick.ids.push(id);
@@ -137,7 +151,7 @@ async function png() {
   headline(b, s, 'done').split('<br>').forEach((l, i) => g.fillText(new DOMParser().parseFromString(l, 'text/html').body.textContent, 56, 104 + i * 80));
   g.drawImage(img, 40, 210);
   g.font = '400 29px "Noto Sans KR","Malgun Gothic",sans-serif';
-  g.fillText(b.traits.length ? '점선은 아닌 말, 빨강은 유난한 말과 붙인 말입니다.' : `믹스견을 말한 AI 답 ${D.mixed.answers}개 가운데 성격을 적은 답은 ${D.mixed.described}개입니다.`, 56, 1272);
+  g.fillText(b.traits.length ? '점선은 아닌 말, 빨강은 아주 그런 말입니다.' : `믹스견을 말한 AI 답 ${D.mixed.answers}개 가운데 성격을 적은 답은 ${D.mixed.described}개입니다.`, 56, 1272);
   g.fillText(`숫자는 그 말이 나온 AI 답의 수입니다. 자료 GenRank.com`, 56, 1314);
   const a = Object.assign(document.createElement('a'), { download: `${b.name}.png`, href: c.toDataURL('image/png') });
   a.click();
@@ -163,6 +177,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.id === 'own') { addOwn(e.target.value); $('#own')?.focus(); }
 });
 document.addEventListener('input', (e) => {
+  if (e.target.dataset.tell) { s.tell = { ...s.tell, [e.target.dataset.tell]: e.target.value.trim().slice(0, 40) }; return; }
   if (e.target.id === 'who') { pick.name = e.target.value.trim().slice(0, 8); savePick(); return; }
   if (e.target.id !== 'name') return;
   s.name = e.target.value.trim().slice(0, 8);
@@ -170,7 +185,7 @@ document.addEventListener('input', (e) => {
   $('#title').innerHTML = headline(b, s, mode);
   $('#panel').innerHTML = notes(b, s, mode);
 });
-document.addEventListener('change', (e) => { if (e.target.id === 'breed') location.href = `${base}${e.target.value}/`; });
+document.addEventListener('change', (e) => { if (e.target.id === 'breed') location.href = page(e.target.value); });
 addEventListener('hashchange', () => location.reload());
 draw();
 document.documentElement.dataset.ready = '1';

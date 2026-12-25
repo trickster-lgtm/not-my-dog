@@ -7,7 +7,6 @@ import { TRAITS } from '../lib/breeds.mjs';
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d;
 const out = arg('out', 'dist');
 const site = arg('site', 'http://127.0.0.1:4173').replace(/\/$/, '');
-const base = `${new URL(site).pathname.replace(/\/$/, '')}/`;
 const D = JSON.parse(await readFile('data/breeds.json', 'utf8'));
 D.mixed = JSON.parse(await readFile('data/mixed.json', 'utf8'));
 D.tips = ['똑똑하다', '온순하다', '애교가 많다', '많이 움직인다', '혼자 두면 불안하다', '짖음 주의', '사람을 잘 따른다', '고집이 있다'];
@@ -21,6 +20,7 @@ for (const f of ['pet.mjs', 'page.mjs', 'state.mjs']) await cp(`lib/${f}`, `${ou
 await cp('web/app.js', `${out}/app.js`);
 await cp('web/icon.svg', `${out}/icon.svg`);
 await writeFile(`${out}/breeds.json`, JSON.stringify(D));
-await writeFile(`${out}/index.html`, html(D, D.breeds[0], { site, base, css, version }));
-for (const b of D.breeds) { await mkdir(`${out}/${b.id}`, { recursive: true }); await writeFile(`${out}/${b.id}/index.html`, html(D, b, { site, base, css, version })); }
+await writeFile(`${out}/index.html`, html(D, D.breeds[0], { site, base: './', css, version, home: true }));
+for (const b of D.breeds) { await mkdir(`${out}/${b.id}`, { recursive: true }); await writeFile(`${out}/${b.id}/index.html`, html(D, b, { site, base: '../', css, version })); }
+await writeFile(`${out}/404.html`, `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>없는 주소 | ${NAME}</title><meta name="description" content="없는 주소입니다."><style>${css}</style></head><body><main><div><h1>없는 주소입니다</h1><p>주소가 잘렸거나 품종 이름이 다릅니다.</p><p><a href="${site}/">처음 화면에서 품종 고르기</a></p></div></main></body></html>`);
 console.log(NAME, D.to, '쪽', D.breeds.length + 1, '답', D.answers, version);

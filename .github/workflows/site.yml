@@ -1,0 +1,62 @@
+# GenRank.com의 새 측정 주가 끝났는지 월요일부터 목요일까지 하루 한 번 본다.
+# 새 주면 답을 받아 페이지를 만들고, 검사를 모두 넘긴 뒤에만 자료를 저장하고 배포한다. 새 주가 아니면 API를 한 번만 부르고 끝난다.
+name: site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '43 0 * * 1-4' # 한국 시각 오전 9시 43분
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 새 주 확인하고 받기
+        id: update
+        if: github.event_name != 'push'
+        run: npm run update
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      - run: npm test
+      - uses: actions/configure-pages@v5
+        id: pages
+        if: github.event_name != 'schedule' || steps.update.outputs.changed == 'true'
+      - name: 페이지와 공유 그림을 만들고 눌러 보기
+        if: github.event_name != 'schedule' || steps.update.outputs.changed == 'true'
+        run: |
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          npm run build -- "--site=${{ vars.SITE_URL || steps.pages.outputs.base_url }}"
+          export CHROME=$(which google-chrome)
+          npm run og
+          npm run check
+          npm run play
+      - name: 바뀐 자료 저장
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "새 측정 주 자료"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.update.outputs.changed == 'true'
+        with:
+          path: dist
+      - id: deploy
+        if: github.event_name != 'schedule' || steps.update.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4

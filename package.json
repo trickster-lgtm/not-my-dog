@@ -4,11 +4,17 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "count": "node scripts/count.mjs",
     "test": "node --test \"test/*.test.mjs\"",
+    "update": "node scripts/update.mjs",
     "build": "node scripts/build.mjs",
-    "play": "node scripts/play.mjs dist"
+    "og": "node scripts/og.mjs dist",
+    "check": "node scripts/check-links.mjs dist && node scripts/check-public.mjs dist",
+    "play": "node scripts/play.mjs dist",
+    "states": "node scripts/states.mjs dist",
+    "start": "node scripts/serve.mjs dist 4173"
   }
 }

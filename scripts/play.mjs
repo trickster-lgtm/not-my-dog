@@ -65,7 +65,7 @@ try {
   await tap('[data-finish]');
   await fill('#name', '콩이');
   const title = await text('#title');
-  check('이름과 다른 가짓수가 제목에 들어감', title.includes('푸들 콩이는') && title.includes('1가지는 아니고 1가지는 유난'), title);
+  check('이름과 다른 가짓수가 제목에 들어감', title.includes('푸들 콩이는') && title.includes('1가지는 아니고 1가지는 아주'), title);
   await fill('#own', '청소기를 무서워한다'); await tap('[data-own]');
   check('붙인 말이 그림과 목록에 들어감', (await text('#pet')).includes('무서워한다') && (await text('#panel')).includes('주인이 붙였습니다'), await text('#panel'));
   check('안 고른 말을 목록에 넣지 않음', (await count('.notes li')) === 3, await count('.notes li'));
@@ -79,7 +79,7 @@ try {
   await c.evaluate('localStorage.clear()');
   await go(sent.replace(site.url, ''));
   check('받는 사람 화면에 보낸 이름과 물어볼 것이 보임', (await text('#title')).includes('콩이네') && (await text('#panel')).includes('데려오기 전에'), [await text('#title'), await text('#panel')]);
-  check('받은 그림이 모인 표에 들어감', (await text('.heard h2')).includes('1마리'), await text('.heard'));
+  check('받은 그림이 모인 표에 들어감', (await text('.heard h2')).includes('1곳'), await text('.heard'));
   const spy = `(() => { window.sent = ''; Object.defineProperty(navigator, 'share', { value: (x) => { window.sent = x.url; return Promise.resolve(); }, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: (x) => { window.sent = x; return Promise.resolve(); } }, configurable: true }); })()`;
   // 데려오기 전인 사람: 물음을 고르고, 친구가 답하고, 답이 돌아온다
   await go('poodle/');
@@ -91,18 +91,23 @@ try {
   const asking = await c.evaluate('window.sent');
   check('묻는 주소에 물음과 이름이 실림', asking.includes('q=joints.tears') && asking.includes('w='), asking);
   await go(asking.replace(site.url, ''));
-  check('물음을 받은 친구는 누가 왜 묻는지와 물어본 말만 봄', (await text('#title')).includes('민지가 푸들을 데려올지') && (await count('#pet [data-t]')) === 2 && !(await text('#pet')).includes('번'), [await text('#title'), await text('#pet')]);
-  await tap('[data-mark=yes]'); await sleep(400); await tap('[data-mark=no]'); await sleep(700); await tap('[data-finish]'); await fill('#name', '몽이');
+  check('물음을 받은 친구는 누가 왜 묻는지와 물어본 말만 봄', (await text('#title')).includes('민지가 푸들을 데려올지') && (await count('#pet [data-t]')) === 2 && !(await text('#pet')).includes('AI 답'), [await text('#title'), await text('#pet')]);
+  await tap('[data-mark=yes]'); await sleep(400); await tap('[data-mark=no]'); await sleep(700); check('병원에 갔는지는 예와 아니오로만 답함', (await count('[data-mark=very]')) === 0 || (await text('#panel h2')) !== '관절로 병원에 갔다'); await tap('[data-finish]'); await fill('[data-tell=joints]', '세 살에 수술 & 회복: 두 달'); await fill('#name', '몽이');
   await c.evaluate(spy); await tap('[data-send]');
   const reply = await c.evaluate('window.sent');
   await go(reply.replace(site.url, ''));
-  check('돌아온 답이 AI의 수와 한 표에 모임', (await text('.heard')).includes('몽이 맞음') && (await text('.heard')).includes('몽이 아님') && (await text('#title')).includes('몽이네'), [await text('#title'), await text('.heard')]);
+  check('돌아온 답이 AI의 수와 한 표에 모임', (await text('.heard')).includes('관절로 병원에 갔다') && (await text('.heard')).includes('몽이 맞습니다세 살에 수술 & 회복: 두 달') && (await text('.heard')).includes('몽이 아닙니다') && (await text('#title')).includes('몽이네'), [await text('#title'), await text('.heard')]);
   await go('poodle/#m=smart.y_lessshed.n&n=%EB%B3%B4%EB%A6%AC');
   await go('poodle/');
-  check('두 친구의 답이 한 표에 모임', (await text('.heard h2')).includes('3마리') && (await text('.heard')).includes('보리'), await text('.heard'));
+  check('두 친구의 답이 한 표에 모임', (await text('.heard h2')).includes('3곳') && (await text('.heard')).includes('보리'), await text('.heard'));
   await go(sent.replace(site.url, ''));
   await tap('[data-mine]');
   check('받은 사람이 자기 것을 새로 시작함', (await count(cut)) === 0 && (await count('[data-mark]')) === 3);
+  await c.evaluate(`localStorage.setItem('seen:poodle', JSON.stringify({ to: '2026-10-25', answers: 40, n: { smart: 20 } }))`);
+  await go('poodle/');
+  check('새 주가 더해지면 지난번과 다른 점이 나옴', (await text('.since')).includes('더해졌습니다') && (await text('.since')).includes('새로 올라왔습니다'), await text('.since'));
+  await go('poodle/');
+  check('한 번 본 소식은 다시 나오지 않음', (await count('.since')) === 0);
   await go('mixed/');
   check('믹스견은 AI의 털이 없음', (await count('#pet [data-t]')) === 0);
   await tap('[data-tip]'); await fill('#own', '산책 & "간식"'); await tap('[data-own]');

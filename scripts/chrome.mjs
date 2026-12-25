@@ -1,13 +1,42 @@
 // 창 없는 크롬 하나를 띄워 탭 하나를 다룬다. CHROME에 크롬 위치를 넣는다.
 import { spawn } from 'node:child_process';
-import { mkdtemp } from 'node:fs/promises';
+import { rmSync } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
+// 이 실행이 만든 프로필 폴더 하나만 지운다. 크롬이 파일을 놓을 때까지 몇 번 다시 한다.
+const RETRY = { recursive: true, force: true, maxRetries: 10, retryDelay: 300 };
+
+// 크롬을 띄우고, 어떻게 끝나든(오류, 중간에 멈춤) 크롬과 프로필 폴더를 남기지 않는다.
+export async function launch(chrome, prefix = 'tire-chrome-') {
+  const profile = await mkdtemp(path.join(os.tmpdir(), prefix));
+  const proc = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--disable-component-update', '--disable-background-networking', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const gone = new Promise((ok) => proc.once('exit', ok));
+  const last = () => {
+    proc.kill();
+    for (let n = 1; ; n++) {
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 300);
+      try { rmSync(profile, { recursive: true, force: true }); return; } catch (e) {
+        if (n === 20) { console.error('프로필 폴더를 못 지웠습니다.', profile, e.code); return; }
+      }
+    }
+  };
+  process.once('exit', last);
+  for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => process.exit(1));
+  if (process.env.CHROME_LIMIT) setTimeout(() => { console.error(`${process.env.CHROME_LIMIT}초를 넘겨 멈춥니다.`); process.exit(1); }, process.env.CHROME_LIMIT * 1000).unref();
+  const clean = async () => {
+    await Promise.race([gone, new Promise((r) => setTimeout(r, 5000).unref())]);
+    if (proc.exitCode === null) { proc.kill(); await gone; }
+    await rm(profile, RETRY);
+    process.off('exit', last);
+  };
+  return { proc, clean };
+}
+
 export async function openChrome(chrome = process.env.CHROME) {
   if (!chrome) throw new Error('CHROME에 크롬 위치를 넣어야 합니다.');
-  const profile = await mkdtemp(path.join(os.tmpdir(), 'tire-chrome-'));
-  const proc = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const { proc, clean } = await launch(chrome);
   const wsUrl = await new Promise((ok, no) => {
     let t = '';
     proc.stderr.on('data', (d) => { t += d; const m = t.match(/ws:\/\/\S+/); if (m) ok(m[0]); });
@@ -58,6 +87,6 @@ export async function openChrome(chrome = process.env.CHROME) {
         }
       }
     },
-    close: async () => { sessionId = undefined; await send('Browser.close').catch(() => {}); },
+    close: async () => { sessionId = undefined; send('Browser.close').catch(() => {}); await clean(); },
   };
 }

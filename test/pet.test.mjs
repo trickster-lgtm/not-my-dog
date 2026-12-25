@@ -29,15 +29,15 @@ test('질문이 이미 물은 말은 세지 않는다', () => {
 test('분모보다 큰 편수가 없다', () => { for (const b of D.breeds) for (const t of b.traits) assert.ok(t.n <= t.of && t.of <= b.answers, `${b.name} ${t.say} ${t.n}/${t.of}`); });
 test('들은 표는 친구마다 고른 답을 적는다', () => {
   const h = heard(poodle, [tidy(poodle, { marks: { smart: 'very' }, name: '콩이' }), tidy(poodle, { marks: { smart: 'no' }, own: ['<b>a'] })]);
-  assert.ok(h.includes('2마리') && h.includes('콩이') && !h.includes('<b>a'));
-  assert.equal((h.match(/<tr>/g) ?? []).length, 1);
+  assert.ok(h.includes('2곳') && h.includes('콩이') && !h.includes('<b>a'));
+  assert.equal((h.match(/<li>/g) ?? []).length, 1);
 });
 test('물음을 주소에 싣고 답도 그 물음 안에서만 읽는다', () => {
   const q = readAsk(poodle, packAsk({ ids: ['joints', 'tears', 'smart', 'x'], name: '민지' }));
   assert.deepEqual(q, { ids: ['joints', 'tears'], name: '민지' });
   const v = askView(poodle, q.ids);
-  const back = unpack(poodle, pack(v, tidy(v, { marks: { joints: 'yes', smart: 'no' }, name: '콩이' }), q));
-  assert.deepEqual(back, { marks: { joints: 'yes' }, own: [], name: '콩이', ids: ['joints', 'tears'] });
+  const back = unpack(poodle, pack(v, tidy(v, { marks: { joints: 'yes', smart: 'no' }, name: '콩이', tell: { joints: '수술: <b>두 달', smart: 'x' } }), q));
+  assert.deepEqual(back, { marks: { joints: 'yes' }, own: [], name: '콩이', tell: { joints: '수술: b두 달' }, ids: ['joints', 'tears'] });
 });
 test('목록에 없는 품종의 줄이 앞 품종에 붙지 않는다', () => {
   const { out } = pairs('* 골든 리트리버: 온순합니다\n* 그레이트 데인: 심장 질환에 주의해야 합니다');

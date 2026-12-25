@@ -1,0 +1,53 @@
+// README의 화면 그림을 다시 찍고, 자료가 늦거나 끊겼을 때와 주소가 틀렸을 때의 안내가 README의 표와 같은지 본다.
+//   CHROME=<크롬 위치> node scripts/states.mjs <페이지 폴더>
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { openChrome } from './chrome.mjs';
+import { serve } from './serve.mjs';
+
+const site = await serve(path.resolve(process.argv[2] ?? 'dist'));
+const docs = path.join(import.meta.dirname, '../docs');
+const readme = await readFile(path.join(docs, '../README.md'), 'utf8');
+const c = await openChrome();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const click = (q) => c.evaluate(`document.querySelector(${JSON.stringify(q)}).dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+const save = async (f) => { await sleep(700); await writeFile(path.join(docs, f), await c.shot()); };
+const go = async (p) => { await c.goto('about:blank'); await c.goto(site.url + p); await sleep(300); };
+const patch = (body) => c.send('Page.addScriptToEvaluateOnNewDocument', { source: `{ const f = window.fetch; window.fetch = ${body}; }` });
+const CASES = [
+  { file: 'slow', want: '자료를 받는 데 시간이 걸리고 있습니다', patch: '(...a) => new Promise((r) => setTimeout(r, 9000)).then(() => f(...a))', wait: 3000 },
+  { file: 'error', want: '자료를 받지 못해 뭉치를 누를 수 없습니다', patch: "() => Promise.resolve(new Response('', { status: 503 }))", wait: 500 },
+  { file: 'offline', want: '인터넷이 끊겨 자료를 받지 못했습니다', patch: "(Object.defineProperty(navigator, 'onLine', { get: () => false }), () => Promise.reject(new TypeError('offline')))", wait: 500 },
+];
+let bad = 0;
+try {
+  await mkdir(path.join(docs, 'states'), { recursive: true });
+  await c.size(390, 844, 2, true);
+  await go('poodle/');
+  await save('first.png');
+  await click('[data-t=lessshed]'); await click('[data-mark=no]'); await sleep(900);
+  await click('[data-t=alone]'); await click('[data-mark=very]'); await sleep(500);
+  await click('[data-finish]');
+  await c.evaluate(`{ const n = document.querySelector('#name'); n.value = '콩이'; n.dispatchEvent(new Event('input', { bubbles: true })); scrollTo(0, 0); }`);
+  await save('card.png');
+  await c.evaluate('localStorage.clear()');
+  await go('poodle/');
+  await click('[data-tab=ask]'); await sleep(300);
+  for (const t of ['alone', 'bark', 'joints']) { await click(`[data-t=${t}]`); await sleep(200); }
+  await save('ask.png');
+  await c.evaluate('localStorage.clear()');
+  for (const k of CASES) {
+    const added = await patch(k.patch);
+    await c.goto('about:blank');
+    await c.goto(`${site.url}poodle/`);
+    await sleep(k.wait);
+    const said = await c.evaluate(`document.querySelector('.notice')?.textContent ?? ''`);
+    const ok = said.includes(k.want) && readme.includes(k.want);
+    if (!ok) bad += 1;
+    console.log(ok ? '맞음' : '다름', k.file, said);
+    await c.evaluate(`document.querySelector('.notice')?.scrollIntoView({ block: 'center' })`);
+    await save(`states/${k.file}.png`);
+    await c.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: added.identifier });
+  }
+} finally { site.close(); await c.close(); }
+process.exitCode = bad ? 1 : 0;

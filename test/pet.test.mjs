@@ -199,6 +199,21 @@ test('처음 열리는 말은 건강 말이 아니다', () => {
   for (const b of D.breeds) if (b.traits.some((t) => !['joints', 'heart', 'breath'].includes(t.id))) assert.ok(!['joints', 'heart', 'breath'].includes(first(b)), b.name);
 });
 
+test('돌보기 쉽다는 말은 걱정으로 세지 않고, 쉽지 않다는 말은 센다', () => {
+  const has = (s, id, kind) => ids(s, kind).includes(id);
+  // 12월 27일 주에 실제로 나온 문장
+  assert.ok(!has('체구가 작거나 활동량이 비교적 적고, 층간소음·짖음 관리가 수월한 견종이 대표적입니다.', 'bark'));
+  assert.ok(!has('골든 리트리버와 성격이 비슷하지만 털이 짧아 빗질 등 피모 관리가 한결 수월합니다.', 'brush'));
+  assert.ok(!has('똑똑하고 훈련도 잘 따르는 편이라 다자녀 가정이나 활기찬 집에 잘 맞습니다.', 'active', 'cat'));
+  for (const s of ['짖음 관리가 쉬운 편', '짖음 관리가 쉽다', '짖음 관리가 수월하고 잘 짖지 않는 품종']) assert.ok(!has(s, 'bark'), s);
+  for (const s of ['짖음 관리가 쉬운 편은 아니다', '짖음 관리가 쉬운 건 아닙니다', '짖음 관리가 쉽지 않다', '짖음 관리가 수월하지 않다', '짖음 관리가 쉽지만은 않아요', '짖음 관리가 필요합니다']) assert.ok(has(s, 'bark') && !has(s, 'quiet'), s);
+  for (const s of ['빗질과 피모 관리가 쉽다', '빗질 같은 피모 관리가 쉬운 편', '털 관리가 쉬운 편']) assert.ok(!has(s, 'brush'), s);
+  for (const s of ['피모 관리가 쉽지 않아 빗질이 필요', '털 관리가 쉽지 않다', '털 관리가 쉬운 편은 아닙니다', '빗질이 수월하지 않아요']) assert.ok(has(s, 'brush'), s);
+  // 한 문장에 둘 다 있으면 빗질을 자주 하라는 말을 따른다
+  assert.ok(has('피모 관리가 수월하고 빗질은 매일 해야 합니다', 'brush'));
+  // 집을 말한 토막만 빼고 나머지는 그대로 센다
+  assert.ok(has('활동량이 많아 활기찬 집에 잘 맞습니다', 'active'));
+});
 test('품종을 고르는 일반 조언은 바로 앞에 나온 품종의 말로 세지 않는다', () => {
   const says = (text, id) => pairs(text).out.filter((x) => x[0] === id).flatMap((x) => traitsOf(x[1], 'dog').map((t) => t.id));
   // 표가 끝난 뒤의 문단

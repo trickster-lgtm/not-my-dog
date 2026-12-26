@@ -1,17 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { merge } from '../lib/week.mjs';
+import { merge, trim } from '../lib/week.mjs';
 import { pairs, traitsOf, count } from '../lib/count.mjs';
 import { petSvg, layout } from '../lib/pet.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView } from '../lib/state.mjs';
-import { headline, notes, panel, heard, josa, first } from '../lib/page.mjs';
+import { headline, notes, panel, heard, josa, first, HEALTH } from '../lib/page.mjs';
 import { homePet, homeView, packHome, readHome, readList } from '../lib/home.mjs';
 import { ABOUT } from '../lib/breeds.mjs';
 
 const D = JSON.parse(await readFile('data/breeds.json', 'utf8'));
 D.mixed = JSON.parse(await readFile('data/mixed.json', 'utf8'));
 const poodle = D.breeds.find((b) => b.id === 'poodle');
+// 어느 주까지의 표만 더한 자료. 새 주가 와도 답이 바뀌지 않아 규칙을 재는 데 쓴다.
+// 새 주가 오면 옛 주의 문장은 줄어드므로, 문장은 같은 것 하나로 채워 센 수에만 기댄다
+const until = async (day) => {
+  const weeks = await Promise.all((await readdir('data/weeks')).filter((f) => f.slice(0, 10) <= day).map(async (f) => JSON.parse(await readFile(`data/weeks/${f}`, 'utf8'))));
+  for (const w of weeks) for (const b of Object.values(w.breeds)) for (const t of Object.values(b.traits)) t.quotes = [{ ai: 'Gemini', slug: Object.keys(t.n)[0], sentence: '보기' }];
+  return merge(weeks);
+};
 const ids = (s, k = 'dog') => traitsOf(s, k).map((t) => t.id);
 
 test('반대로 쓴 말은 세지 않는다', () => {
@@ -93,9 +100,17 @@ test('설명 줄의 이름표나 견준 이름 때문에 품종의 말을 잃거
   assert.ok(!ids('동글동글한 하이바 미용 스타일로 유명합니다').includes('brush'));
   assert.ok(ids('활동적이고 사람과의 교감을 좋아합니다').join() === 'active,people');
 });
-test('묻는 말에 따라 걱정이 뒤바뀌는 품종은 그 걱정부터 연다', () => {
-  assert.ok(D.duo);
-  assert.ok([D.duo.up.id, D.duo.down.id].includes(first(D.breeds.find((b) => b.id === D.duo.breed))));
+test('묻는 말에 따라 걱정이 뒤바뀌는 품종은 그 걱정부터 연다', async () => {
+  const old = await until('2026-12-20');
+  assert.equal(old.duo.breed, 'maltese');
+  assert.equal(first(old.breeds.find((b) => b.id === 'maltese')), 'bark');
+});
+test('지금 자료에서도 뒤바뀌는 걱정부터 연다', (t) => {
+  const b = D.duo && D.breeds.find((x) => x.id === D.duo.breed);
+  const turn = b ? b.traits.filter((x) => x.split && [D.duo.up.id, D.duo.down.id].includes(x.id) && !HEALTH.includes(x.id)).map((x) => x.id) : [];
+  // 새 주가 더해져 뒤바뀌는 품종이 없어져도 틀린 자료가 아니다. 배포를 멈추지 않고 까닭만 남긴다
+  if (!turn.length) return t.skip(b ? `${b.name}의 뒤바뀌는 걱정이 처음 열 수 있는 말이 아님` : `${D.to} 주까지의 자료에 걱정이 뒤바뀌는 품종이 없음`);
+  assert.ok(turn.includes(first(b)));
 });
 test('한 답에 같은 말이 여러 번 나와도 한 번 센다', () => {
   const T = count([{ kind: 'dog', week: 'w', slug: 's', question: 'q', model: 'm', text: '푸들: 똑똑합니다\n푸들은 지능이 높습니다' }]);
@@ -125,8 +140,7 @@ test('인용마다 AI 이름과 질문이 붙는다', () => {
 });
 test('조사가 받침을 따른다', () => { assert.equal(josa('푸들', '은', '는'), '푸들은'); assert.equal(josa('콩이', '은', '는'), '콩이는'); });
 test('하나씩 읽고 나눈 믹스견 답 수는 그 주까지 센 수와 같다', async () => {
-  const weeks = await Promise.all((await readdir('data/weeks')).filter((f) => f.slice(0, 10) <= D.mixed.to).map(async (f) => JSON.parse(await readFile(`data/weeks/${f}`, 'utf8'))));
-  assert.equal(merge(weeks).breeds.find((b) => b.id === 'mixed').answers, D.mixed.answers);
+  assert.equal((await until(D.mixed.to)).breeds.find((b) => b.id === 'mixed').answers, D.mixed.answers);
 });
 test('저장소의 주마다의 표를 더하면 화면 자료가 된다', async () => {
   const weeks = await Promise.all((await readdir('data/weeks')).map(async (f) => JSON.parse(await readFile(`data/weeks/${f}`, 'utf8'))));
@@ -135,10 +149,21 @@ test('저장소의 주마다의 표를 더하면 화면 자료가 된다', async
   assert.deepEqual(merge(weeks), rest);
   for (const w of weeks) for (const b of Object.values(w.breeds)) for (const t of Object.values(b.traits)) assert.ok(t.quotes.length <= 3 && t.quotes.every((q) => q.sentence.length <= 74));
   const kept = weeks.flatMap((w) => Object.values(w.breeds).flatMap((b) => Object.values(b.traits).flatMap((t) => t.quotes))).length;
-  assert.equal(kept, D.breeds.reduce((n, b) => n + new Set([...b.traits, ...b.worry].flatMap((t) => t.quotes.map((q) => `${t.id}${q.week}${q.sentence}`))).size, 0));
+  assert.equal(kept, D.breeds.reduce((n, b) => n + new Set([...b.traits, ...b.worry, ...b.more].flatMap((t) => t.quotes.map((q) => `${t.id} ${q.week} ${q.ai} ${q.slug} ${q.sentence}`))).size, 0));
 });
-test('질문마다 갈린 수는 주마다의 표와 같고, 이미 물은 질문은 견주지 않는다', () => {
-  const m = D.breeds.find((b) => b.id === 'maltese').traits.find((t) => t.id === 'bark');
+test('한 AI가 두 질문에 똑같은 문장으로 답한 주가 와도 화면에 쓴 문장만 남긴다', async () => {
+  const weeks = await Promise.all((await readdir('data/weeks')).map(async (f) => JSON.parse(await readFile(`data/weeks/${f}`, 'utf8'))));
+  const w = structuredClone(weeks.at(-1));
+  w.week = '2027-01-31';
+  for (const b of Object.values(w.breeds)) b.traits = {};
+  const q = { ai: 'Claude', sentence: '정기적인 미용이 필요합니다.' };
+  w.breeds.poodle.traits.brush = { n: { 'dog-breeds-apartment-living-ko': 1, 'dog-breeds-families-ko': 1 }, ais: ['Claude'], quotes: [{ ...q, slug: 'dog-breeds-apartment-living-ko' }, { ...q, slug: 'dog-breeds-families-ko' }] };
+  const all = [...weeks, w];
+  trim(all, merge(all));
+  assert.equal(w.breeds.poodle.traits.brush.quotes.length, 1);
+});
+test('질문마다 갈린 수는 주마다의 표와 같고, 이미 물은 질문은 견주지 않는다', async () => {
+  const m = (await until('2026-12-20')).breeds.find((b) => b.id === 'maltese').traits.find((t) => t.id === 'bark');
   assert.ok(m.split.hi.n / m.split.hi.of > m.split.lo.n / m.split.lo.of);
   for (const b of D.breeds) for (const t of b.traits) if (t.split) { assert.ok(t.split.hi.of >= 20 && t.split.lo.of >= 20 && t.split.hi.n + t.split.lo.n <= t.n, `${b.name} ${t.say}`); if (t.free) assert.ok(![t.split.hi, t.split.lo].some((x) => x.about === ABOUT[t.free]), `${b.name} ${t.say}`); }
 });

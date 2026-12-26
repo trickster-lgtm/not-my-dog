@@ -28,7 +28,8 @@ export async function launch(chrome, prefix = 'tire-chrome-') {
   const clean = async () => {
     await Promise.race([gone, new Promise((r) => setTimeout(r, 5000).unref())]);
     if (proc.exitCode === null) { proc.kill(); await gone; }
-    await rm(profile, RETRY);
+    // 다른 프로그램이 폴더를 잡고 있어 못 지워도 검사 결과를 바꾸지 않는다. 끝날 때 last가 한 번 더 지운다
+    try { await rm(profile, RETRY); } catch { return; }
     process.off('exit', last);
   };
   return { proc, clean };

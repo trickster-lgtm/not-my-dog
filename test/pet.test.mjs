@@ -159,6 +159,11 @@ test('같이 살 사람이나 다른 품종을 말한 토막은 그 품종의 �
   assert.deepEqual(of('### 메인쿤\n- 튼튼해서 에너지가 넘치는 아이들과 함께 놀기에도 적합합니다.', 'mainecoon', 'cat'), []);
   assert.deepEqual(of('### 말티즈\n- 애교가 많습니다.\n- 빠삐용은 영리하고 활동량이 많습니다.', 'maltese', 'dog'), ['sweet']);
   assert.deepEqual(of('### 푸들\n- 활동량이 많아 활발한 가족에게 맞습니다.', 'poodle', 'dog'), ['active']);
+  assert.deepEqual(of('활동량이 많은 집 | 코리안숏헤어 | 개체에 따라 활동성 다양 | 놀이와 공간 확보', 'koshort', 'cat'), []);
+  assert.deepEqual(of('스탠더드 푸들: 활동량이 많은 가정에 적합하고 털 빠짐이 매우 적습니다.', 'poodle', 'dog'), ['lessshed']);
+  // 인내심은 아이 이야기가 있을 때만 아이와 잘 지낸다로 센다
+  assert.deepEqual(of('골든 리트리버: 성격이 온순하고 인내심이 강해 훈련하기 좋습니다.', 'retriever', 'dog').includes('kids'), false);
+  assert.deepEqual(of('골든 리트리버: 온순해서 아이들과 잘 지냅니다.', 'retriever', 'dog').includes('kids'), true);
   // 생김새와 허리를 다른 말로 세지 않는다
   assert.deepEqual(of('### 푸들\n- 특징: 둥글고 친근한 외모를 가졌습니다.', 'poodle', 'dog'), []);
   assert.deepEqual(of('### 웰시코기\n- 허리 디스크에 주의해야 합니다.', 'corgi', 'dog'), ['back']);

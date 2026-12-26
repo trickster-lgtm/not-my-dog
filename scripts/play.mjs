@@ -255,7 +255,7 @@ try {
     const say = ['청소기를무서워한다고함', '공만 보면 미친다', '밤에 코를 곤다']; const out = [];
     for (const b of breeds) for (const o of [...[0, 1, 2, 3].map((k) => ({ own: say.slice(0, k) })), { pick: [] }, { pick: b.worry.slice(0, 5).map((t) => t.id) }]) {
       z.innerHTML = petSvg(b, o);
-      for (const t of z.querySelectorAll('[data-t] text')) { const q = t.getBoundingClientRect(); const me = t.closest('[data-t]'); for (let i = 1; i < 10; i += 1) { const h = document.elementFromPoint(q.left + (q.width * i) / 10, q.top + q.height * 0.55)?.closest('[data-t]'); if (h && h !== me) { out.push(b.name + ' ' + t.textContent + (o.pick ? ' 물음' : ' 붙인 말 ' + o.own.length)); break; } } }
+      for (const t of z.querySelectorAll('[data-t] text')) { const q = t.getBoundingClientRect(); const me = t.closest('[data-t]'); for (let i = 0; i <= 20; i += 1) { const h = document.elementFromPoint(q.left + 1 + ((q.width - 3) * i) / 20, q.top + q.height * 0.55)?.closest('[data-t]'); if (h && h !== me) { out.push(b.name + ' ' + t.textContent + (o.pick ? ' 물음' : ' 붙인 말 ' + o.own.length)); break; } } }
     }
     z.remove(); return [...new Set(out)];
   })()`);

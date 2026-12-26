@@ -64,6 +64,39 @@ test('여러 품종이나 고르는 방법을 말한 문장은 앞 품종의 말
   assert.deepEqual(ids('분리불안과 건강 문제는 품종 선택 시 고려해야 함', 'cat'), []);
   assert.deepEqual(ids('활발하게 뛰어놀기보다 곁에 누워 있는 것을 좋아합니다', 'cat').filter((t) => t === 'active'), []);
 });
+test('여러 품종을 묶어 한 말은 이름이 나온 품종마다 센다', () => {
+  const says = (text, id, kind = 'dog') => pairs(text).out.filter((x) => x[0] === id).flatMap((x) => traitsOf(x[1], kind).map((t) => t.id));
+  const both = '말티즈와 비숑 프리제는 털 관리 부담이 적은 편이지만, 짖음과 분리 불안 가능성을 함께 고려해야 합니다.';
+  for (const id of ['maltese', 'bichon']) assert.ok(says(both, id).includes('alone'), id);
+  assert.ok(says('분리불안: 비숑·말티즈 등은 혼자 있는 시간이 길면 스트레스 받을 수 있음', 'bichon').includes('alone'));
+  assert.ok(says('시추·비숑 → 더위에 약할 수 있어 여름철 실내 온도 관리 필요', 'bichon').includes('heat'));
+  assert.ok(says('말티즈는 애교가 많고, 비숑은 털이 덜 빠지지만 모두 짖음이나 분리불안도 주의해야 합니다.', 'bichon').includes('alone'));
+  // 하나씩 짚은 말은 서로 섞지 않는다
+  const each = '말티즈는 슬개골 탈구와 눈물 자국을, 비숑은 피부 알레르기를, 시츄는 각막 상처를 살펴볼 수 있습니다.';
+  assert.ok(says(each, 'maltese').includes('tears'));
+  assert.deepEqual(says(each, 'bichon'), []);
+  // 이름을 나란히 적은 제목 아래의 설명은 둘 다의 말이고, 두 품종을 섞은 개의 설명은 어느 쪽 말도 아니다
+  const head = '### 말티즈 / 푸들\n- 성격: 푸들은 지능이 매우 높음.\n- 참고 사항: 분리불안이 생기지 않도록 교육이 중요합니다.';
+  for (const id of ['maltese', 'poodle']) assert.ok(says(head, id).includes('alone'), id);
+  assert.deepEqual(says('### 말티푸 (말티즈 + 푸들)\n- 특징: 성격이 온순하고 애교가 많습니다.', 'maltese'), []);
+});
+test('설명 줄의 이름표나 견준 이름 때문에 품종의 말을 잃거나 바꾸지 않는다', () => {
+  const says = (text, id, kind = 'dog') => pairs(text).out.filter((x) => x[0] === id).flatMap((x) => traitsOf(x[1], kind).map((t) => t.id));
+  assert.ok(says('#### 말티즈\n- 체구: 작은 편입니다.\n- 모질: 흰 털이라 눈물 자국이 잘 보입니다.', 'maltese').includes('tears'));
+  const like = '#### 비숑 프리제\n- 장점: 푸들과 마찬가지로 털 빠짐이 매우 적습니다.\n- 주의점: 주기적인 빗질이 필요합니다.';
+  assert.deepEqual(says(like, 'poodle'), []);
+  assert.deepEqual(says(like, 'bichon'), ['lessshed', 'brush']);
+  const alike = '#### 비숑 프리제\n- 특징: 푸들과 비슷하게 곱슬거리는 털을 가졌습니다.\n- 장점: 성격이 매우 유순합니다.';
+  assert.deepEqual(says(alike, 'poodle'), []);
+  assert.deepEqual(says(alike, 'bichon'), ['mild']);
+  assert.ok(!ids('푸들·말티즈는 더위에 비교적 강하고').includes('heat'));
+  assert.ok(!ids('동글동글한 하이바 미용 스타일로 유명합니다').includes('brush'));
+  assert.ok(ids('활동적이고 사람과의 교감을 좋아합니다').join() === 'active,people');
+});
+test('묻는 말에 따라 걱정이 뒤바뀌는 품종은 그 걱정부터 연다', () => {
+  assert.ok(D.duo);
+  assert.ok([D.duo.up.id, D.duo.down.id].includes(first(D.breeds.find((b) => b.id === D.duo.breed))));
+});
 test('한 답에 같은 말이 여러 번 나와도 한 번 센다', () => {
   const T = count([{ kind: 'dog', week: 'w', slug: 's', question: 'q', model: 'm', text: '푸들: 똑똑합니다\n푸들은 지능이 높습니다' }]);
   assert.equal(T.poodle.traits.smart.length, 1);

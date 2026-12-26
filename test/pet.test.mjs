@@ -151,15 +151,13 @@ test('저장소의 주마다의 표를 더하면 화면 자료가 된다', async
   const kept = weeks.flatMap((w) => Object.values(w.breeds).flatMap((b) => Object.values(b.traits).flatMap((t) => t.quotes))).length;
   assert.equal(kept, D.breeds.reduce((n, b) => n + new Set([...b.traits, ...b.worry, ...b.more].flatMap((t) => t.quotes.map((q) => `${t.id} ${q.week} ${q.ai} ${q.slug} ${q.sentence}`))).size, 0));
 });
-test('한 AI가 두 질문에 똑같은 문장으로 답한 주가 와도 화면에 쓴 문장만 남긴다', async () => {
-  const weeks = await Promise.all((await readdir('data/weeks')).map(async (f) => JSON.parse(await readFile(`data/weeks/${f}`, 'utf8'))));
-  const w = structuredClone(weeks.at(-1));
-  w.week = '2027-01-31';
+test('한 AI가 두 질문에 똑같은 문장으로 답해도 화면에 쓴 문장만 남긴다', async () => {
+  // 쌓이는 자료에 기대지 않게 이 한 주만으로 잰다
+  const w = JSON.parse(await readFile('data/weeks/2026-12-20.json', 'utf8'));
   for (const b of Object.values(w.breeds)) b.traits = {};
   const q = { ai: 'Claude', sentence: '정기적인 미용이 필요합니다.' };
   w.breeds.poodle.traits.brush = { n: { 'dog-breeds-apartment-living-ko': 1, 'dog-breeds-families-ko': 1 }, ais: ['Claude'], quotes: [{ ...q, slug: 'dog-breeds-apartment-living-ko' }, { ...q, slug: 'dog-breeds-families-ko' }] };
-  const all = [...weeks, w];
-  trim(all, merge(all));
+  trim([w], merge([w]));
   assert.equal(w.breeds.poodle.traits.brush.quotes.length, 1);
 });
 test('질문마다 갈린 수는 주마다의 표와 같고, 이미 물은 질문은 견주지 않는다', async () => {

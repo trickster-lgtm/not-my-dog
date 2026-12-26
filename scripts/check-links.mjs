@@ -24,7 +24,7 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     if (!set.has(p) || !(await stat(path.join(root, p))).isFile()) bad.push(`${f}: ${url}`);
   }
   const og = /<meta property="og:image" content="https?:\/\/[^"]*\/(og\/[^"?]+)[^"]*"/.exec(html)?.[1];
-  if (og && !set.has(og)) bad.push(`${f}: 공유 그림 ${og}이 없음`);
+  if (og && !set.has(og)) bad.push(`${f}: 공유 그림 ${og}이 없음. npm run og를 먼저 돌려야 함`);
 }
 console.log(`페이지 ${titles.size}장, 안쪽 링크 ${links}개, 문제 ${bad.length}건`);
 bad.slice(0, 20).forEach((b) => console.log('문제:', b));

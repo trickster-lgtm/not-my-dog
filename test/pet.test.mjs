@@ -154,6 +154,16 @@ test('품종을 고르는 일반 조언은 바로 앞에 나온 품종의 말로
   assert.deepEqual(says('- 특징: 봉제 인형처럼 생긴 비숑 프리제의 대표 모습입니다.\n- 관리: 매일 빗질을 해야 합니다.', 'bichon'), ['brush']);
 });
 
+test('같이 살 사람이나 다른 품종을 말한 토막은 그 품종의 말로 세지 않는다', () => {
+  const of = (t, id, kind) => pairs(t).out.filter(([x]) => x === id).flatMap(([, s]) => traitsOf(s, kind).map((x) => x.id));
+  assert.deepEqual(of('### 메인쿤\n- 튼튼해서 에너지가 넘치는 아이들과 함께 놀기에도 적합합니다.', 'mainecoon', 'cat'), []);
+  assert.deepEqual(of('### 말티즈\n- 애교가 많습니다.\n- 빠삐용은 영리하고 활동량이 많습니다.', 'maltese', 'dog'), ['sweet']);
+  assert.deepEqual(of('### 푸들\n- 활동량이 많아 활발한 가족에게 맞습니다.', 'poodle', 'dog'), ['active']);
+  // 생김새와 허리를 다른 말로 세지 않는다
+  assert.deepEqual(of('### 푸들\n- 특징: 둥글고 친근한 외모를 가졌습니다.', 'poodle', 'dog'), []);
+  assert.deepEqual(of('### 웰시코기\n- 허리 디스크에 주의해야 합니다.', 'corgi', 'dog'), ['back']);
+});
+
 test('데려온 뒤의 답과 친구가 해 준 답을 주소에 싣고 그대로 읽는다', () => {
   const b = D.breeds.find((x) => x.id === 'bichon');
   const ids = ['joints', 'alone'];

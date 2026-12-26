@@ -9,10 +9,11 @@ const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
 export function serve(dir, port = 0) {
   const base = path.resolve(dir);
   const server = createServer(async (req, res) => {
-    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (p.endsWith('/')) p += 'index.html';
-    const file = path.join(base, p);
     try {
+      let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      if (!p.endsWith('/') && !path.extname(p)) { res.writeHead(301, { location: `${p}/` }).end(); return; }
+      if (p.endsWith('/')) p += 'index.html';
+      const file = path.join(base, p);
       if (!file.startsWith(base + path.sep)) throw new Error('바깥');
       const body = await readFile(file);
       res.writeHead(200, { 'content-type': TYPE[path.extname(file)] ?? 'application/octet-stream' }).end(body);

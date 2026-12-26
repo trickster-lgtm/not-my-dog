@@ -4,11 +4,13 @@ import { homeView, packHome, readHome, homePet, homeVet, homeForm, writeTitle, r
 import { store, share } from './lib/store.mjs';
 
 const $ = (s) => document.querySelector(s);
+// 자료가 늦으면 까닭을 적는다. 링크가 빈 것처럼 보이지 않게 한다
+const slow = setTimeout(() => { $('#list').innerHTML = '<p class="notice" role="status">자료를 받는 데 시간이 걸리고 있어. 다 받으면 바로 보여.</p>'; }, 2500);
 const D = await fetch('../breeds.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => {
   $('#do').innerHTML = `<p class="notice" role="status">${navigator.onLine ? '자료를 받지 못했어.' : '인터넷이 끊겨서 자료를 받지 못했어.'}</p><button type="button" class="go" id="retry">다시 받기</button>`;
   $('#retry').addEventListener('click', () => location.reload());
   throw e;
-});
+}).finally(() => { clearTimeout(slow); $('#list').innerHTML = ''; });
 
 // 답해 준 친구가 연 화면
 function read({ b, s, who, from }) {
@@ -67,6 +69,7 @@ function write(b0) {
 }
 
 const now = readHome(D, location.hash);
-if (now?.s) read(now); else if (now) write(now.b);
+if (now?.torn) $('#do').innerHTML = '<p>링크가 잘려서 답을 읽지 못했어. 친구에게 다시 보내 달라고 해 줘.</p>';
+else if (now?.s) read(now); else if (now) write(now.b);
 addEventListener('hashchange', () => location.reload());
 document.documentElement.dataset.ready = '1';

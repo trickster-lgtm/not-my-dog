@@ -1,8 +1,8 @@
 import { petSvg } from './lib/pet.mjs';
 import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, since, heard, letter, first, esc, pet, josa, still, fit } from './lib/page.mjs';
-import { pack, unpack, tidy, packAsk, readAsk, askView, text, FURS } from './lib/state.mjs';
+import { pack, unpack, tidy, packAsk, readAsk, askView, askable, text, FURS } from './lib/state.mjs';
 import { MOST, merge, packGang, gangName } from './lib/gang.mjs';
-import { store, newKey, myKey, ours, gangs, loadGang, saveGang, share } from './lib/store.mjs';
+import { store, newKey, myKey, ours, turn, settle, gangs, loadGang, saveGang, share } from './lib/store.mjs';
 
 const $ = (s) => document.querySelector(s);
 const base = document.body.dataset.base;
@@ -16,22 +16,26 @@ const D = await fetch(`${base}breeds.json`).then((r) => { if (!r.ok) throw new E
 });
 clearTimeout(slow);
 const B = D.breeds.find((x) => x.id === document.body.dataset.breed);
-const ask = readAsk(B, location.hash); // 물음이나 답이 실린 주소로 들어왔는지
+// 물음이나 답이 실린 주소로 들어왔는지. 답이 잘려 못 읽으면 물음으로도 보지 않는다
+const ask = /[#&][mo]=/.test(location.hash) && !unpack(B, location.hash) ? null : readAsk(B, location.hash);
 let b = ask ? askView(B, ask.ids) : B;
 const KEY = `pet:${b.id}`;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const load = () => { try { return tidy(b, JSON.parse(localStorage.getItem(KEY))); } catch { return tidy(b, null); } };
+if (!store.get('join') && !history.state?.join) settle(B.id);
+const load = () => tidy(b, store.json(KEY));
 const HEARD = `heard:${b.id}`;
-const friends = () => { try { return JSON.parse(localStorage.getItem(HEARD) ?? '[]').map((h) => unpack(B, h)).filter(Boolean); } catch { return []; } };
-// 받은 그림은 이 기기에 모은다. 같은 주소를 다시 열거나 같은 집이 고쳐 보내도 한 번만 센다
+const letters = () => { const l = store.json(HEARD); return Array.isArray(l) ? l : []; };
+const friends = () => letters().map((h) => unpack(B, h)).filter(Boolean);
+// 받은 그림은 이 기기에 모은다. 같은 주소를 다시 열거나 같은 집이 같은 이름으로 고쳐 보내도 한 번만 센다
 function keep(h, key) {
   const of = (x, n) => new URLSearchParams(x.replace(/^#/, '')).get(n);
   const line = key ? `${h}&k=${key}` : h;
-  try { const l = JSON.parse(localStorage.getItem(HEARD) ?? '[]'); if (!l.includes(line)) localStorage.setItem(HEARD, JSON.stringify([...l.filter((x) => !(key && of(x, 'k') === key && of(x, 'q') === of(h, 'q'))), line].slice(-12))); } catch { /* 저장이 막힌 브라우저 */ }
+  const same = (x) => key && (x === h || (of(x, 'k') === key && of(x, 'q') === of(h, 'q') && of(x, 'n') === of(h, 'n')));
+  if (!letters().includes(line)) store.set(HEARD, JSON.stringify([...letters().filter((x) => !same(x)), line].slice(-12)));
 }
 // 물음에 적던 답은 새로 고쳐도 남게 물음마다 따로 둔다
 const REPLY = ask ? `reply:${B.id}:${packAsk(ask)}` : '';
-const save = () => { if (b.asked) { if (asked) store.set(REPLY, JSON.stringify(s)); return; } try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 저장이 막힌 브라우저 */ } };
+const save = () => { if (!b.asked) store.set(KEY, JSON.stringify(s)); else if (asked) store.set(REPLY, JSON.stringify(s)); };
 
 const got = unpack(B, location.hash);
 // 받은 개에 붙은 이름표. 내가 고친 개를 다시 연 것이면 친구 답으로 세지 않는다
@@ -44,28 +48,26 @@ const self = Boolean(got) && ours(B.id, gotKey);
 if (got && !self) keep(pack(b, got, ask), gotKey);
 const asked = ask && !got;
 let s = got ?? (asked ? tidy(b, store.json(REPLY)) : load());
-const torn = !got && !ask && /[#&][moq]=/.test(location.hash);
+let torn = !got && !ask && /[#&][moq]=/.test(location.hash);
 // 데려오기 전인 사람이 고른 물음
 const PICK = `ask:${B.id}`;
-let pick = { ids: [], name: '' };
-try { pick = readAsk(B, localStorage.getItem(PICK)) ?? pick; } catch { /* 저장이 막힌 브라우저 */ }
+const pick = readAsk(B, store.get(PICK)) ?? { ids: [], name: '' };
+pick.ids = pick.ids.filter((id) => B.worry.some((t) => t.id === id));
 let mode = got ? 'got' : 'cut';
 let open = first(b, s.marks);
 let k = 0;
 // 이 품종을 지난번에 언제까지의 답으로 보았는지 남겨 두고, 새 주가 더해졌으면 그 차이를 보인다
 const SEEN = `seen:${B.id}`;
-let seen = null;
-try { seen = JSON.parse(localStorage.getItem(SEEN)); } catch { /* 저장이 막힌 브라우저 */ }
+const seen = store.json(SEEN);
 // 소식이 나오는 화면을 그렸을 때만 본 것으로 적는다. 친구 링크를 먼저 열어도 놓치지 않는다
-function saw() { try { localStorage.setItem(SEEN, JSON.stringify({ to: D.to, answers: B.answers, n: Object.fromEntries([...B.worry, ...B.traits].map((t) => [t.id, t.n])) })); } catch { /* 저장이 막힌 브라우저 */ } }
+const saw = () => store.set(SEEN, JSON.stringify({ to: D.to, answers: B.answers, n: Object.fromEntries([...B.worry, ...B.traits].map((t) => [t.id, t.n])) }));
 
 const left = () => b.traits.filter((t) => !s.marks[t.id]).length;
 const page = (id) => new URL(`${base}${id}/`, location.href.split('#')[0]).href;
 const link = () => `${page(b.id)}${pack(b, s, asked ? ask : null)}&k=${myKey(B.id)}`;
 // 친구네 개들 옆에 세우러 온 길이면 그 모임
-// 저장이 막힌 브라우저에서는 이 화면에 있는 동안만 기억한다
-let joined = null;
-if (history.state?.join && !got) store.set('join', history.state.join);
+// 세우고 나서 뒤로 돌아온 화면이면 방금 세운 그 모임. 이 화면에서만 쓰고 남기지 않는다
+let joined = got ? null : loadGang(D, history.state?.join);
 const party = () => loadGang(D, store.get('join')) ?? joined;
 const beside = (g) => (g.dogs.length > 1 ? gangName(D, g) : `${gangName(D, g)} 옆`);
 
@@ -116,7 +118,7 @@ function after() {
   const done = b.traits.length - left();
   if (mode === 'cut') {
     const news = torn ? '<p class="n">링크가 잘려서 읽지 못했어. 친구에게 다시 보내 달라고 해 줘.</p>' : asked ? '' : since(D, B, seen, { cut: Object.keys(s.marks).filter((id) => s.marks[id] === 'no'), name: s.name });
-    if (!b.traits.length) return `${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}${way()}`;
+    if (!b.traits.length) return `${torn ? news : ''}${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}${way()}`;
     return done ? `${news}<p class="n">${b.traits.length}가지 중 ${done}가지를 골랐어. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${way()}${askFriend()}` : news + way() + askFriend();
   }
   if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="보기: 콩이"></div></div>${b.asked ? '' : `<div class="own"><p><b>우리 ${pet(b)} 털색</b></p><div class="furs">${Object.entries(FURS).map(([id, name]) => `<button type="button" data-fur="${id}" aria-pressed="${s.fur === id}">${name}</button>`).join('')}</div></div>`}${b.traits.length && !asked ? ownForm() : ''}${asked ? `<button type="button" class="go" data-send>${esc(ask.name || '물어본 친구')}에게 보내기</button>` : party()?.dogs.length ? `<button type="button" class="go" data-stand>${esc(beside(party()))}에 세우기</button><button type="button" class="go alt" data-send>우리 ${pet(b)}만 보내기</button>` : `<button type="button" class="go" data-send>친구에게 보내기</button><button type="button" class="go alt" data-stand>친구네 ${b.kind === 'cat' ? '고양이들' : '개들'}과 나란히 세우기</button>`}<div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
@@ -202,22 +204,24 @@ const did = () => {
 };
 const send = () => share(asked ? link() : `${link()}&g=${room()}`, `${s.name ? `${s.name}네` : '우리 집'} ${josa(b.name, '이야', '야')}. ${did()}`, '#say');
 const askNow = () => share(`${page(B.id)}${packAsk(pick)}`, $('#letter').value.trim(), '#asksay');
-function savePick() { try { localStorage.setItem(PICK, packAsk(pick)); } catch { /* 저장이 막힌 브라우저 */ } }
+const savePick = () => store.set(PICK, packAsk(pick));
 // 고쳐 적은 글이 있으면 그 글은 두고 더하거나 뺀 물음의 줄만 바꾼다
 let note = null;
-function relist(id) {
+// at: 뺀 물음이 몇째였는지. 새로 고른 것이면 -1
+function relist(id, at) {
   if (!pick.ids.length) note = null;
   if (note === null) return;
-  const { how } = B.worry.find((t) => t.id === id);
-  const l = note.split('\n').filter((x) => !x.includes(how));
-  if (pick.ids.includes(id)) l.push(`0. ${how}`);
-  let i = 0;
-  note = l.map((x) => (/^\d+\. /.test(x) ? x.replace(/^\d+/, () => { i += 1; return i; }) : x)).join('\n');
+  const { how } = askable(B).find((t) => t.id === id);
+  const l = note.split('\n');
+  const numbered = (x) => /^[1-5]\. /.test(x);
+  if (at < 0) l.splice(l.reduce((p, x, i) => (numbered(x) ? i + 1 : p), l.length), 0, `1. ${how}`);
+  else { const i = l.findIndex((x) => x.includes(how)); const j = i < 0 ? l.findIndex((x) => x.startsWith(`${at + 1}. `)) : i; if (j >= 0) l.splice(j, 1); }
+  let n = 0;
+  note = l.map((x) => (numbered(x) ? `${n += 1}${x.slice(1)}` : x)).join('\n');
 }
 function toggle(id) {
-  const n = pick.ids.length;
-  if (pick.ids.includes(id)) pick.ids = pick.ids.filter((x) => x !== id); else if (pick.ids.length < 5) pick.ids.push(id);
-  if (pick.ids.length !== n) relist(id);
+  const at = pick.ids.indexOf(id);
+  if (at < 0 && pick.ids.length < 5) { pick.ids.push(id); relist(id, at); } else if (at >= 0) { pick.ids.splice(at, 1); relist(id, at); }
   open = id; savePick(); draw();
 }
 
@@ -246,6 +250,7 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-t],button');
   if (!t) return;
   const d = t.dataset;
+  if (!d.t) torn = false;
   if (mode === 'ask' && d.t) { toggle(d.t); return; }
   if (d.tab) { if (location.hash) history.replaceState(null, '', location.pathname); if (got) { b = B; s = load(); } mode = d.tab; open = mode === 'ask' ? null : first(b, s.marks); draw(); scrollTo({ top: 0 }); return; }
   if (d.t && b.traits.some((x) => x.id === d.t)) { if (mode === 'cut') { open = d.t; k = 0; draw(); } return; }
@@ -257,7 +262,10 @@ document.addEventListener('click', (e) => {
   else if ('stand' in d) stand();
   else if ('askfriend' in d) askNow();
   else if ('png' in d) png();
-  else if ('mine' in d) { if (got && !b.asked && !self) { const g = merge(loadGang(D, gotRoom), { id: gotRoom ?? newKey(), dogs: [{ key: gotKey ?? newKey(), breed: B.id, ...got }] }); saveGang(g); store.set('join', g.id); joined = g; } history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = first(b, s.marks); draw(); scrollTo({ top: 0 }); }
+  else if ('mine' in d) { if (got && !b.asked && !self) { const g = merge(loadGang(D, gotRoom), { id: gotRoom ?? newKey(), dogs: [{ key: gotKey ?? newKey(), breed: B.id, ...got }] }); saveGang(g); store.set('join', g.id); }
+    // 앞서 고친 다른 한 마리의 그림이면 그 개를 꺼내 고친다
+    if (self && !b.asked) { turn(B.id, gotKey, JSON.stringify(got)); if (loadGang(D, gotRoom)?.dogs.some((x) => x.key !== gotKey)) store.set('join', gotRoom); }
+    history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = first(b, s.marks); draw(); scrollTo({ top: 0 }); }
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.t) { e.preventDefault(); const id = e.target.dataset.t; e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); $(`#pet [data-t="${id}"]`)?.focus(); }
@@ -274,16 +282,23 @@ document.addEventListener('input', (e) => {
   $('#panel').innerHTML = notes(b, s, mode, pick.ids.length > 0);
 });
 // 글쇠로 품종을 훑을 때는 넘어가지 않고, Enter를 누르거나 칸을 떠날 때 넘어간다
+// 목록을 펼쳐 놓고 고르는 글쇠(맥은 화살표도)면 고른 때 바로 넘어간다
 let keyed = false;
+const MAC = /Mac/.test(navigator.platform);
 const leave = (e) => { if (e.target.id === 'breed' && e.target.value !== B.id) location.href = page(e.target.value); };
-document.addEventListener('keydown', (e) => { if (e.target.id !== 'breed') return; keyed = e.key !== 'Enter'; if (!keyed) leave(e); });
+document.addEventListener('keydown', (e) => { if (e.target.id !== 'breed') return; keyed = !(MAC || e.altKey || ['Enter', ' ', 'F4'].includes(e.key)); if (e.key === 'Enter') leave(e); });
 document.addEventListener('pointerdown', () => { keyed = false; });
 document.addEventListener('change', (e) => { if (!keyed) leave(e); });
 document.addEventListener('focusout', leave);
-// 뒤로 돌아온 화면은 앞서 고르던 값이 남아 그림과 어긋날 수 있으므로 다시 연다
-addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+// 뒤로 돌아온 화면은 품종 칸에 떠날 때 고른 값이 남아 있으므로 다시 그린다. 다른 화면에서 이 개를 고쳤으면 다시 연다
+addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  if (mode !== 'got' && !b.asked && JSON.stringify(load()) !== JSON.stringify(s)) { location.reload(); return; }
+  if (!got) joined = loadGang(D, history.state?.join);
+  draw();
+});
 // 다른 탭에서 고친 것을 따라간다
-addEventListener('storage', (e) => { if (e.key === KEY && !b.asked && (mode === 'cut' || mode === 'done') && document.activeElement?.tagName !== 'INPUT') { s = load(); draw(); } });
+addEventListener('storage', (e) => { if (e.key !== KEY || b.asked || mode === 'got') return; s = load(); if (!/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) draw(); });
 addEventListener('hashchange', () => location.reload());
 draw();
 document.documentElement.dataset.ready = '1';

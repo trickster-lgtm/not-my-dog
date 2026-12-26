@@ -3,7 +3,7 @@ import { esc, josa } from './lib/page.mjs';
 import { pack, tidy } from './lib/state.mjs';
 import { MOST, packGang, readGang, merge, gangName, gangTitle, gangFact, gangList, hasHealth, animal } from './lib/gang.mjs';
 import { fit } from './lib/page.mjs';
-import { store, newKey, myKey, ours, another, gangs, loadGang, saveGang, share } from './lib/store.mjs';
+import { store, newKey, myKey, ours, turn, pets, settle, gangs, loadGang, saveGang, share } from './lib/store.mjs';
 
 const $ = (s) => document.querySelector(s);
 // 자료가 늦으면 까닭을 적는다. 링크가 빈 것처럼 보이지 않게 한다
@@ -15,7 +15,12 @@ const D = await fetch('../breeds.json').then((r) => { if (!r.ok) throw new Error
 }).finally(() => { clearTimeout(slow); $('#list').innerHTML = ''; });
 const B = (id) => D.breeds.find((b) => b.id === id);
 // 이 기기에서 고친 개. 고른 말이나 붙인 말이 있는 것만
-const mine = () => D.breeds.map((b) => ({ key: myKey(b.id, false), breed: b.id, ...tidy(b, store.json(`pet:${b.id}`)) })).filter((d) => Object.keys(d.marks).length || d.own.length);
+const mine = () => D.breeds.flatMap((b) => pets(b.id).map(({ key, pet }) => ({ key, breed: b.id, ...tidy(b, pet) }))).filter((d) => Object.keys(d.marks).length || d.own.length);
+
+// 여기로 돌아왔으면 넣으러 가던 길은 끝난 것이다
+store.set('join', null);
+for (const b of D.breeds) settle(b.id);
+addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
 const now = readGang(D, location.hash);
 const id = now?.id ?? gangs()[0] ?? newKey();
@@ -38,10 +43,10 @@ function draw(word = '', fresh = []) {
   const wait = own.filter((d) => !here.some((x) => x.key === d.key)).slice(0, 3);
   const some = here.length || wait.length;
   $('#title').innerHTML = g.dogs.length ? gangTitle(D, g, here.length > 0, fresh) : '친구네 개들과<br>나란히 세워 봐';
-  $('#list').innerHTML = g.dogs.length ? gangList(D, g, (d) => `../${d.breed}/${pack(B(d.breed), d)}&k=${d.key}`, fresh) : '';
+  $('#list').innerHTML = g.dogs.length ? gangList(D, g, (d) => `../${d.breed}/${pack(B(d.breed), d)}&k=${d.key}&g=${g.id}`, fresh) : '';
   const kinds = [['dog', '개'], ['cat', '고양이']].map(([k, n]) => `<optgroup label="${n}">${D.breeds.filter((b) => b.kind === k).map((b) => `<option value="${b.id}">${esc(b.name)}</option>`).join('')}</optgroup>`).join('');
   const add = g.dogs.length >= MOST ? `<p class="n">${MOST}마리까지 설 수 있어. 한 마리를 빼면 새로 넣을 수 있어.</p>`
-    : `${wait.map((d) => `<button type="button" class="go${here.length ? ' alt' : ''}" data-add="${d.breed}">${esc(d.name || `우리 집 ${B(d.breed).name}`)} 넣기</button>`).join('')}<div class="own"><label for="kind">${some ? '우리 집에 한 마리 더 있으면' : '우리 집 개나 고양이 품종'}</label><div class="row"><select id="kind"><option value="">품종 고르기</option>${kinds}</select><button type="button" data-go${some ? '' : ' class="red"'}>${some ? '넣기' : '넣으러 가기'}</button></div></div>`;
+    : `${wait.map((d) => `<button type="button" class="go${here.length ? ' alt' : ''}" data-add="${d.key}">${esc(d.name || `우리 집 ${B(d.breed).name}`)} 넣기</button>`).join('')}<div class="own"><label for="kind">${some ? '우리 집에 한 마리 더 있으면' : '우리 집 개나 고양이 품종'}</label><div class="row"><select id="kind"><option value="">품종 고르기</option>${kinds}</select><button type="button" data-go${some ? '' : ' class="red"'}>${some ? '넣기' : '넣으러 가기'}</button></div></div>`;
   const send = g.dogs.length ? `<button type="button" class="go${here.length ? '' : ' alt'}" data-send>친구들에게 보내기</button><p class="n">링크에는 이름, 품종, 털색, 고른 말, 붙인 말이 담겨. 링크를 가진 사람은 누구나 볼 수 있어.</p>` : '';
   $('#do').innerHTML = `${g.dogs.length ? gangFact(D, g) : '<p>우리 개에게 안 맞는 AI의 말을 깎고, 그 그림을 친구네 개 옆에 세우는 곳이야. 품종부터 골라 줘.</p>'}${hasHealth(g) ? '<p class="n">관절이나 허리, 심장, 호흡은 수의사한테 물어봐.</p>' : ''}<p class="n" id="say" role="status">${word}</p>${here.length ? send + add : add + send}${g.dogs.length > 1 ? '<button type="button" data-png>그림 저장</button>' : ''}`;
   const rest = gangs().filter((x) => x !== g.id).map((x) => loadGang(D, x)).filter((x) => x?.dogs.length);
@@ -104,9 +109,8 @@ document.addEventListener('click', (e) => {
     keep();
     draw(`${esc(josa(gone.name || B(gone.breed).name, '을', '를'))} 이 화면에서 뺐어. 이미 보낸 링크에는 그대로 있어.`);
   } else if (d.add) {
-    const key = myKey(d.add);
-    store.set(`out:${id}`, JSON.stringify(outs().filter((x) => x !== key)));
-    g = merge(g, { id, dogs: [mine().find((x) => x.breed === d.add)] });
+    store.set(`out:${id}`, JSON.stringify(outs().filter((x) => x !== d.add)));
+    g = merge(g, { id, dogs: [mine().find((x) => x.key === d.add)] });
     keep();
     draw();
     scrollTo({ top: 0 });
@@ -114,7 +118,7 @@ document.addEventListener('click', (e) => {
     const kind = $('#kind').value;
     if (!kind) { $('#kind').focus(); $('#say').textContent = '품종을 먼저 골라 줘.'; return; }
     // 이미 서 있는 내 개와 같은 품종이면 새 개로 시작한다
-    if (g.dogs.some((x) => x.key === myKey(kind, false))) another(kind);
+    if (g.dogs.some((x) => x.key === myKey(kind, false))) turn(kind);
     store.set('join', id);
     location.href = `../${kind}/`;
   } else if ('send' in d) {

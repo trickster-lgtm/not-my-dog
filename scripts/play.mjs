@@ -247,8 +247,19 @@ try {
   await up();
   check('고양이만 있는 모임에 개를 세우라고 하지 않음', !(await text('#title')).includes('개를'), await text('#title'));
   await fresh('maltese/'); await tap('[data-mark=no]'); await sleep(700); await tap('[data-finish]'); await fill('#own', '청소기를 무서워한다'); await tap('[data-own]');
-  const over = await c.evaluate(`(() => { const box = (q) => [...document.querySelectorAll(q)].map((e) => e.getBoundingClientRect()); const own = box('#pet [data-t=own0] text'); const rest = box('#pet [data-t]:not([data-t=own0]) text'); return own.length ? own.flatMap((x) => rest.filter((y) => x.left < y.right - 2 && y.left < x.right - 2 && x.top < y.bottom - 4 && y.top < x.bottom - 4)).length : -1; })()`);
-  check('깎고 나서 붙인 말의 글자가 다른 글자와 겹치지 않음', over === 0, over);
+  check('깎고 나서도 말을 붙일 수 있음', (await count('#pet [data-t=own0]')) === 1, await text('#panel'));
+  // 어느 품종이든 붙인 말 0개부터 3개까지, 물어볼 말을 고르는 그림까지 글자가 다른 뭉치에 가려지지 않는지 잰다
+  const hid = await c.evaluate(`(async () => {
+    const { petSvg } = await import('${site.url}lib/pet.mjs'); const { breeds } = await (await fetch('${site.url}breeds.json')).json();
+    const z = document.createElement('div'); z.style.cssText = 'position:fixed;left:0;top:0;width:390px;z-index:9;background:#fff'; document.body.append(z);
+    const say = ['청소기를무서워한다고함', '공만 보면 미친다', '밤에 코를 곤다']; const out = [];
+    for (const b of breeds) for (const o of [...[0, 1, 2, 3].map((k) => ({ own: say.slice(0, k) })), { pick: [] }, { pick: b.worry.slice(0, 5).map((t) => t.id) }]) {
+      z.innerHTML = petSvg(b, o);
+      for (const t of z.querySelectorAll('[data-t] text')) { const q = t.getBoundingClientRect(); const me = t.closest('[data-t]'); for (let i = 1; i < 10; i += 1) { const h = document.elementFromPoint(q.left + (q.width * i) / 10, q.top + q.height * 0.55)?.closest('[data-t]'); if (h && h !== me) { out.push(b.name + ' ' + t.textContent + (o.pick ? ' 물음' : ' 붙인 말 ' + o.own.length)); break; } } }
+    }
+    z.remove(); return [...new Set(out)];
+  })()`);
+  check('모든 품종에서 글자가 다른 뭉치에 가려지지 않음', hid.length === 0, hid.slice(0, 8));
   await go('ragdoll/');
   const last = all.find((b) => b.id === 'ragdoll').traits.at(-1);
   await c.evaluate(`document.querySelector('#pet [data-t="${last.id}"]').focus()`);

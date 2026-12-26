@@ -294,8 +294,9 @@ try {
   await fresh(from1); await tap('[data-mine]'); await shave('poodle', '나'); await up();
   await c.evaluate('setTimeout(() => history.back(), 0)'); await sleep(600); await ready('/poodle/'); if (await count('[data-finish]')) await tap('[data-finish]'); await up();
   check('친구 링크에서 세우고 뒤로 가서 다시 세워도 친구 개가 남음', (await count('.gang li')) === 2, await text('#title'));
-  await fresh(from1); await tap('[data-mine]'); await c.evaluate(`localStorage.removeItem('join')`); await shave('poodle', '나'); await up();
-  check('다른 탭이 가던 길을 비워도 그 모임에 섬', (await count('.gang li')) === 2, await text('#title'));
+  await fresh(from1); await tap('[data-mine]'); await c.evaluate(`new Promise((ok) => { const f = document.createElement('iframe'); f.src = '${site.url}together/'; f.onload = () => setTimeout(() => { f.remove(); ok(1); }, 1200); document.body.append(f); })`); await shave('poodle', '나'); await up();
+  check('다른 자리에서 모임 화면을 열어도 가던 모임에 섬', (await count('.gang li')) === 2, await text('#title'));
+  await fresh(from1); await tap('[data-mine]'); await shave('poodle', '나'); await up();
   const mineAt = await c.evaluate(`[...document.querySelectorAll('.gang li')].find((e) => e.innerText.includes('나')).querySelector('a').getAttribute('href')`);
   await go(mineAt.replace('../', '')); await tap('[data-mine]'); await go('maltese/'); await tap('[data-mark=no]'); await sleep(700); await tap('[data-finish]');
   check('내 개만 고치다 그만두면 다른 품종은 그 모임으로 가지 않음', (await text('#after')).includes('친구에게 보내기') && !(await text('#after')).includes('콩이'), await text('#after'));

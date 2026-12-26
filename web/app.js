@@ -30,7 +30,7 @@ const friends = () => letters().map((h) => unpack(B, h)).filter(Boolean);
 function keep(h, key) {
   const of = (x, n) => new URLSearchParams(x.replace(/^#/, '')).get(n);
   const line = key ? `${h}&k=${key}` : h;
-  const same = (x) => key && (x === h || (of(x, 'k') === key && of(x, 'q') === of(h, 'q') && of(x, 'n') === of(h, 'n')));
+  const same = (x) => key && (x === h || (of(x, 'k') === key && of(x, 'q') === of(h, 'q') && (!of(x, 'n') || of(x, 'n') === of(h, 'n'))));
   if (!letters().includes(line)) store.set(HEARD, JSON.stringify([...letters().filter((x) => !same(x)), line].slice(-12)));
 }
 // 물음에 적던 답은 새로 고쳐도 남게 물음마다 따로 둔다
@@ -66,8 +66,9 @@ const left = () => b.traits.filter((t) => !s.marks[t.id]).length;
 const page = (id) => new URL(`${base}${id}/`, location.href.split('#')[0]).href;
 const link = () => `${page(b.id)}${pack(b, s, asked ? ask : null)}&k=${myKey(B.id)}`;
 // 친구네 개들 옆에 세우러 온 길이면 그 모임
-// 세우고 나서 뒤로 돌아온 화면이면 방금 세운 그 모임. 이 화면에서만 쓰고 남기지 않는다
-let joined = got ? null : loadGang(D, history.state?.join);
+// 세우러 가는 모임. 다른 탭이 join을 비워도, 뒤로 돌아오거나 새로 고쳐도 남게 이 화면의 기록에 둔다
+let joined = got ? null : loadGang(D, store.get('join') ?? history.state?.join);
+if (joined) history.replaceState({ join: joined.id }, '');
 const party = () => loadGang(D, store.get('join')) ?? joined;
 const beside = (g) => (g.dogs.length > 1 ? gangName(D, g) : `${gangName(D, g)} 옆`);
 
@@ -215,7 +216,7 @@ function relist(id, at) {
   const l = note.split('\n');
   const numbered = (x) => /^[1-5]\. /.test(x);
   if (at < 0) l.splice(l.reduce((p, x, i) => (numbered(x) ? i + 1 : p), l.length), 0, `1. ${how}`);
-  else { const i = l.findIndex((x) => x.includes(how)); const j = i < 0 ? l.findIndex((x) => x.startsWith(`${at + 1}. `)) : i; if (j >= 0) l.splice(j, 1); }
+  else { const i = l.findIndex((x) => x.includes(how)); const j = i < 0 ? l.findIndex((x) => x.startsWith(`${at + 1}. `) && !pick.ids.some((p) => x.includes(askable(B).find((t) => t.id === p).how))) : i; if (j >= 0) l.splice(j, 1); }
   let n = 0;
   note = l.map((x) => (numbered(x) ? `${n += 1}${x.slice(1)}` : x)).join('\n');
 }
@@ -252,7 +253,7 @@ document.addEventListener('click', (e) => {
   const d = t.dataset;
   if (!d.t) torn = false;
   if (mode === 'ask' && d.t) { toggle(d.t); return; }
-  if (d.tab) { if (location.hash) history.replaceState(null, '', location.pathname); if (got) { b = B; s = load(); } mode = d.tab; open = mode === 'ask' ? null : first(b, s.marks); draw(); scrollTo({ top: 0 }); return; }
+  if (d.tab) { if (location.hash) history.replaceState(history.state, '', location.pathname); if (got) { b = B; s = load(); } mode = d.tab; open = mode === 'ask' ? null : first(b, s.marks); draw(); scrollTo({ top: 0 }); return; }
   if (d.t && b.traits.some((x) => x.id === d.t)) { if (mode === 'cut') { open = d.t; k = 0; draw(); } return; }
   if (d.mark) mark(d.mark);
   else if ('peek' in d) document.querySelector('.duo').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
@@ -262,10 +263,10 @@ document.addEventListener('click', (e) => {
   else if ('stand' in d) stand();
   else if ('askfriend' in d) askNow();
   else if ('png' in d) png();
-  else if ('mine' in d) { if (got && !b.asked && !self) { const g = merge(loadGang(D, gotRoom), { id: gotRoom ?? newKey(), dogs: [{ key: gotKey ?? newKey(), breed: B.id, ...got }] }); saveGang(g); store.set('join', g.id); }
+  else if ('mine' in d) { if (got && !b.asked && !self) { const g = merge(loadGang(D, gotRoom), { id: gotRoom ?? newKey(), dogs: [{ key: gotKey ?? newKey(), breed: B.id, ...got }] }); saveGang(g); store.set('join', g.id); joined = g; }
     // 앞서 고친 다른 한 마리의 그림이면 그 개를 꺼내 고친다
-    if (self && !b.asked) { turn(B.id, gotKey, JSON.stringify(got)); if (loadGang(D, gotRoom)?.dogs.some((x) => x.key !== gotKey)) store.set('join', gotRoom); }
-    history.replaceState(null, '', location.pathname); b = B; s = load(); mode = 'cut'; open = first(b, s.marks); draw(); scrollTo({ top: 0 }); }
+    if (self && !b.asked) { turn(B.id, gotKey, JSON.stringify(got)); if (loadGang(D, gotRoom)?.dogs.some((x) => x.key !== gotKey)) joined = loadGang(D, gotRoom); }
+    history.replaceState(joined && { join: joined.id }, '', location.pathname); b = B; s = load(); mode = 'cut'; open = first(b, s.marks); draw(); scrollTo({ top: 0 }); }
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.t) { e.preventDefault(); const id = e.target.dataset.t; e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); $(`#pet [data-t="${id}"]`)?.focus(); }
@@ -285,7 +286,7 @@ document.addEventListener('input', (e) => {
 // 목록을 펼쳐 놓고 고르는 글쇠(맥은 화살표도)면 고른 때 바로 넘어간다
 let keyed = false;
 const MAC = /Mac/.test(navigator.platform);
-const leave = (e) => { if (e.target.id === 'breed' && e.target.value !== B.id) location.href = page(e.target.value); };
+const leave = (e) => { if (e.target.id === 'breed' && e.target.value !== B.id) { if (joined) store.set('join', joined.id); location.href = page(e.target.value); } };
 document.addEventListener('keydown', (e) => { if (e.target.id !== 'breed') return; keyed = !(MAC || e.altKey || ['Enter', ' ', 'F4'].includes(e.key)); if (e.key === 'Enter') leave(e); });
 document.addEventListener('pointerdown', () => { keyed = false; });
 document.addEventListener('change', (e) => { if (!keyed) leave(e); });
@@ -294,7 +295,7 @@ document.addEventListener('focusout', leave);
 addEventListener('pageshow', (e) => {
   if (!e.persisted) return;
   if (mode !== 'got' && !b.asked && JSON.stringify(load()) !== JSON.stringify(s)) { location.reload(); return; }
-  if (!got) joined = loadGang(D, history.state?.join);
+  if (mode !== 'got') joined = loadGang(D, history.state?.join);
   draw();
 });
 // 다른 탭에서 고친 것을 따라간다

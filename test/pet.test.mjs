@@ -164,6 +164,20 @@ test('같이 살 사람이나 다른 품종을 말한 토막은 그 품종의 �
   assert.deepEqual(of('### 웰시코기\n- 허리 디스크에 주의해야 합니다.', 'corgi', 'dog'), ['back']);
 });
 
+test('새 주에 드물어진 말도 한 번 실었으면 남아서 예전 링크를 그대로 읽는다', async () => {
+  const weeks = await Promise.all((await readdir('data/weeks')).sort().map(async (f) => JSON.parse(await readFile(`data/weeks/${f}`, 'utf8'))));
+  // 이름은 나오지만 성격은 말하지 않는 답이 잔뜩 더해진 주
+  const quiet = structuredClone(weeks.at(-1));
+  quiet.week = '2027-01-31';
+  for (const row of Object.values(quiet.breeds)) { row.traits = {}; for (const s of Object.keys(row.answers)) row.answers[s] *= 30; }
+  const next = merge([...weeks, quiet]);
+  for (const b of D.breeds) assert.deepEqual(next.breeds.find((x) => x.id === b.id).traits.map((t) => t.id), b.traits.map((t) => t.id), b.name);
+  const b = next.breeds.find((x) => x.id === 'bichon');
+  const last = b.traits.at(-1);
+  assert.ok(last.n / last.of < 0.03);
+  assert.deepEqual(unpack(b, `#m=${last.id}.n`).marks, { [last.id]: 'no' });
+});
+
 test('데려온 뒤의 답과 친구가 해 준 답을 주소에 싣고 그대로 읽는다', () => {
   const b = D.breeds.find((x) => x.id === 'bichon');
   const ids = ['joints', 'alone'];

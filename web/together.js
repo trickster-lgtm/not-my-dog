@@ -3,7 +3,7 @@ import { esc, josa } from './lib/page.mjs';
 import { pack, tidy } from './lib/state.mjs';
 import { MOST, packGang, readGang, merge, gangName, gangTitle, gangFact, gangList, hasHealth, animal } from './lib/gang.mjs';
 import { fit } from './lib/page.mjs';
-import { store, newKey, myKey, ours, turn, pets, settle, gangs, loadGang, saveGang, share } from './lib/store.mjs';
+import { store, newKey, myKey, ours, turn, pets, gangs, loadGang, saveGang, share } from './lib/store.mjs';
 
 const $ = (s) => document.querySelector(s);
 // 자료가 늦으면 까닭을 적는다. 링크가 빈 것처럼 보이지 않게 한다
@@ -19,7 +19,6 @@ const mine = () => D.breeds.flatMap((b) => pets(b.id).map(({ key, pet }) => ({ k
 
 // 여기로 돌아왔으면 넣으러 가던 길은 끝난 것이다
 store.set('join', null);
-for (const b of D.breeds) settle(b.id);
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
 const now = readGang(D, location.hash);

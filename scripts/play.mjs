@@ -289,6 +289,18 @@ try {
   check('편지의 날짜는 그대로, 고쳐 적은 물음은 빠지고 새 물음은 물음 줄 끝에 듦', mail2 === ['2027. 3월에 데려와', L[0], `1. ${P.worry[1].how}`, `2. ${P.worry[2].how}`, '고마워'].join('\n'), mail2);
   const corgi = await c.evaluate(`fetch('${site.url}breeds.json').then((r) => r.json()).then((d) => d.breeds.find((b) => b.id === 'corgi').more.map((t) => t.id))`);
   await fresh(`corgi/#q=${corgi[0]}`); check('목록에서 밀려난 말을 물은 링크도 읽음', (await text('#title')).includes('고민해'), [corgi, await text('#title')]);
+  // 세우러 가던 모임은 뒤로 돌아오거나 다른 탭에서 모임을 열어도 잃지 않는다
+  await fresh('poodle/'); await shave('poodle', '콩이'); const from1 = (await saidNow(), await c.evaluate('window.sent')).replace(site.url, '');
+  await fresh(from1); await tap('[data-mine]'); await shave('poodle', '나'); await up();
+  await c.evaluate('setTimeout(() => history.back(), 0)'); await sleep(600); await ready('/poodle/'); if (await count('[data-finish]')) await tap('[data-finish]'); await up();
+  check('친구 링크에서 세우고 뒤로 가서 다시 세워도 친구 개가 남음', (await count('.gang li')) === 2, await text('#title'));
+  await fresh(from1); await tap('[data-mine]'); await c.evaluate(`localStorage.removeItem('join')`); await shave('poodle', '나'); await up();
+  check('다른 탭이 가던 길을 비워도 그 모임에 섬', (await count('.gang li')) === 2, await text('#title'));
+  const mineAt = await c.evaluate(`[...document.querySelectorAll('.gang li')].find((e) => e.innerText.includes('나')).querySelector('a').getAttribute('href')`);
+  await go(mineAt.replace('../', '')); await tap('[data-mine]'); await go('maltese/'); await tap('[data-mark=no]'); await sleep(700); await tap('[data-finish]');
+  check('내 개만 고치다 그만두면 다른 품종은 그 모임으로 가지 않음', (await text('#after')).includes('친구에게 보내기') && !(await text('#after')).includes('콩이'), await text('#after'));
+  await fresh(reply2('', '&k=abcd12')); await go(reply2('콩이', '&k=abcd12'));
+  check('이름을 넣어 다시 보낸 답은 한 집으로 셈', (await c.evaluate(`JSON.parse(localStorage.getItem('heard:poodle')).length`)) === 1, await c.evaluate(`localStorage.getItem('heard:poodle')`));
   await go('ragdoll/');
   const last = all.find((b) => b.id === 'ragdoll').traits.at(-1);
   await c.evaluate(`document.querySelector('#pet [data-t="${last.id}"]').focus()`);

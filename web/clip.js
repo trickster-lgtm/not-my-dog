@@ -66,27 +66,35 @@ export function clipper(box, { can, cut, calm }) {
 
   function stop() { if (show) { show = null; svg()?.querySelector('.tool')?.remove(); svg()?.querySelector('.tip')?.remove(); for (const id of Object.keys(done)) back(id); } }
   function up() {
+    setTimeout(() => { swallow = false; }, 50);
     if (!on) return;
     on = false; last = null; svg()?.querySelector('.tool')?.remove();
     for (const [id, c] of Object.entries(done)) if (rubbed(c) < 0.3) back(id);
   }
-  box.addEventListener('pointerdown', (e) => { stop(); touched = true; swallow = false; if (e.button || !under(e.clientX, e.clientY)) return; on = true; from = [e.clientX, e.clientY]; at = null; });
+  // 그림 안 어디서 손을 대도 된다. 밖에서 밀고 들어와도 지나간 털이 깎인다
+  box.addEventListener('pointerdown', (e) => {
+    stop(); touched = true; swallow = false;
+    if (e.button || !svg()?.contains(e.target) || ![...svg().querySelectorAll('.tuft')].some((g) => can(g.dataset.t))) return;
+    on = true; from = [e.clientX, e.clientY]; at = null; last = null;
+  });
   addEventListener('pointermove', (e) => {
     if (!on) return;
     // 살짝 눌린 것은 문지른 것이 아니다
     if (!at && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 8) return;
+    // 깎을 때마다 그림을 새로 그리므로, 손은 그림이 아니라 칸이 잡는다
+    if (!at) try { box.setPointerCapture(e.pointerId); } catch { /* 이미 뗀 손 */ }
     swallow = true;
-    const [x, y] = point(e.clientX, e.clientY);
-    // 빠르게 문질러도 자국이 끊기지 않게 사이를 메운다
-    const [px, py] = at ?? [x, y]; at = [x, y];
-    const g = under(e.clientX, e.clientY);
-    tool(x, y);
-    if (!g) { last = null; return; }
-    const id = g.dataset.t; const steps = last === id ? Math.ceil(Math.hypot(x - px, y - py) / 10) : 1;
-    let part = 0;
-    for (let i = 1; i <= Math.max(1, steps); i += 1) part = rubAt(g, steps > 1 ? px + ((x - px) * i) / steps : x, steps > 1 ? py + ((y - py) * i) / steps : y, last === id);
-    last = id;
-    if (part >= ENOUGH) { on = false; last = null; svg().querySelector('.tool')?.remove(); for (const k of Object.keys(done)) back(k); navigator.vibrate?.(30); cut(id); }
+    // 빠르게 문질러도 자국이 끊기지 않게 사이를 메우고, 지나간 털마다 자국을 남긴다
+    const [px, py] = at ?? from; const [dx, dy] = [e.clientX - px, e.clientY - py]; at = [e.clientX, e.clientY];
+    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / svg().getScreenCTM().a / 10));
+    for (let i = 1; i <= steps; i += 1) {
+      const [cx, cy] = [px + (dx * i) / steps, py + (dy * i) / steps]; const g = under(cx, cy);
+      if (!g) { last = null; continue; }
+      const id = g.dataset.t; const part = rubAt(g, ...point(cx, cy), last === id); last = id;
+      // 하나를 깎은 뒤에도 손을 떼지 않고 다음 털로 갈 수 있다
+      if (part >= ENOUGH) { last = null; for (const k of Object.keys(done)) back(k); navigator.vibrate?.(30); cut(id); break; }
+    }
+    tool(...point(e.clientX, e.clientY));
   });
   addEventListener('pointerup', up);
   addEventListener('pointercancel', up);

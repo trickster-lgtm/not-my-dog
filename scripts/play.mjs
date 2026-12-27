@@ -92,6 +92,17 @@ try {
   check('살짝 스친 털은 다시 붙음', (await count(cut)) === 0 && (await count('#pet mask')) === 0, [await count(cut), await count('#pet mask')]);
   await rub(one.id, 7); await sleep(200);
   check('문지르면 그 말만 깎이고 다음 말이 열림', (await count(cut)) === 1 && (await c.evaluate(`JSON.parse(localStorage.getItem('pet:poodle')).marks`))[one.id] === 'no' && (await text('#panel h2')) !== one.say, [await count(cut), await text('#panel h2')]);
+  // 그림의 빈 곳에서 손을 대고 꼬리 털로 밀고 들어가도 깎이고, 빈 곳을 누르기만 하면 아무 일도 없다
+  const tail = await c.evaluate(`[...document.querySelectorAll('#pet .tuft')].sort((x, y) => y.getBoundingClientRect().right - x.getBoundingClientRect().right)[0].dataset.t`);
+  const before = [await count(cut), await text('#panel h2')];
+  const [tx, ty, tw, th] = await spot(tail); const edge = await c.evaluate(`document.querySelector('#pet svg').getBoundingClientRect().top`);
+  await mouse('mousePressed', tx + tw / 2, edge + 6); await mouse('mouseReleased', tx + tw / 2, edge + 6); await sleep(100);
+  check('그림의 빈 곳을 누르면 아무 일도 없음', (await count(cut)) === before[0] && (await text('#panel h2')) === before[1]);
+  await mouse('mousePressed', tx + tw / 2, edge + 6);
+  for (let i = 0; i < 8; i += 1) for (let n = 0; n <= 6; n += 1) await mouse('mouseMoved', tx + tw * (i % 2 ? 1 - n / 6 : n / 6), ty + th * (0.1 + 0.11 * i));
+  await mouse('mouseReleased', tx + tw / 2, ty + th / 2); await sleep(200);
+  check('털 밖에서 밀고 들어와도 깎임', (await count(cut)) === before[0] + 1 && (await c.evaluate(`JSON.parse(localStorage.getItem('pet:poodle')).marks`))[tail] === 'no', [tail, await count(cut)]);
+  await tap(`#pet [data-t="${tail}"]`); await tap('[data-mark=no]');
   // 느린 컴퓨터에서는 움직임이 늦게 끝나므로 치워질 때까지 8초까지 기다린다
   for (let i = 0; i < 80 && (await count('#pet .fell, #pet .tool')); i += 1) await sleep(100);
   check('떨어진 털이 치워짐', (await count('#pet .fell')) === 0 && (await count('#pet .tool')) === 0);

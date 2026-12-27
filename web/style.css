@@ -92,8 +92,8 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tabs button{border:0;min-height:48px;padding:0 2px;font-size:clamp(15px,4.2vw,17px);font-weight:700;color:var(--soft);border-bottom:5px solid transparent;margin-bottom:-2px}
 .tabs [aria-pressed=true]{font-weight:700;color:var(--ink);border-bottom-color:var(--red)}
 [data-mode=ask] .go{background:var(--red);border-color:var(--red)}
-.since{background:#fff;border-left:5px solid var(--red);padding:10px 14px;font-size:15px}
-.notice{background:#fff;border-left:5px solid var(--red);padding:10px 14px}
+.since{background:#fff;padding:12px 16px;font-size:15px}
+.notice{background:#fff;border:2px solid var(--ink);padding:10px 14px}
 .one{font-size:14px;color:var(--soft);margin-top:12px}
 #more{padding-top:44px;padding-bottom:56px;display:grid;gap:36px}
 .why h2,.duo h2{font-size:25px}

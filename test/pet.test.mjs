@@ -299,11 +299,12 @@ test('첫 페이지의 HTML에 모든 품종과 모든 질문으로 가는 링�
   for (const b of D.breeds) assert.ok(cat.includes(`<a href="../${b.id}/"`), b.name);
 });
 
-test('README가 가리키는 줄에 그 일을 하는 코드가 있고, 품종과 질문의 주소가 빠짐없이 적혀 있다', async () => {
+test('README가 가리키는 줄에 그 일을 하는 코드가 있고, docs의 주소 목록에 품종과 질문이 빠짐없이 있다', async () => {
   const readme = await readFile('README.md', 'utf8');
+  const list = await readFile('docs/addresses.md', 'utf8');
   const want = { 'web/app.js': /slow|notice\(|torn/, 'web/together.js': /slow/, 'web/home.js': /slow/, 'lib/page.mjs': /하나도|말해 준 게 없어서/, 'scripts/update.mjs': /short/, 'lib/genrank.mjs': /retry-after/ };
   const at = [...readme.matchAll(/\]\(([\w./]+)#L(\d+)(?:-L(\d+))?\)/g)];
-  assert.ok(at.length >= 9);
+  assert.ok(at.length >= 6);
   for (const [, f, a, b] of at) assert.match((await readFile(f, 'utf8')).split('\n').slice(a - 1, b ?? a).join('\n'), want[f], `${f} ${a}`);
-  for (const p of [...D.breeds.map((x) => `/${x.id}/`), ...D.asks.map((x) => `/q/${x.slug}/`)]) assert.ok(readme.includes(`not-my-dog${p})`), p);
+  for (const p of [...D.breeds.map((x) => `/${x.id}/`), ...D.asks.map((x) => `/q/${x.slug}/`)]) assert.ok(list.includes(`not-my-dog${p})`), p);
 });

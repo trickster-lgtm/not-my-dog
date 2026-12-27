@@ -37,6 +37,37 @@ AI가 말한 품종의 모습을 그림으로 보고, 같이 사는 사람이 �
 
 모인 개들은 모두 링크 뒤에 실립니다([lib/gang.mjs](lib/gang.mjs)). 두 친구가 같은 링크에 따로 개를 넣어 링크가 둘로 갈라져도, 둘 다 연 기기에서 한 화면으로 합칩니다. 모임마다 따로 모으므로 다른 모임의 개와 섞이지 않습니다. 열두 마리까지 설 수 있고, 뺀 개는 뺀 기기에서 옛 링크를 다시 열어도 돌아오지 않습니다.
 
+## 따로 열리는 주소
+
+품종 30곳과 질문 8곳에 저마다 주소가 있습니다. 쪽마다 제목, 설명, 공유 그림이 다르고, 그림과 센 수와 AI의 문장이 처음 받는 HTML에 들어 있습니다. 첫 페이지 아래쪽에 모든 품종과 모든 질문으로 가는 링크가 있고, 품종 페이지에서도 다른 품종으로 바로 갈 수 있습니다. 전체 목록은 [sitemap.xml](https://trickster-lgtm.github.io/not-my-dog/sitemap.xml)에 있습니다.
+
+| 주소 | 그 쪽에 있는 것 |
+|---|---|
+| `/<품종>/` | 개: [말티즈](https://trickster-lgtm.github.io/not-my-dog/maltese/), [푸들](https://trickster-lgtm.github.io/not-my-dog/poodle/), [비숑 프리제](https://trickster-lgtm.github.io/not-my-dog/bichon/), [시츄](https://trickster-lgtm.github.io/not-my-dog/shihtzu/), [포메라니안](https://trickster-lgtm.github.io/not-my-dog/pomeranian/), [리트리버](https://trickster-lgtm.github.io/not-my-dog/retriever/), [요크셔테리어](https://trickster-lgtm.github.io/not-my-dog/yorkie/), [슈나우저](https://trickster-lgtm.github.io/not-my-dog/schnauzer/), [웰시코기](https://trickster-lgtm.github.io/not-my-dog/corgi/), [사모예드](https://trickster-lgtm.github.io/not-my-dog/samoyed/), [보더 콜리](https://trickster-lgtm.github.io/not-my-dog/collie/), [치와와](https://trickster-lgtm.github.io/not-my-dog/chihuahua/), [진돗개](https://trickster-lgtm.github.io/not-my-dog/jindo/), [저먼 셰퍼드](https://trickster-lgtm.github.io/not-my-dog/shepherd/), [프렌치 불도그](https://trickster-lgtm.github.io/not-my-dog/frenchie/), [비글](https://trickster-lgtm.github.io/not-my-dog/beagle/), [퍼그](https://trickster-lgtm.github.io/not-my-dog/pug/), [카발리에](https://trickster-lgtm.github.io/not-my-dog/cavalier/), [꼬똥 드 툴레아](https://trickster-lgtm.github.io/not-my-dog/coton/), [믹스견](https://trickster-lgtm.github.io/not-my-dog/mixed/)<br>고양이: [랙돌](https://trickster-lgtm.github.io/not-my-dog/ragdoll/), [메인쿤](https://trickster-lgtm.github.io/not-my-dog/mainecoon/), [샴](https://trickster-lgtm.github.io/not-my-dog/siamese/), [코리안 쇼트헤어](https://trickster-lgtm.github.io/not-my-dog/koshort/), [스코티시 폴드](https://trickster-lgtm.github.io/not-my-dog/fold/), [러시안 블루](https://trickster-lgtm.github.io/not-my-dog/russian/), [브리티시 쇼트헤어](https://trickster-lgtm.github.io/not-my-dog/british/), [아비시니안](https://trickster-lgtm.github.io/not-my-dog/abyssinian/), [아메리칸 쇼트헤어](https://trickster-lgtm.github.io/not-my-dog/american/), [페르시안](https://trickster-lgtm.github.io/not-my-dog/persian/) |
+| `/q/<질문>/` | [아파트에서 키우기 좋은 강아지 품종은?](https://trickster-lgtm.github.io/not-my-dog/q/dog-breeds-apartment-living-ko/)<br>[훈련이 가장 쉬운 강아지 품종은?](https://trickster-lgtm.github.io/not-my-dog/q/dog-breeds-easiest-train-ko/)<br>[가족에게 가장 좋은 강아지 품종은?](https://trickster-lgtm.github.io/not-my-dog/q/dog-breeds-families-ko/)<br>[털 잘 안 빠지는 강아지 품종 추천해 줘](https://trickster-lgtm.github.io/not-my-dog/q/dogs-best-general/)<br>[키우기 좋은 중대형견 품종 뭐 있어?](https://trickster-lgtm.github.io/not-my-dog/q/dogs-best-general-2/)<br>[국내에서 많이 키우는 강아지 품종 순위 알려줘](https://trickster-lgtm.github.io/not-my-dog/q/dogs-best-general-3/)<br>[가장 애교 많은 고양이 품종은?](https://trickster-lgtm.github.io/not-my-dog/q/cat-breeds-affectionate-ko/)<br>[가족에게 가장 좋은 고양이 품종은?](https://trickster-lgtm.github.io/not-my-dog/q/cat-breeds-families-ko/) |
+| [`/together/`](https://trickster-lgtm.github.io/not-my-dog/together/) | 친구네 개들과 나란히 세우는 화면 |
+| [`/home/`](https://trickster-lgtm.github.io/not-my-dog/home/) | 데려온 뒤 묻던 말에 답하는 화면 |
+
+## 화면을 이렇게 정한 까닭
+
+- **순서.** 전화 첫 화면에는 품종 고르는 칸, 키우는지 고민 중인지 고르는 칸, 그림, 고른 말 하나와 그 말을 한 AI의 문장, 답하는 단추 셋만 둡니다. 다른 질문, 다른 품종, 센 방법은 그 아래에 둡니다. 가장 먼저 누르는 것이 단추라서 전화에서는 단추가 화면 아래에 붙어 있습니다.
+- **색.** 하얀 말티즈부터 까만 털까지 털색이 저마다 달라서 바탕은 회청색(`#dfe7ea`) 하나로 두고, 눈에 띄는 색은 빨강(`#c8321f`) 하나만 씁니다. 본문 글자(`#1d2a30`)와 바탕의 명암비는 11.7이고, 회색 글자(`#4a5a62`)는 5.7입니다. 바탕 위의 빨강 글자는 4.3이라 굵은 글자에만 씁니다.
+- **글자.** 제목은 화면 폭에 따라 22에서 33픽셀, 본문은 16픽셀, AI의 문장은 17픽셀입니다. 그림 밖의 글자는 14픽셀보다 작지 않습니다. 그림 안에서 뭉치에 딸린 "답 44개" 같은 글자는 전화에서 12픽셀입니다. 줄은 낱말 중간에서 끊지 않습니다.
+- **여백.** 전화에서는 좌우를 20픽셀 비우고 그림만 화면 끝까지 넓힙니다. 뭉치에 적힌 말이 커야 읽히기 때문입니다. 누르는 단추는 높이가 48픽셀 이상입니다.
+- **그림.** 사진도 그림 생성 모델도 쓰지 않았습니다. 품종마다 귀, 주둥이, 다리 길이, 털 모양, 꼬리를 숫자로 적어 코드로 그립니다([lib/pet.mjs](lib/pet.mjs)).
+
+폭마다 품종 30곳을 모두 열어 잽니다([scripts/play.mjs](scripts/play.mjs)). 어긋나면 배포하지 않습니다. AI의 문장 한 줄이 보이는지만은 배포하는 컴퓨터의 글꼴이 달라 알리기만 합니다. 크롬에서 화면 크기를 바꿔 잰 것이고, 실제 전화기로 잰 것은 아닙니다.
+
+| 화면 | 보는 것 | 재다가 찾아 고친 것 |
+|---|---|---|
+| 전화 320, 360, 390픽셀 | 옆으로 넘치지 않음, 그림 속 말이 잘리지 않음, 글자 14픽셀 이상, 단추 48픽셀 이상 | 물음을 받은 친구의 적는 칸이 붙박은 단추에 가려서, 그 화면은 단추를 붙박지 않고 그림을 줄임 |
+| 전화 390x664 | 깎기 단추와 AI의 문장 한 줄이 첫 화면에 같이 보임 | 낮은 화면에서 AI의 문장이 단추 밑으로 밀려서, 높이가 760픽셀 이하면 그림을 줄임 |
+| 태블릿 768픽셀 | 전화와 같은 네 가지 | 품종 30곳에서 어긋난 곳 없음 |
+| PC 1280픽셀 | 전화와 같은 네 가지 | 품종 30곳에서 어긋난 곳 없음 |
+| PC 1024x640, 1366x650, 1920x950 | 그림과 깎기 단추가 첫 화면에 다 보임 | 단추가 첫 화면 밖에 있어서, 900픽셀부터 그림을 왼쪽, 말과 단추를 오른쪽에 나란히 둠 |
+
+![PC 첫 화면. 왼쪽에 말티즈 그림이 크게 있고, 오른쪽에 고른 말과 AI의 문장, 단추 셋이 있음](docs/pc.png)
+
 ## 쓴 GenRank.com API
 
 주소는 `https://www.genrank.com/api/v2`이고 `language=ko`로 부릅니다.
@@ -48,7 +79,29 @@ AI가 말한 품종의 모습을 그림으로 보고, 같이 사는 사람이 �
 
 - 답 전체는 저장소에도 화면에도 두지 않습니다. 센 수와, 화면에 나오는 짧은 문장만 `data`에 둡니다. 문장마다 AI 이름과 측정 주를 적고 GenRank.com의 질문 페이지로 잇습니다.
 - 브라우저는 API를 부르지 않습니다. 키는 저장소 비밀값에만 있고, `npm run check`가 만든 페이지에 키가 섞였는지 매번 찾습니다.
-- 답이 모자란 주는 받지 않고 앞선 주의 화면을 그대로 둡니다.
+
+## 비었거나, 늦거나, 못 받았을 때
+
+| 때 | 화면에 나오는 말 | 할 수 있는 일 | 처리하는 곳 |
+|---|---|---|---|
+| 자료가 2.5초 넘게 늦음 | 자료를 받는 데 시간이 걸리고 있어. 다 받으면 뭉치를 누를 수 있어. | 그림과 첫 문장이 먼저 보임 | [web/app.js 10줄](web/app.js#L10) |
+| 자료를 못 받음 | 자료를 받지 못해서 뭉치를 누를 수 없어. | 다시 받기, 아래 링크로 다른 품종 보기 | [web/app.js 12~16줄](web/app.js#L12-L16) |
+| 인터넷이 끊김 | 인터넷이 끊겨서 자료를 받지 못했어. 연결한 뒤 다시 받아 줘. | 다시 받기 | [web/app.js 14줄](web/app.js#L14) |
+| 나란히 보는 화면과 데려온 뒤 화면에서 늦거나 못 받음 | 자료를 받지 못했어. | 다시 받기 | [web/together.js 10~15줄](web/together.js#L10-L15), [web/home.js 8~13줄](web/home.js#L8-L13) |
+| 링크가 잘림 | 링크가 잘려서 읽지 못했어. 친구에게 다시 보내 달라고 해 줘. | 품종 화면은 그대로 쓸 수 있음 | [web/app.js 51줄](web/app.js#L51), [121줄](web/app.js#L121) |
+| AI가 성격을 거의 말하지 않은 믹스견 | AI가 말해 준 게 없어서 털이 없어 | 주인이 직접 붙이기 | [lib/page.mjs 73줄](lib/page.mjs#L73) |
+| 그 말을 한 답이 하나도 없음 | 하나도 하지 않은 말 | 키우는 친구에게 묻기 | [lib/page.mjs 32줄](lib/page.mjs#L32) |
+
+늦음, 못 받음, 끊김은 크롬에서 일부러 만들어 이 표의 말이 그대로 나오는지 보고 그림으로 남깁니다([scripts/states.mjs](scripts/states.mjs), [docs/states](docs/states)).
+
+## 새 측정 주를 받아 다시 세는 작업
+
+[.github/workflows/site.yml](.github/workflows/site.yml)이 월요일부터 목요일까지 한국 시각 오전 9시 43분에 [scripts/update.mjs](scripts/update.mjs)를 돌립니다.
+
+1. `GET /runs`를 한 번 불러 새로 끝난 주가 있는지 봅니다. 없으면 거기서 끝납니다.
+2. 새 주면 질문 8개의 답을 받아 세고, 그 주의 수를 `data/weeks`에 더한 뒤 모든 주를 합쳐 `data/breeds.json`을 새로 씁니다.
+3. 질문 하나라도 답이 5개보다 적으면 받지 않고 앞선 주의 화면을 그대로 둡니다([25~26줄](scripts/update.mjs#L25-L26)). API가 429나 503을 돌려주면 알려 준 시간만큼 기다렸다 다시 부르고, 네 번 안 되면 멈춥니다([lib/genrank.mjs 72~79줄](lib/genrank.mjs#L72-L79)).
+4. 페이지와 공유 그림을 다시 만들고 검사를 모두 넘긴 뒤에만 자료를 저장하고 배포합니다.
 
 ## 셈하는 법
 
@@ -80,19 +133,6 @@ GENRANK_API_KEY=... npm run update     # 새 측정 주의 답 더하기
 ```
 
 윈도우 PowerShell에서는 `$env:CHROME="크롬 위치"`를 먼저 치고 `npm run og`를 돌립니다.
-
-[site.yml](.github/workflows/site.yml)이 월요일부터 목요일까지 하루 한 번 새 측정 주를 확인합니다. 새 주가 있으면 받아서 페이지를 만들고 검사를 모두 넘긴 뒤에만 자료를 저장하고 배포합니다.
-
-## 잘 안 될 때의 안내
-
-| 때 | 화면에 나오는 말 | 할 수 있는 일 |
-|---|---|---|
-| 자료가 늦음 | 자료를 받는 데 시간이 걸리고 있어. 다 받으면 뭉치를 누를 수 있어. | 품종 화면에서는 그림과 첫 문장이 먼저 보임 |
-| 링크가 잘림 | 링크가 잘려서 읽지 못했어. 친구에게 다시 보내 달라고 해 줘. | 품종 화면은 그대로 쓸 수 있음 |
-| 자료를 못 받음 | 자료를 받지 못해서 뭉치를 누를 수 없어. | 다시 받기 |
-| 인터넷이 끊김 | 인터넷이 끊겨서 자료를 받지 못했어. 연결한 뒤 다시 받아 줘. | 다시 받기 |
-
-그림은 [docs/states](docs/states)에 있습니다.
 
 ## 폴더
 

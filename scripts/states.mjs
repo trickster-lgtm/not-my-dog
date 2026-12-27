@@ -25,6 +25,10 @@ try {
   await c.size(390, 844, 2, true);
   await go('');
   await save('first.png');
+  await c.size(1366, 650, 1, false);
+  await go('');
+  await save('pc.png');
+  await c.size(390, 844, 2, true);
   await go('poodle/');
   // 그날 자료에 없는 말이면 다른 말을 누른다
   const have = await c.evaluate(`[...document.querySelectorAll('#pet [data-t]')].map((e) => e.dataset.t)`);

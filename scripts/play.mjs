@@ -171,7 +171,7 @@ try {
   await go(sent.replace(site.url, ''));
   await tap('[data-mine]');
   check('받은 사람이 자기 것을 새로 시작함', (await count(cut)) === 0 && (await count('[data-mark]')) === 3);
-  await c.evaluate(`localStorage.setItem('seen:poodle', JSON.stringify({ to: '2026-10-25', answers: 40, n: { ${one.id}: 1 } }))`);
+  await c.evaluate(`localStorage.setItem('seen:poodle', JSON.stringify({ to: '2026-10-25', answers: 40, n: { ${one.id}: 1 }, of: { ${one.id}: 0 } }))`);
   // 깎아 둔 말을 새 주의 답이 또 했으면 털이 자라 있고, 다시 깎으면 다시 자란 표시가 사라진다
   await c.evaluate(`localStorage.setItem('pet:poodle', JSON.stringify({ marks: { ${one.id}: 'no' }, own: [], name: '콩이' }))`);
   await go('poodle/'); await sleep(1500);
@@ -183,9 +183,9 @@ try {
   await tap('[data-finish]');
   const cal = await c.evaluate(`(async () => { const a = document.querySelector('.next a'); const t = await (await fetch('../next.ics')).text(); const d = t.match(/DATE:(\\d{8})/)[1]; const now = new Date(Date.now() + 324e5).toISOString().slice(0, 10).replaceAll('-', ''); return [d, now, Boolean(a) && a.href === new URL('../next.ics', location.href).href]; })()`);
   check('새 답이 오는 날이 남았을 때만 달력 링크가 보임', cal[2] === (cal[0] >= cal[1]), cal);
-  await c.evaluate(`localStorage.removeItem('pet:poodle'); localStorage.setItem('seen:poodle', JSON.stringify({ to: '2026-10-25', answers: 40, n: { ${one.id}: 1 } }))`);
+  await c.evaluate(`localStorage.removeItem('pet:poodle'); localStorage.setItem('seen:poodle', JSON.stringify({ to: '2026-10-25', answers: 40, n: { ${one.id}: 1 }, of: { ${one.id}: 0 } }))`);
   await go('poodle/');
-  check('새 주가 더해지면 지난번과 다른 점이 나옴', (await text('.since')).includes('더해져') && new RegExp(`"${one.say}"라는 말을 새 답 ${P.answers - 40}개 중 \\d+개가`).test(await text('.since')), await text('.since'));
+  check('새 주가 더해지면 지난번과 다른 점이 나옴', (await text('.since')).includes('더해져') && new RegExp(`"${one.say}"라는 말을 새 답 ${one.counted ?? P.answers - 40}개 중 \\d+개가`).test(await text('.since')), await text('.since'));
   await go('poodle/');
   check('한 번 본 소식은 다시 나오지 않음', (await count('.since')) === 0);
   await go('mixed/');

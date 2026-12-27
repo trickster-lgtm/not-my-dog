@@ -310,20 +310,38 @@ test('README가 가리키는 줄에 그 일을 하는 코드가 있고, docs의 
 });
 
 test('깎은 말을 새 답이 또 했을 때만 털이 다시 자란다', () => {
-  const b = { name: '푸들', answers: 100, traits: [{ id: 'a', say: '똑똑하다', n: 50 }, { id: 'b', say: '온순하다', n: 20 }, { id: 'c', say: '짖음 주의', n: 9 }, { id: 'd', say: '활발하다', n: 40 }] };
-  const seen = { to: '2026-12-13', answers: 80, n: { a: 40, b: 20, c: 8, d: 30 } };
-  const g = grownBack({ to: '2026-12-20' }, b, seen, { a: 'no', b: 'no', c: 'no', d: 'very' });
-  assert.deepEqual(g, { a: { d: 10, of: 20, size: 1 }, c: { d: 1, of: 20, size: 0.75 } });
-  assert.deepEqual(grownBack({ to: '2026-12-13' }, b, seen, { a: 'no' }), {});
-  assert.deepEqual(grownBack({ to: '2026-12-20' }, b, null, { a: 'no' }), {});
-  // 앞서 본 적 없는 말은 새 답에서 몇이 했는지 모르므로 자라지 않는다
-  assert.deepEqual(grownBack({ to: '2026-12-20' }, b, { ...seen, n: {} }, { a: 'no' }), {});
-  assert.match(grownNote({ to: '2026-12-20' }, b, g), /새로 나온 푸들 답 20개 중 <b>10개<\/b>가 "똑똑하다", <b>1개<\/b>가 "짖음 주의"/);
+  const b = { name: '푸들', answers: 100, traits: [{ id: 'a', say: '똑똑하다', n: 50 }, { id: 'b', say: '온순하다', n: 20 }, { id: 'c', say: '짖음 주의', n: 9 }, { id: 'd', say: '활발하다', n: 40 }, { id: 'e', say: '털이 덜 빠진다', n: 33, counted: 84 }] };
+  const seen = { to: '2026-12-13', answers: 80, n: { a: 40, b: 20, c: 8, d: 30, e: 30 }, of: { e: 68 } };
+  const all = { a: 'no', b: 'no', c: 'no', d: 'very', e: 'no' };
+  const g = grownBack({ to: '2026-12-20' }, b, seen, all);
+  // 질문에 이미 들어 있던 말(e)은 그 질문의 답을 뺀 16개가 분모다
+  assert.deepEqual(g, { a: { d: 10, of: 20 }, c: { d: 1, of: 20 }, e: { d: 3, of: 16 } });
+  assert.deepEqual(grownBack({ to: '2026-12-13' }, b, seen, all), {});
+  assert.deepEqual(grownBack({ to: '2026-12-20' }, b, null, all), {});
+  // 앞서 본 수나 분모를 모르면 자라지 않는다
+  assert.deepEqual(grownBack({ to: '2026-12-20' }, b, { ...seen, n: {} }, all), {});
+  assert.deepEqual(Object.keys(grownBack({ to: '2026-12-20' }, b, { ...seen, of: undefined }, all)), ['a', 'c']);
+  assert.match(grownNote({ to: '2026-12-20' }, b, { a: g.a, c: g.c }), /새 푸들 답 20개 중 <b>10개<\/b>가 또 "똑똑하다"고 했어\. 털 2군데가/);
+  assert.match(grownNote({ to: '2026-12-20' }, b, { e: g.e }), /답 16개 중 <b>3개<\/b>가 또 "털이 덜 빠진다"고 했어\.<\/p>/);
+  assert.match(grownNote({ to: '2026-12-20' }, b, { c: g.c }), /또 "짖음 주의"라고/);
 });
 
-test('다음 답이 오는 날은 화요일이고, 지난 날은 적지 않는다', () => {
-  assert.equal(nextDay(D), new Date(Date.parse(D.to) + 9 * 864e5).toISOString().slice(0, 10));
-  assert.equal(new Date(nextDay(D)).getUTCDay(), 2);
-  assert.match(nextLine({ to: '2026-12-20' }, D.breeds[0], './', '2026-12-29'), /12월 29일 화요일/);
-  assert.equal(nextLine({ to: '2026-12-20' }, D.breeds[0], './', '2026-12-30'), '');
+test('질문에 이미 들어 있던 말은 그 질문의 답을 뺀 수를 따로 싣는다', async () => {
+  const last = JSON.parse(await readFile(new URL(`../data/weeks/${D.to}.json`, import.meta.url), 'utf8'));
+  const free = D.breeds.flatMap((b) => b.traits.filter((t) => t.free).map((t) => ({ b, t })));
+  assert.ok(free.length > 0);
+  for (const { b, t } of free) assert.ok(t.counted < b.answers && t.counted >= t.n && t.counted >= b.answers - D.weeks * 8, `${b.name} ${t.say}`);
+  for (const b of D.breeds) for (const t of b.traits) assert.equal(t.counted === undefined, t.free === undefined);
+  assert.ok(last.breeds.poodle.answers['dogs-best-general'] > 0);
+});
+
+test('다음 답은 일요일에 재고 월요일에 화면에 오른다. 자동 갱신이 그날 돌고, 지난 날은 적지 않는다', async () => {
+  const yml = await readFile(new URL('../.github/workflows/site.yml', import.meta.url), 'utf8');
+  const [, from, to] = yml.match(/cron: '\d+ \d+ \* \* (\d)-(\d)'/).map(Number);
+  assert.equal(new Date(D.to).getUTCDay(), 0);
+  assert.equal(new Date(nextDay(D)).getUTCDay(), 1);
+  assert.ok(from <= 1 && to >= 1);
+  assert.equal(nextDay({ to: '2026-12-20' }), '2026-12-28');
+  assert.match(nextLine({ to: '2026-12-20' }, D.breeds[0], './', '2026-12-28'), /12월 28일 월요일/);
+  assert.equal(nextLine({ to: '2026-12-20' }, D.breeds[0], './', '2026-12-29'), '');
 });

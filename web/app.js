@@ -72,7 +72,7 @@ const regrown = () => mode === 'cut' && !b.asked && Object.keys(grown).length > 
 const shown = () => (regrown() ? { ...s, marks: Object.fromEntries(Object.entries(s.marks).filter(([id]) => !grown[id])) } : s);
 if (regrown()) open = Object.keys(grown).sort((x, y) => grown[y].d - grown[x].d)[0];
 // 소식이 나오는 화면을 그렸을 때만 본 것으로 적는다. 친구 링크를 먼저 열어도 놓치지 않는다
-const saw = () => store.set(SEEN, JSON.stringify({ to: D.to, answers: B.answers, n: Object.fromEntries([...B.worry, ...B.traits].map((t) => [t.id, t.n])) }));
+const saw = () => store.set(SEEN, JSON.stringify({ to: D.to, answers: B.answers, n: Object.fromEntries([...B.worry, ...B.traits].map((t) => [t.id, t.n])), of: Object.fromEntries([...B.worry, ...B.traits].filter((t) => t.counted !== undefined).map((t) => [t.id, t.counted])) }));
 
 const left = () => b.traits.filter((t) => !s.marks[t.id]).length;
 const page = (id) => new URL(`${base}${id}/`, location.href.split('#')[0]).href;
@@ -166,7 +166,7 @@ function paint() {
   $('#panel').innerHTML = final ? notes(b, s, mode, pick.ids.length > 0) : b.traits.length ? (regrown() ? grownNote(D, b, grown) : '') + panel(D, b, shown(), open, k) : mixedPanel(D, s);
   $('#after').innerHTML = after();
   hand.fresh();
-  if (regrown()) { regrow($('#pet svg'), Object.fromEntries(Object.entries(grown).map(([id, g]) => [id, g.size])), calm || shownOnce); shownOnce = true; }
+  if (regrown()) { regrow($('#pet svg'), Object.keys(grown), calm || shownOnce); shownOnce = true; }
 }
 
 // 깎은 털은 떨어지고, 맞는 말이면 한 번 뛰고, 더하면 부르르 떤다

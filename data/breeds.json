@@ -1660,6 +1660,7 @@
      "n": 46,
      "of": 243,
      "free": "dogs-best-general",
+     "counted": 177,
      "ais": 8,
      "quotes": [
       {
@@ -1688,6 +1689,7 @@
      "n": 38,
      "of": 243,
      "free": "dogs-best-general",
+     "counted": 177,
      "split": {
       "hi": {
        "slug": "dog-breeds-apartment-living-ko",
@@ -1863,6 +1865,7 @@
      "n": 46,
      "of": 243,
      "free": "dogs-best-general",
+     "counted": 177,
      "ais": 8,
      "quotes": [
       {
@@ -2095,6 +2098,7 @@
      "n": 0,
      "of": 243,
      "free": "dogs-best-general",
+     "counted": 177,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -2166,6 +2170,7 @@
      "n": 239,
      "of": 363,
      "free": "dog-breeds-easiest-train-ko",
+     "counted": 299,
      "split": {
       "hi": {
        "slug": "dog-breeds-apartment-living-ko",
@@ -2209,6 +2214,7 @@
      "n": 196,
      "of": 363,
      "free": "dogs-best-general",
+     "counted": 297,
      "split": {
       "hi": {
        "slug": "dogs-best-general-2",
@@ -2252,6 +2258,7 @@
      "n": 113,
      "of": 363,
      "free": "dogs-best-general",
+     "counted": 297,
      "split": {
       "hi": {
        "slug": "dogs-best-general-2",
@@ -2435,6 +2442,7 @@
      "n": 113,
      "of": 363,
      "free": "dogs-best-general",
+     "counted": 297,
      "split": {
       "hi": {
        "slug": "dogs-best-general-2",
@@ -2627,6 +2635,7 @@
      "n": 0,
      "of": 363,
      "free": "dogs-best-general",
+     "counted": 297,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -2758,6 +2767,7 @@
      "n": 76,
      "of": 256,
      "free": "dogs-best-general",
+     "counted": 190,
      "ais": 8,
      "quotes": [
       {
@@ -2786,6 +2796,7 @@
      "n": 75,
      "of": 256,
      "free": "dogs-best-general",
+     "counted": 190,
      "ais": 8,
      "quotes": [
       {
@@ -2960,6 +2971,7 @@
      "n": 75,
      "of": 256,
      "free": "dogs-best-general",
+     "counted": 190,
      "ais": 8,
      "quotes": [
       {
@@ -3131,6 +3143,7 @@
      "n": 0,
      "of": 256,
      "free": "dogs-best-general",
+     "counted": 190,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -3370,6 +3383,7 @@
      "n": 18,
      "of": 211,
      "free": "dogs-best-general",
+     "counted": 159,
      "ais": 6,
      "quotes": [
       {
@@ -3541,6 +3555,7 @@
      "n": 18,
      "of": 211,
      "free": "dogs-best-general",
+     "counted": 159,
      "ais": 6,
      "quotes": [
       {
@@ -3712,6 +3727,7 @@
      "n": 0,
      "of": 211,
      "free": "dogs-best-general",
+     "counted": 159,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -3813,6 +3829,7 @@
      "n": 18,
      "of": 103,
      "free": "dogs-best-general",
+     "counted": 101,
      "ais": 5,
      "quotes": [
       {
@@ -3868,6 +3885,7 @@
      "n": 9,
      "of": 103,
      "free": "dogs-best-general",
+     "counted": 101,
      "ais": 4,
      "quotes": [
       {
@@ -4006,6 +4024,7 @@
      "n": 18,
      "of": 103,
      "free": "dogs-best-general",
+     "counted": 101,
      "ais": 5,
      "quotes": [
       {
@@ -4037,6 +4056,7 @@
      "n": 9,
      "of": 103,
      "free": "dogs-best-general",
+     "counted": 101,
      "ais": 4,
      "quotes": [
       {
@@ -4342,6 +4362,7 @@
      "n": 66,
      "of": 213,
      "free": "dogs-best-general",
+     "counted": 211,
      "split": {
       "hi": {
        "slug": "dogs-best-general-2",
@@ -4385,6 +4406,7 @@
      "n": 59,
      "of": 213,
      "free": "dog-breeds-easiest-train-ko",
+     "counted": 148,
      "split": {
       "hi": {
        "slug": "dogs-best-general-2",
@@ -4428,6 +4450,7 @@
      "n": 28,
      "of": 213,
      "free": "dogs-best-general",
+     "counted": 211,
      "split": {
       "hi": {
        "slug": "dogs-best-general-2",
@@ -4492,6 +4515,7 @@
      "n": 8,
      "of": 213,
      "free": "dog-breeds-families-ko",
+     "counted": 153,
      "ais": 3,
      "quotes": [
       {
@@ -4561,6 +4585,7 @@
      "n": 66,
      "of": 213,
      "free": "dogs-best-general",
+     "counted": 211,
      "split": {
       "hi": {
        "slug": "dogs-best-general-2",
@@ -4607,6 +4632,7 @@
      "n": 28,
      "of": 213,
      "free": "dogs-best-general",
+     "counted": 211,
      "split": {
       "hi": {
        "slug": "dogs-best-general-2",
@@ -4849,6 +4875,7 @@
      "n": 10,
      "of": 78,
      "free": "dog-breeds-easiest-train-ko",
+     "counted": 77,
      "ais": 5,
      "quotes": [
       {
@@ -5005,6 +5032,7 @@
      "n": 2,
      "of": 78,
      "free": "dogs-best-general",
+     "counted": 29,
      "ais": 2,
      "quotes": [],
      "ask": "미용이 번거롭다",
@@ -5065,6 +5093,7 @@
      "n": 0,
      "of": 78,
      "free": "dogs-best-general",
+     "counted": 29,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -5322,6 +5351,7 @@
      "n": 0,
      "of": 55,
      "free": "dogs-best-general",
+     "counted": 4,
      "ais": 0,
      "quotes": [],
      "ask": "미용이 번거롭다",
@@ -5357,6 +5387,7 @@
      "n": 0,
      "of": 55,
      "free": "dogs-best-general",
+     "counted": 4,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -5482,6 +5513,7 @@
      "n": 10,
      "of": 51,
      "free": "dog-breeds-easiest-train-ko",
+     "counted": 47,
      "ais": 4,
      "quotes": [
       {
@@ -5525,6 +5557,7 @@
      "n": 6,
      "of": 51,
      "free": "dogs-best-general",
+     "counted": 48,
      "ais": 4,
      "quotes": [
       {
@@ -5652,6 +5685,7 @@
      "n": 6,
      "of": 51,
      "free": "dogs-best-general",
+     "counted": 48,
      "ais": 4,
      "quotes": [
       {
@@ -5755,6 +5789,7 @@
      "n": 0,
      "of": 51,
      "free": "dogs-best-general",
+     "counted": 48,
      "ais": 0,
      "quotes": [],
      "ask": "미용이 번거롭다",
@@ -5879,6 +5914,7 @@
      "n": 13,
      "of": 27,
      "free": "dogs-best-general",
+     "counted": 26,
      "ais": 6,
      "quotes": [
       {
@@ -5934,6 +5970,7 @@
      "n": 9,
      "of": 27,
      "free": "dogs-best-general",
+     "counted": 26,
      "ais": 4,
      "quotes": [
       {
@@ -5994,6 +6031,7 @@
      "n": 13,
      "of": 27,
      "free": "dogs-best-general",
+     "counted": 26,
      "ais": 6,
      "quotes": [
       {
@@ -6055,6 +6093,7 @@
      "n": 9,
      "of": 27,
      "free": "dogs-best-general",
+     "counted": 26,
      "ais": 4,
      "quotes": [
       {
@@ -6239,6 +6278,7 @@
      "n": 23,
      "of": 103,
      "free": "dog-breeds-easiest-train-ko",
+     "counted": 46,
      "ais": 6,
      "quotes": [
       {
@@ -6662,6 +6702,7 @@
      "n": 0,
      "of": 61,
      "free": "dogs-best-general",
+     "counted": 59,
      "ais": 0,
      "quotes": [],
      "ask": "미용이 번거롭다",
@@ -6687,6 +6728,7 @@
      "n": 0,
      "of": 61,
      "free": "dogs-best-general",
+     "counted": 59,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -7147,6 +7189,7 @@
      "n": 0,
      "of": 40,
      "free": "dogs-best-general",
+     "counted": 39,
      "ais": 0,
      "quotes": [],
      "ask": "미용이 번거롭다",
@@ -7182,6 +7225,7 @@
      "n": 0,
      "of": 40,
      "free": "dogs-best-general",
+     "counted": 39,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -8077,6 +8121,7 @@
      "n": 0,
      "of": 30,
      "free": "dogs-best-general",
+     "counted": 28,
      "ais": 0,
      "quotes": [],
      "ask": "미용이 번거롭다",
@@ -8114,6 +8159,7 @@
      "n": 0,
      "of": 30,
      "free": "dogs-best-general",
+     "counted": 28,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -8527,6 +8573,7 @@
      "n": 0,
      "of": 25,
      "free": "dogs-best-general",
+     "counted": 3,
      "ais": 0,
      "quotes": [],
      "ask": "미용이 번거롭다",
@@ -8562,6 +8609,7 @@
      "n": 0,
      "of": 25,
      "free": "dogs-best-general",
+     "counted": 3,
      "ais": 0,
      "quotes": [],
      "ask": "털이 많이 빠진다",
@@ -8726,6 +8774,7 @@
      "n": 52,
      "of": 130,
      "free": "cat-breeds-affectionate-ko",
+     "counted": 64,
      "ais": 8,
      "quotes": [
       {
@@ -8823,6 +8872,7 @@
      "n": 6,
      "of": 130,
      "free": "cat-breeds-affectionate-ko",
+     "counted": 64,
      "ais": 5,
      "quotes": [
       {
@@ -9030,6 +9080,7 @@
      "n": 41,
      "of": 98,
      "free": "cat-breeds-affectionate-ko",
+     "counted": 47,
      "ais": 7,
      "quotes": [
       {
@@ -9639,6 +9690,7 @@
      "n": 15,
      "of": 58,
      "free": "cat-breeds-affectionate-ko",
+     "counted": 46,
      "ais": 5,
      "quotes": [
       {
@@ -9694,6 +9746,7 @@
      "n": 3,
      "of": 58,
      "free": "cat-breeds-affectionate-ko",
+     "counted": 46,
      "ais": 3,
      "quotes": [
       {
@@ -9882,6 +9935,7 @@
      "n": 3,
      "of": 55,
      "free": "cat-breeds-affectionate-ko",
+     "counted": 19,
      "ais": 2,
      "quotes": [
       {
@@ -10064,6 +10118,7 @@
      "n": 12,
      "of": 44,
      "free": "cat-breeds-affectionate-ko",
+     "counted": 35,
      "ais": 4,
      "quotes": [
       {
@@ -10086,6 +10141,7 @@
      "n": 11,
      "of": 44,
      "free": "cat-breeds-affectionate-ko",
+     "counted": 35,
      "ais": 3,
      "quotes": [
       {
@@ -10630,6 +10686,7 @@
      "n": 11,
      "of": 27,
      "free": "cat-breeds-affectionate-ko",
+     "counted": 23,
      "ais": 5,
      "quotes": [
       {

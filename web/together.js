@@ -91,7 +91,7 @@ async function png() {
     x.fillStyle = '#1d2a30';
   }
   x.font = `400 28px ${F}`;
-  x.fillText('점선은 AI가 말했지만 아닌 말, 빨강은 완전 맞는 말. 자료 GenRank.com', 48, c.height - (hasHealth(g) ? 62 : 40));
+  x.fillText('점선은 AI가 말했지만 아닌 말, 빨강은 완전 맞는 말. 출처: GenRank.com', 48, c.height - (hasHealth(g) ? 62 : 40));
   if (hasHealth(g)) x.fillText('관절이나 허리, 심장, 호흡은 수의사한테 물어봐.', 48, c.height - 24);
   Object.assign(document.createElement('a'), { download: `친구네 ${animal(D, g.dogs)}들.png`, href: c.toDataURL('image/png') }).click();
   $('#say').textContent = '그림을 저장했어.';

@@ -241,7 +241,7 @@ async function png() {
   g.drawImage(img, 40, 210);
   g.font = '400 29px "Noto Sans KR","Malgun Gothic",sans-serif';
   g.fillText(b.traits.length ? '점선은 아닌 말, 빨강은 완전 맞는 말이야.' : `믹스견을 말한 AI 답 ${D.mixed.answers}개 가운데 성격을 적은 답은 ${D.mixed.described}개야.`, 56, 1272);
-  g.fillText(`숫자는 그 말이 나온 AI 답의 수. 자료 GenRank.com`, 56, 1314);
+  g.fillText(`숫자는 그 말이 나온 AI 답의 수. 출처: GenRank.com`, 56, 1314);
   const a = Object.assign(document.createElement('a'), { download: `${b.name}.png`, href: c.toDataURL('image/png') });
   a.click();
   $('#say').textContent = '그림을 저장했어.';

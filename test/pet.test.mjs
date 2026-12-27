@@ -5,7 +5,7 @@ import { merge, trim } from '../lib/week.mjs';
 import { pairs, traitsOf, count } from '../lib/count.mjs';
 import { petSvg, layout } from '../lib/pet.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView } from '../lib/state.mjs';
-import { headline, notes, panel, heard, josa, first, html, HEALTH } from '../lib/page.mjs';
+import { headline, notes, panel, heard, josa, first, html, HEALTH, grownBack, grownNote, nextDay, nextLine } from '../lib/page.mjs';
 import { homePet, homeView, packHome, readHome, readList } from '../lib/home.mjs';
 import { ABOUT } from '../lib/breeds.mjs';
 
@@ -307,4 +307,23 @@ test('README가 가리키는 줄에 그 일을 하는 코드가 있고, docs의 
   assert.ok(at.length >= 6);
   for (const [, f, a, b] of at) assert.match((await readFile(f, 'utf8')).split('\n').slice(a - 1, b ?? a).join('\n'), want[f], `${f} ${a}`);
   for (const p of [...D.breeds.map((x) => `/${x.id}/`), ...D.asks.map((x) => `/q/${x.slug}/`)]) assert.ok(list.includes(`not-my-dog${p})`), p);
+});
+
+test('깎은 말을 새 답이 또 했을 때만 털이 다시 자란다', () => {
+  const b = { name: '푸들', answers: 100, traits: [{ id: 'a', say: '똑똑하다', n: 50 }, { id: 'b', say: '온순하다', n: 20 }, { id: 'c', say: '짖음 주의', n: 9 }, { id: 'd', say: '활발하다', n: 40 }] };
+  const seen = { to: '2026-12-13', answers: 80, n: { a: 40, b: 20, c: 8, d: 30 } };
+  const g = grownBack({ to: '2026-12-20' }, b, seen, { a: 'no', b: 'no', c: 'no', d: 'very' });
+  assert.deepEqual(g, { a: { d: 10, of: 20, size: 1 }, c: { d: 1, of: 20, size: 0.75 } });
+  assert.deepEqual(grownBack({ to: '2026-12-13' }, b, seen, { a: 'no' }), {});
+  assert.deepEqual(grownBack({ to: '2026-12-20' }, b, null, { a: 'no' }), {});
+  // 앞서 본 적 없는 말은 새 답에서 몇이 했는지 모르므로 자라지 않는다
+  assert.deepEqual(grownBack({ to: '2026-12-20' }, b, { ...seen, n: {} }, { a: 'no' }), {});
+  assert.match(grownNote({ to: '2026-12-20' }, b, g), /새로 나온 푸들 답 20개 중 <b>10개<\/b>가 "똑똑하다", <b>1개<\/b>가 "짖음 주의"/);
+});
+
+test('다음 답이 오는 날은 화요일이고, 지난 날은 적지 않는다', () => {
+  assert.equal(nextDay(D), new Date(Date.parse(D.to) + 9 * 864e5).toISOString().slice(0, 10));
+  assert.equal(new Date(nextDay(D)).getUTCDay(), 2);
+  assert.match(nextLine({ to: '2026-12-20' }, D.breeds[0], './', '2026-12-29'), /12월 29일 화요일/);
+  assert.equal(nextLine({ to: '2026-12-20' }, D.breeds[0], './', '2026-12-30'), '');
 });

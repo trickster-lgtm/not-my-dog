@@ -84,7 +84,16 @@ try {
   await tap(`#pet [data-t="${one.id}"]`);
   await tap('[data-mark=no]');
   check('한 번 더 누르면 털이 돌아옴', (await count(cut)) === 0);
-  await tap('[data-mark=no]'); await sleep(900);
+  // 문질러서 깎기. 살짝 스치면 다시 붙고, 다 문지르면 깎이고, 떼는 손은 누른 것으로 치지 않는다
+  const spot = (id) => c.evaluate(`(() => { const q = document.querySelector('#pet .tuft[data-t="${id}"] path').getBoundingClientRect(); return [q.left, q.top, q.width, q.height]; })()`);
+  const mouse = (type, x, y) => c.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: 1, clickCount: 1 });
+  const rub = async (id, rows) => { const [x, y, w1, h1] = await spot(id); await mouse('mousePressed', x + w1 * 0.15, y + h1 * 0.2); for (let i = 0; i < rows; i += 1) for (let n = 0; n <= 6; n += 1) await mouse('mouseMoved', x + w1 * (0.15 + 0.7 * (i % 2 ? 1 - n / 6 : n / 6)), y + h1 * (0.2 + 0.12 * i)); await mouse('mouseReleased', x + w1 * 0.5, y + h1 * 0.5); };
+  await c.evaluate('scrollTo(0, 0)'); await rub(one.id, 1); await sleep(200);
+  check('살짝 스친 털은 다시 붙음', (await count(cut)) === 0 && (await count('#pet mask')) === 0, [await count(cut), await count('#pet mask')]);
+  await rub(one.id, 7); await sleep(200);
+  check('문지르면 그 말만 깎이고 다음 말이 열림', (await count(cut)) === 1 && (await c.evaluate(`JSON.parse(localStorage.getItem('pet:poodle')).marks`))[one.id] === 'no' && (await text('#panel h2')) !== one.say, [await count(cut), await text('#panel h2')]);
+  await sleep(2100);
+  check('떨어진 털이 치워짐', (await count('#pet .fell')) === 0 && (await count('#pet .tool')) === 0);
   await tap(`#pet [data-t="${two.id}"]`); await tap('[data-mark=very]'); await sleep(400);
   await go('poodle/');
   check('다시 열어도 고른 말이 남음', (await count(cut)) === 1);
@@ -163,6 +172,18 @@ try {
   await tap('[data-mine]');
   check('받은 사람이 자기 것을 새로 시작함', (await count(cut)) === 0 && (await count('[data-mark]')) === 3);
   await c.evaluate(`localStorage.setItem('seen:poodle', JSON.stringify({ to: '2026-10-25', answers: 40, n: { ${one.id}: 1 } }))`);
+  // 깎아 둔 말을 새 주의 답이 또 했으면 털이 자라 있고, 다시 깎으면 다시 자란 표시가 사라진다
+  await c.evaluate(`localStorage.setItem('pet:poodle', JSON.stringify({ marks: { ${one.id}: 'no' }, own: [], name: '콩이' }))`);
+  await go('poodle/'); await sleep(1500);
+  check('깎은 털이 새 주에 다시 자라 있음', (await text('#title')).includes('콩이 털이') && (await text('.grown')).includes(`"${one.say}"`) && (await count(cut)) === 0, [await text('#title'), await text('.grown')]);
+  await go('poodle/');
+  check('다시 깎기 전에는 또 열어도 자라 있음', (await count('.grown')) === 1);
+  await tap('[data-mark=no]');
+  check('다시 깎으면 그대로 깎인 채로 남음', (await count(cut)) === 1 && (await count('.grown')) === 0 && (await c.evaluate(`localStorage.getItem('grown:poodle')`)) === null);
+  await tap('[data-finish]');
+  const cal = await c.evaluate(`(async () => { const a = document.querySelector('.next a'); const t = await (await fetch('../next.ics')).text(); const d = t.match(/DATE:(\\d{8})/)[1]; const now = new Date(Date.now() + 324e5).toISOString().slice(0, 10).replaceAll('-', ''); return [d, now, Boolean(a) && a.href === new URL('../next.ics', location.href).href]; })()`);
+  check('새 답이 오는 날이 남았을 때만 달력 링크가 보임', cal[2] === (cal[0] >= cal[1]), cal);
+  await c.evaluate(`localStorage.removeItem('pet:poodle'); localStorage.setItem('seen:poodle', JSON.stringify({ to: '2026-10-25', answers: 40, n: { ${one.id}: 1 } }))`);
   await go('poodle/');
   check('새 주가 더해지면 지난번과 다른 점이 나옴', (await text('.since')).includes('더해져') && new RegExp(`"${one.say}"라는 말을 새 답 ${P.answers - 40}개 중 \\d+개가`).test(await text('.since')), await text('.since'));
   await go('poodle/');

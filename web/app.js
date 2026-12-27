@@ -1,5 +1,6 @@
 import { petSvg } from './lib/pet.mjs';
-import { panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, since, heard, letter, first, esc, pet, josa, still, fit } from './lib/page.mjs';
+import { clipper, drop, regrow } from './clip.js';
+import { HEALTH, grownBack, grownTitle, grownNote, nextLine, panel, askPanel, mixedPanel, notes, headline, startTitle, pickTitle, askTitle, tabs, since, heard, letter, first, esc, pet, josa, still, fit } from './lib/page.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView, askable, text, FURS } from './lib/state.mjs';
 import { MOST, merge, packGang, gangName } from './lib/gang.mjs';
 import { store, newKey, myKey, ours, turn, settle, gangs, loadGang, saveGang, share } from './lib/store.mjs';
@@ -59,6 +60,17 @@ let k = 0;
 // 이 품종을 지난번에 언제까지의 답으로 보았는지 남겨 두고, 새 주가 더해졌으면 그 차이를 보인다
 const SEEN = `seen:${B.id}`;
 const seen = store.json(SEEN);
+// 새 주에 다시 자란 털은 다시 깎거나 맞다고 할 때까지 남는다
+const GROWN = `grown:${B.id}`;
+const grown = got || asked ? {} : { ...store.json(GROWN), ...grownBack(D, B, seen, s.marks) };
+for (const id of Object.keys(grown)) if (s.marks[id] !== 'no' || !B.traits.some((t) => t.id === id)) delete grown[id];
+const keepGrown = () => store.set(GROWN, Object.keys(grown).length ? JSON.stringify(grown) : null);
+keepGrown();
+const today = () => new Date(Date.now() + 324e5).toISOString().slice(0, 10);
+const regrown = () => mode === 'cut' && !b.asked && Object.keys(grown).length > 0;
+// 다시 자란 말은 아직 안 깎은 것처럼 그린다
+const shown = () => (regrown() ? { ...s, marks: Object.fromEntries(Object.entries(s.marks).filter(([id]) => !grown[id])) } : s);
+if (regrown()) open = Object.keys(grown).sort((x, y) => grown[y].d - grown[x].d)[0];
 // 소식이 나오는 화면을 그렸을 때만 본 것으로 적는다. 친구 링크를 먼저 열어도 놓치지 않는다
 const saw = () => store.set(SEEN, JSON.stringify({ to: D.to, answers: B.answers, n: Object.fromEntries([...B.worry, ...B.traits].map((t) => [t.id, t.n])) }));
 
@@ -118,11 +130,11 @@ function after() {
   if (mode === 'ask') return `${since(D, B, seen, { ask: pick.ids })}${pick.ids.length ? `<div class="own"><label for="who">내 이름</label><div class="line"><input id="who" maxlength="8" autocomplete="off" value="${esc(pick.name)}" placeholder="보기: 민지"></div></div><div class="own"><label for="letter">친구에게 보낼 글</label><textarea id="letter" rows="${pick.ids.length + 3}">${esc(note ?? letter(B, pick.ids))}</textarea></div><button type="button" class="go" data-askfriend>키우는 친구에게 ${pick.ids.length}가지 묻기</button><p class="n" id="asksay" role="status">글이랑 주소가 같이 가. 친구가 주소를 열어 답하면 여기 모이고, 바로 답장해도 돼.</p>` : ''}${askFriend()}`;
   const done = b.traits.length - left();
   if (mode === 'cut') {
-    const news = torn ? '<p class="n">링크가 잘려서 읽지 못했어. 친구에게 다시 보내 달라고 해 줘.</p>' : asked ? '' : since(D, B, seen, { cut: Object.keys(s.marks).filter((id) => s.marks[id] === 'no'), name: s.name });
+    const news = torn ? '<p class="n">링크가 잘려서 읽지 못했어. 친구에게 다시 보내 달라고 해 줘.</p>' : asked || regrown() ? '' : since(D, B, seen, { cut: Object.keys(s.marks).filter((id) => s.marks[id] === 'no'), name: s.name });
     if (!b.traits.length) return `${torn ? news : ''}${ownForm()}${askFriend()}${s.own.length ? '<button type="button" class="go" data-finish>친구에게 보낼 그림 보기</button>' : ''}${way()}`;
     return done ? `${news}<p class="n">${b.traits.length}가지 중 ${done}가지를 골랐어. <button type="button" class="more" data-reset>처음부터 다시</button></p><button type="button" class="go" data-finish>${asked ? `${esc(ask.name || '친구')}에게 보낼 답 보기` : '친구에게 보낼 그림 보기'}</button>${way()}${askFriend()}` : news + way() + askFriend();
   }
-  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="보기: 콩이"></div></div>${b.asked ? '' : `<div class="own"><p><b>우리 ${pet(b)} 털색</b></p><div class="furs">${Object.entries(FURS).map(([id, name]) => `<button type="button" data-fur="${id}" aria-pressed="${s.fur === id}">${name}</button>`).join('')}</div></div>`}${b.traits.length && !asked ? ownForm() : ''}${asked ? `<button type="button" class="go" data-send>${esc(ask.name || '물어본 친구')}에게 보내기</button>` : party()?.dogs.length ? `<button type="button" class="go" data-stand>${esc(beside(party()))}에 세우기</button><button type="button" class="go alt" data-send>우리 ${pet(b)}만 보내기</button>` : `<button type="button" class="go" data-send>친구에게 보내기</button><button type="button" class="go alt" data-stand>친구네 ${b.kind === 'cat' ? '고양이들' : '개들'}과 나란히 세우기</button>`}<div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div><p class="n" id="say" role="status"></p>`;
+  if (mode === 'done') return `<div class="own"><label for="name">우리 ${pet(b)} 이름</label><div class="line"><input id="name" maxlength="8" autocomplete="off" value="${esc(s.name)}" placeholder="보기: 콩이"></div></div>${b.asked ? '' : `<div class="own"><p><b>우리 ${pet(b)} 털색</b></p><div class="furs">${Object.entries(FURS).map(([id, name]) => `<button type="button" data-fur="${id}" aria-pressed="${s.fur === id}">${name}</button>`).join('')}</div></div>`}${b.traits.length && !asked ? ownForm() : ''}${asked ? `<button type="button" class="go" data-send>${esc(ask.name || '물어본 친구')}에게 보내기</button>` : party()?.dogs.length ? `<button type="button" class="go" data-stand>${esc(beside(party()))}에 세우기</button><button type="button" class="go alt" data-send>우리 ${pet(b)}만 보내기</button>` : `<button type="button" class="go" data-send>친구에게 보내기</button><button type="button" class="go alt" data-stand>친구네 ${b.kind === 'cat' ? '고양이들' : '개들'}과 나란히 세우기</button>`}<div class="two"><button type="button" data-png>그림 저장</button><button type="button" data-back>더 고치기</button></div>${!asked && Object.values(s.marks).includes('no') ? nextLine(D, b, base, today()) : ''}<p class="n" id="say" role="status"></p>`;
   if (self) return b.asked ? '<p>네가 보낸 답이야. 물어본 친구가 열면 이 화면이 보여.</p>' : '<p>네가 고친 그림이야. 친구가 열면 이 화면이 보여.</p><button type="button" class="go" data-mine>더 고치기</button>';
   if (b.asked) return askFriend();
   return `${askFriend()}<button type="button" class="go" data-mine>${esc(s.name || `이 ${pet(b)}`)} 옆에 우리 ${pet(b)} 세우기</button>`;
@@ -148,44 +160,44 @@ function paint() {
     return;
   }
   const final = mode !== 'cut';
-  $('#title').innerHTML = mode === 'cut' ? (asked ? askTitle(b, ask.name) : startTitle(D, b)) : headline(b, s, mode);
-  const svg = petSvg(b, { marks: s.marks, own: s.own, fur: s.fur, open: final ? null : open, title: `AI가 말한 ${b.name}` });
+  $('#title').innerHTML = mode === 'cut' ? (asked ? askTitle(b, ask.name) : regrown() ? grownTitle(D, B, s.name) : startTitle(D, b)) : headline(b, s, mode);
+  const svg = petSvg(b, { marks: shown().marks, own: s.own, fur: s.fur, open: final ? null : open, title: `AI가 말한 ${b.name}` });
   $('#pet').innerHTML = final ? still(svg) : svg;
-  $('#panel').innerHTML = final ? notes(b, s, mode, pick.ids.length > 0) : b.traits.length ? panel(D, b, s, open, k) : mixedPanel(D, s);
+  $('#panel').innerHTML = final ? notes(b, s, mode, pick.ids.length > 0) : b.traits.length ? (regrown() ? grownNote(D, b, grown) : '') + panel(D, b, shown(), open, k) : mixedPanel(D, s);
   $('#after').innerHTML = after();
+  hand.fresh();
+  if (regrown()) { regrow($('#pet svg'), Object.fromEntries(Object.entries(grown).map(([id, g]) => [id, g.size])), calm || shownOnce); shownOnce = true; }
 }
 
 // 깎은 털은 떨어지고, 맞는 말이면 한 번 뛰고, 더하면 부르르 떤다
-function move(kind, id) {
+function move(kind, fallen) {
   if (calm) return;
   const svg = $('#pet svg');
   if (kind === 'no') {
-    const p = svg.querySelector(`[data-t="${id}"] path`);
-    const g = p.cloneNode();
-    g.setAttribute('fill', svg.dataset.fur || '#b5683a');
-    g.setAttribute('stroke-dasharray', 'none');
-    g.style.transformBox = 'fill-box';
-    g.style.transformOrigin = 'center';
-    g.style.pointerEvents = 'none';
-    svg.append(g);
-    g.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(150px) rotate(50deg) scale(.45)', opacity: 1, offset: 0.8 }, { transform: 'translateY(170px) rotate(60deg) scale(.4)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.4,0,.9,.6)' }).onfinish = () => g.remove();
+    if (fallen) drop(svg, fallen);
     return;
   }
   const F = kind === 'yes' ? [{ transform: 'none' }, { transform: 'translateY(-12px)' }, { transform: 'none' }] : [{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(-5px)' }, { transform: 'none' }];
   svg.animate(F, { duration: 320, easing: 'ease-out' });
 }
 
-function mark(v) {
-  const id = open;
-  const fur = $(`#pet [data-t="${id}"] path`).getAttribute('fill');
-  if (s.marks[id] === v) delete s.marks[id]; else s.marks[id] = v;
+function mark(v, id = open) {
+  const g = $(`#pet [data-t="${id}"]`);
+  const fur = g.querySelector('path').getAttribute('fill') !== 'none' ? g.cloneNode(true) : null;
+  if (grown[id]) { delete grown[id]; keepGrown(); s.marks[id] = v; } else if (s.marks[id] === v) delete s.marks[id]; else s.marks[id] = v;
   const put = s.marks[id];
   save();
-  if (put) { const i = b.traits.findIndex((t) => t.id === id); const order = [...b.traits.slice(i + 1), ...b.traits.slice(0, i)]; open = order.find((t) => !s.marks[t.id])?.id ?? id; k = 0; }
+  if (put) { const i = b.traits.findIndex((t) => t.id === id); const order = [...b.traits.slice(i + 1), ...b.traits.slice(0, i)]; open = (order.find((t) => grown[t.id]) ?? order.find((t) => !s.marks[t.id]))?.id ?? id; k = 0; } else open = id;
   draw();
-  if (fur !== 'none') $('#pet svg').dataset.fur = fur;
-  if (put) move(put, id);
+  if (put) move(put, fur);
 }
+// 문질러서 깎기. 단추로 깎은 것과 똑같이 적는다
+let shownOnce = false;
+const hand = clipper($('#pet'), {
+  can: (id) => mode === 'cut' && b.traits.some((t) => t.id === id) && shown().marks[id] !== 'no',
+  cut: (id) => { store.set('rubbed', '1'); mark('no', id); },
+  calm,
+});
 
 function addOwn(v) {
   const t = text(v, 12);
@@ -258,7 +270,7 @@ document.addEventListener('click', (e) => {
   if (d.mark) mark(d.mark);
   else if ('peek' in d) document.querySelector('.duo').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   else if (d.fur) { if (s.fur === d.fur) delete s.fur; else s.fur = d.fur; save(); draw(); $(`[data-fur=${d.fur}]`)?.focus({ preventScroll: true }); }
-  else if ('more' in d) { k += 1; draw(); } else if ('finish' in d) { mode = 'done'; draw(); scrollTo({ top: 0 }); } else if ('back' in d) { mode = 'cut'; draw(); scrollTo({ top: 0 }); } else if ('reset' in d) { s = tidy(b, null); open = first(b); save(); draw(); } else if ('own' in d) { addOwn($('#own').value); } else if (d.tip) addOwn(d.tip);
+  else if ('more' in d) { k += 1; draw(); } else if ('finish' in d) { mode = 'done'; draw(); scrollTo({ top: 0 }); } else if ('back' in d) { mode = 'cut'; draw(); scrollTo({ top: 0 }); } else if ('reset' in d) { s = tidy(b, null); for (const id of Object.keys(grown)) delete grown[id]; keepGrown(); open = first(b); save(); draw(); } else if ('own' in d) { addOwn($('#own').value); } else if (d.tip) addOwn(d.tip);
   else if (d.drop) { s.own.splice(Number(d.drop), 1); save(); draw(); } else if ('send' in d) send();
   else if ('stand' in d) stand();
   else if ('askfriend' in d) askNow();
@@ -305,3 +317,5 @@ addEventListener('storage', (e) => { if (e.key !== KEY || b.asked || mode === 'g
 addEventListener('hashchange', () => location.reload());
 draw();
 document.documentElement.dataset.ready = '1';
+// 문질러 본 적이 없는 사람에게만 한 번 보인다
+if (mode === 'cut' && !regrown() && !store.get('rubbed') && !Object.keys(s.marks).length && b.traits.length) setTimeout(() => { if (mode === 'cut' && !Object.keys(s.marks).length && !document.hidden && scrollY < 40) { const mild = b.traits.find((t) => !HEALTH.includes(t.id)); if (mild) hand.demo(mild.id); } }, 900);

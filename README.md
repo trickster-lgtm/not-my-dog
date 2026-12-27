@@ -1,6 +1,6 @@
 # 우리 개는 안 그래요
 
-AI가 말한 개와 고양이 품종을 그림으로 보고, 같이 사는 사람이 우리 개와 다른 말을 깎아 내는 화면입니다. 데려올지 고민하는 사람은 걱정되는 말만 골라 키우는 친구에게 묻습니다. 털 뭉치 하나하나가 [GenRank.com](https://www.genrank.com) API로 받은 AI 답에 실제로 나온 말입니다. 바로 써 보기: https://trickster-lgtm.github.io/not-my-dog/
+AI가 말한 개와 고양이 품종을 그림으로 보고, 같이 사는 사람이 우리 개와 다른 말을 손가락으로 문질러 깎아 내는 화면입니다. 데려올지 고민하는 사람은 걱정되는 말만 골라 키우는 친구에게 묻습니다. 털 뭉치 하나하나가 [GenRank.com](https://www.genrank.com) API로 받은 AI 답에 실제로 나온 말입니다. 바로 써 보기: https://trickster-lgtm.github.io/not-my-dog/
 
 | 여는 순간 | 고쳐서 보내는 그림 | 친구네 개들과 나란히 | 데려오기 전에 묻기 |
 |---|---|---|---|
@@ -37,17 +37,17 @@ CHROME=<크롬 위치> npm run states      # 늦거나 끊겼을 때의 안내
 
 | 때 | 화면에 나오는 말 | 처리하는 곳 |
 |---|---|---|
-| 2.5초 넘게 늦음 | 자료를 받는 데 시간이 걸리고 있어. | [web/app.js 10줄](web/app.js#L10) |
-| 못 받음 | 자료를 받지 못해서 뭉치를 누를 수 없어. (다시 받기 단추) | [web/app.js 12~16줄](web/app.js#L12-L16) |
-| 인터넷이 끊김 | 인터넷이 끊겨서 자료를 받지 못했어. (다시 받기 단추) | [web/app.js 14줄](web/app.js#L14) |
-| 링크가 잘림 | 링크가 잘려서 읽지 못했어. | [web/app.js 121줄](web/app.js#L121) |
+| 2.5초 넘게 늦음 | 자료를 받는 데 시간이 걸리고 있어. | [web/app.js 11줄](web/app.js#L11) |
+| 못 받음 | 자료를 받지 못해서 뭉치를 누를 수 없어. (다시 받기 단추) | [web/app.js 13~17줄](web/app.js#L13-L17) |
+| 인터넷이 끊김 | 인터넷이 끊겨서 자료를 받지 못했어. (다시 받기 단추) | [web/app.js 15줄](web/app.js#L15) |
+| 링크가 잘림 | 링크가 잘려서 읽지 못했어. | [web/app.js 133줄](web/app.js#L133) |
 | AI가 성격을 말하지 않은 믹스견 | AI가 말해 준 게 없어서 털이 없어 | [lib/page.mjs 73줄](lib/page.mjs#L73) |
 
 그림과 첫 문장은 자료가 없어도 보입니다. 화면은 [docs/states](docs/states)에 있습니다.
 
 ## 새 측정 주
 
-[.github/workflows/site.yml](.github/workflows/site.yml)이 월요일부터 목요일까지 오전 9시 43분에 새 주를 확인합니다. 새 주면 답을 받아 세고, 페이지를 다시 만들고, 시험과 링크 검사, 크롬에서 눌러 보기를 넘긴 뒤에 배포합니다. 답이 모자라면 앞선 주의 화면을 그대로 둡니다([scripts/update.mjs 25~26줄](scripts/update.mjs#L25-L26)). 다시 연 사람에게는 지난번에 깎은 말을 새 답 몇 개가 또 했는지 알립니다([lib/page.mjs의 since](lib/page.mjs)).
+[.github/workflows/site.yml](.github/workflows/site.yml)이 월요일부터 목요일까지 오전 9시 43분에 새 주를 확인합니다. 새 주면 답을 받아 세고, 페이지를 다시 만들고, 시험과 링크 검사, 크롬에서 눌러 보기를 넘긴 뒤에 배포합니다. 답이 모자라면 앞선 주의 화면을 그대로 둡니다([scripts/update.mjs 25~26줄](scripts/update.mjs#L25-L26)). 지난번에 깎은 말을 새 답이 또 했으면 그 자리의 털이 다시 자라 있습니다([lib/page.mjs의 grownBack](lib/page.mjs)). 다음 답이 오는 날은 `next.ics`로 달력에 넣습니다.
 
 ## 따로 열리는 주소
 

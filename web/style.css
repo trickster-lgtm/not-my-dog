@@ -15,6 +15,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.t
 #pet{margin:0 -20px}
 #pet svg{display:block;width:100%;overflow:visible}
 .tuft{cursor:pointer;outline:none}
+/* 옆으로 문지르면 깎이고 위아래로 밀면 화면이 움직인다 */
+[data-mode=cut] #pet svg{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.grown{font-size:16px;margin-bottom:10px}
+.next a{white-space:nowrap}
 [data-mode=done] .tuft,[data-mode=got] .tuft{cursor:default}
 #panel{background:#fff;padding:10px 16px 16px}
 .n{font-size:15px;color:var(--soft)}

@@ -23,8 +23,10 @@ let bad = 0;
 try {
   await mkdir(path.join(docs, 'states'), { recursive: true });
   await c.size(390, 844, 2, true);
-  await go('');
+  // 처음 온 사람에게 바리캉이 한 줄 깎아 보이는 때를 찍는다
+  await go(''); await sleep(800);
   await save('first.png');
+  await c.evaluate(`localStorage.setItem('rubbed', '1')`);
   await c.size(1366, 650, 1, false);
   await go('');
   await save('pc.png');
@@ -37,20 +39,20 @@ try {
   await click('[data-finish]');
   await c.evaluate(`{ const n = document.querySelector('#name'); n.value = '콩이'; n.dispatchEvent(new Event('input', { bubbles: true })); scrollTo(0, 0); }`);
   await save('card.png');
-  await c.evaluate('localStorage.clear()');
+  await c.evaluate('localStorage.clear(); localStorage.setItem("rubbed", "1")');
   // 고른 말은 그날 자료에 있는 것에서 가져온다
   const D = await c.evaluate(`fetch('../breeds.json').then((r) => r.json()).then((d) => d.breeds.map((b) => ({ id: b.id, t: b.traits.map((t) => t.id) })))`);
   const dogs = [['poodle', '콩이', '', ['lessshed.n', 'alone.v']], ['maltese', '두부', '', ['sweet.n', 'tears.v']], ['shihtzu', '보리', 'gray', ['mild.n', 'lazy.n']], ['pomeranian', '몽이', 'cream', ['bark.n', 'sweet.n']]]
     .map(([id, name, fur, m], i) => { const t = D.find((b) => b.id === id).t; return `dog${i}~${id}~${m.filter((x) => t.includes(x.split('.')[0])).join('_') || `${t[0]}.n`}~${fur}~${name}`; });
   await go(`together/#g=docs1&${dogs.map((d) => `d=${encodeURIComponent(d)}`).join('&')}`);
   await save('together.png');
-  await c.evaluate('localStorage.clear()');
+  await c.evaluate('localStorage.clear(); localStorage.setItem("rubbed", "1")');
   await go('poodle/');
   await click('[data-tab=ask]'); await sleep(300);
   const list = await c.evaluate(`[...document.querySelectorAll('#pet [data-t]')].map((e) => e.dataset.t)`);
   for (const t of [...['alone', 'bark', 'joints'].filter((x) => list.includes(x)), ...list].slice(0, 3)) { await click(`[data-t=${t}]`); await sleep(200); }
   await save('ask.png');
-  await c.evaluate('localStorage.clear()');
+  await c.evaluate('localStorage.clear(); localStorage.setItem("rubbed", "1")');
   for (const k of CASES) {
     const added = await patch(k.patch);
     await c.goto('about:blank');

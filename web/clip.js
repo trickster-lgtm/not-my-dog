@@ -130,12 +130,12 @@ export function drop(svg, g) {
 }
 
 const SHORT = 0.82;
-// 새 주에 다시 자란 털. 덜 자란 짧은 털이라 원래보다 조금 작다. 크기에 수의 뜻은 없다
+// 새 주에 다시 자란 털. 덜 자란 짧은 털이라 원래보다 조금 작다. 크기에 수의 뜻은 없다. 작은 뭉치는 글자가 밖으로 나가지 않게 덜 줄인다
 export function regrow(svg, ids, calm) {
   for (const id of ids) {
     const p = svg.querySelector(`.tuft[data-t="${id}"] path`);
     if (!p) continue;
-    p.style.transformBox = 'fill-box'; p.style.transformOrigin = 'center'; p.style.transform = `scale(${SHORT})`;
+    p.style.transformBox = 'fill-box'; p.style.transformOrigin = 'center'; p.style.transform = `scale(${Math.min(1, Math.max(SHORT, 46 / (p.getBBox().width / 2)))})`;
     if (!calm) p.parentNode.animate([{ transform: 'scale(.05)' }, { transform: 'scale(1.06)', offset: 0.8 }, { transform: 'none' }], { duration: 1300, easing: 'ease-out' });
     if (!calm) { p.parentNode.style.transformBox = 'fill-box'; p.parentNode.style.transformOrigin = 'center'; }
   }

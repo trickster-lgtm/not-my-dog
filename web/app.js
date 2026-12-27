@@ -287,6 +287,8 @@ document.addEventListener('input', (e) => {
 let keyed = false;
 const MAC = /Mac/.test(navigator.platform);
 const leave = (e) => { if (e.target.id === 'breed' && e.target.value !== B.id) { if (joined) store.set('join', joined.id); location.href = page(e.target.value); } };
+// 품종 줄의 링크로 옮겨 가도 세우러 가던 모임을 잃지 않는다
+document.querySelector('#kin')?.addEventListener('click', (e) => { if (joined && e.target.closest('a')) store.set('join', joined.id); });
 document.addEventListener('keydown', (e) => { if (e.target.id !== 'breed') return; keyed = !(MAC || e.altKey || ['Enter', ' ', 'F4'].includes(e.key)); if (e.key === 'Enter') leave(e); });
 document.addEventListener('pointerdown', () => { keyed = false; });
 document.addEventListener('change', (e) => { if (!keyed) leave(e); });

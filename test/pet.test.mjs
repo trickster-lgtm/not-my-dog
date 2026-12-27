@@ -5,7 +5,7 @@ import { merge, trim } from '../lib/week.mjs';
 import { pairs, traitsOf, count } from '../lib/count.mjs';
 import { petSvg, layout } from '../lib/pet.mjs';
 import { pack, unpack, tidy, packAsk, readAsk, askView } from '../lib/state.mjs';
-import { headline, notes, panel, heard, josa, first, HEALTH } from '../lib/page.mjs';
+import { headline, notes, panel, heard, josa, first, html, HEALTH } from '../lib/page.mjs';
 import { homePet, homeView, packHome, readHome, readList } from '../lib/home.mjs';
 import { ABOUT } from '../lib/breeds.mjs';
 
@@ -288,4 +288,13 @@ test('아직 몰라는 데려온 뒤에만 받고, 모르는 값은 버린다', 
   assert.equal(readHome(D, '#b=bichon&q=joints&m=joints.constructor').s, null);
   assert.equal(readHome(D, '#b=bichon&q=nope&m=nope.y').s, null);
   assert.ok(!readList(D, ...Object.values((({ b: v, s, from }) => ({ v, s, from }))(readHome(D, '#b=bichon&q=joints&m=joints.y&n=<b>x&t=joints:<script>')))).includes('<script'));
+});
+
+test('첫 페이지의 HTML에 모든 품종과 모든 질문으로 가는 링크가 있고, 품종 페이지에도 모든 품종의 링크가 있다', () => {
+  const o = { site: 'https://a.b', css: '', version: 'v' };
+  const at = html(D, D.breeds[0], { ...o, base: './', home: true });
+  for (const b of D.breeds) assert.ok(at.includes(`<a href="./${b.id}/"`), b.name);
+  for (const a of D.asks) assert.ok(at.includes(`<a href="./q/${a.slug}/">`), a.text);
+  const cat = html(D, D.breeds.at(-1), { ...o, base: '../' });
+  for (const b of D.breeds) assert.ok(cat.includes(`<a href="../${b.id}/"`), b.name);
 });

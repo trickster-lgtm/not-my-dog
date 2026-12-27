@@ -108,6 +108,10 @@ textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .why p{margin-top:10px}
 .asks ul{list-style:none;padding:0;margin-top:6px}
 .asks li a{display:block;padding:12px 0;border-bottom:1px solid #a9b7bd}
+.kin h3{font-size:16px;margin-top:16px}
+.kin ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.kin a{display:block;padding:12px 0;border-bottom:1px solid #a9b7bd}
+.kin [aria-current]{font-weight:700;border-bottom:3px solid var(--red);padding-bottom:10px}
 .pets{display:grid;gap:44px;margin:28px 0 48px}
 .pets svg{display:block;width:100%;overflow:visible}
 .pets a{display:block}
@@ -155,7 +159,8 @@ h1{font-size:33px}
 #side{padding-top:18px}
 #more{max-width:1120px;grid-template-columns:1.15fr 1fr;column-gap:48px}
 .how{border-top:0;padding-top:0}
-.duo{grid-column:1/-1}
+.duo,.kin{grid-column:1/-1}
+.kin ul{grid-template-columns:repeat(5,1fr)}
 .pair{grid-template-columns:1fr 1fr;gap:48px;max-width:960px}
 .question main{display:block}
 .question h1+.n{max-width:38em}

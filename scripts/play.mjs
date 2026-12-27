@@ -39,12 +39,12 @@ try {
     await c.size(wide, wide < 700 ? 664 : 900, 1, wide < 700);
     for (const id of ids) {
       await go(`${id}/`);
-      const r = await c.evaluate(`(() => { const o = []; if (document.documentElement.scrollWidth > innerWidth) o.push('넘침 ' + document.documentElement.scrollWidth); for (const e of document.querySelectorAll('main p,main h1,main h2,main a,main button,#more p,#more a')) { const f = parseFloat(getComputedStyle(e).fontSize); if (f < 14) o.push(e.textContent.slice(0, 12) + ' ' + f); } for (const e of document.querySelectorAll('button:not(.more)')) if (e.offsetParent && e.getBoundingClientRect().height < 48) o.push('단추 ' + e.textContent); for (const t of document.querySelectorAll('#pet text')) { const q = t.getBoundingClientRect(); if (q.left < 0 || q.right > innerWidth) o.push('잘림 ' + t.textContent); } return o; })()`);
+      const r = await c.evaluate(`(() => { const o = []; if (document.documentElement.scrollWidth > innerWidth) o.push('넘침 ' + document.documentElement.scrollWidth); for (const e of document.querySelectorAll('main p,main h1,main h2,main a,main button,#more p,#more a,#more h3')) { const f = parseFloat(getComputedStyle(e).fontSize); if (f < 14) o.push(e.textContent.slice(0, 12) + ' ' + f); } for (const e of document.querySelectorAll('button:not(.more)')) if (e.offsetParent && e.getBoundingClientRect().height < 48) o.push('단추 ' + e.textContent); for (const t of document.querySelectorAll('#pet text')) { const q = t.getBoundingClientRect(); if (q.left < 0 || q.right > innerWidth) o.push('잘림 ' + t.textContent); } return o; })()`);
       if (r.length) wrong.push([id, ...r.slice(0, 3)]);
     }
     check(`폭 ${wide}에서 ${ids.length}품종 모두 넘침, 잘림, 작은 글자, 작은 단추 없음`, !wrong.length, wrong);
   }
-  await go('poodle/');
+  await go();
   const asks = await c.evaluate(`[...document.querySelectorAll('.asks a')].map((e) => new URL(e.href).pathname.slice(1))`);
   const off = [];
   for (const wide of [320, 390, 768, 1280]) {
